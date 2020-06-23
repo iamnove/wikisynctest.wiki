@@ -1,1 +1,5439 @@
-<div class=\"mw-parser-output\"><p><br />\n<span id=\"making\"></span>\n</p>\n <div id=\"toc\" class=\"toc\"><input type=\"checkbox\" role=\"button\" id=\"toctogglecheckbox\" class=\"toctogglecheckbox\" style=\"display:none\" /><div class=\"toctitle\" lang=\"en\" dir=\"ltr\"><h2>Contents</h2><span class=\"toctogglespan\"><label class=\"toctogglelabel\" for=\"toctogglecheckbox\"></label></span></div>\n<ul>\n<li class=\"toclevel-1\"><a href=\"#Making_a_program:\"><span class=\"tocnumber\">1</span> <span class=\"toctext\"><b>Making a program:</b></span></a></li>\n<li class=\"toclevel-1\"><a href=\"#Data_Types:\"><span class=\"tocnumber\">2</span> <span class=\"toctext\"><b>Data Types:</b></span></a></li>\n<li class=\"toclevel-1\"><a href=\"#Messages:\"><span class=\"tocnumber\">3</span> <span class=\"toctext\"><b>Messages:</b></span></a></li>\n<li class=\"toclevel-1\"><a href=\"#Built-in_Variables:\"><span class=\"tocnumber\">4</span> <span class=\"toctext\"><b>Built-in Variables:</b></span></a></li>\n<li class=\"toclevel-1\"><a href=\"#DIL_constructs:\"><span class=\"tocnumber\">5</span> <span class=\"toctext\"><b>DIL constructs:</b></span></a></li>\n<li class=\"toclevel-1\"><a href=\"#Assignment:\"><span class=\"tocnumber\">6</span> <span class=\"toctext\"><b>Assignment:</b></span></a></li>\n<li class=\"toclevel-1\"><a href=\"#Expressions:\"><span class=\"tocnumber\">7</span> <span class=\"toctext\"><b>Expressions:</b></span></a></li>\n<li class=\"toclevel-1\"><a href=\"#Operators:\"><span class=\"tocnumber\">8</span> <span class=\"toctext\"><b>Operators:</b></span></a></li>\n<li class=\"toclevel-1\"><a href=\"#Functions:\"><span class=\"tocnumber\">9</span> <span class=\"toctext\">Functions:</span></a></li>\n<li class=\"toclevel-1\"><a href=\"#Fields:\"><span class=\"tocnumber\">10</span> <span class=\"toctext\"><b>Fields:</b></span></a></li>\n<li class=\"toclevel-1\"><a href=\"#Built-In_Functions:\"><span class=\"tocnumber\">11</span> <span class=\"toctext\">Built-In Functions:</span></a></li>\n<li class=\"toclevel-1\"><a href=\"#Built-In_Procedures:\"><span class=\"tocnumber\">12</span> <span class=\"toctext\">Built-In Procedures:</span></a></li>\n</ul>\n</div>\n\n<h3><span class=\"mw-headline\" id=\"Making_a_program:\"><b>Making a program:</b></span></h3>\n<pre>  You define your DIL programs within your zone file. Each program you make is a\n*template*. Such a template must be equipped with a unique name (for that zone).\nTemplates can either be defined in a new %dil section, just below the %zone\nsection in the zone file, or directly attached to units defined in your zonefile.\n</pre>\n<pre>  If you define your DIL templates inside a unit definition, that unit is\nautomatically assigned a program using that template. If you want to use an\nalready designed template, either in your own, or another zone, you use a\nspecial function named \"dilcopy\", that takes the name of a template, and any\noptional parameters in parenthesis. The parameters of a template called with\n'dilcopy' may only be of types integer, strings and stringlists.\n</pre>\n<pre><b>Example:</b>\n</pre>\n<pre>dilcopy myfunc@myzone(\"say Hello, my friend!\", 1, CMD_SAY, {\"name1\", \"name2\"});\n</pre>\n<pre>  DIL templates can always be reused. In fact, with version 2.0 of DIL, programs\nare no longer saved with equipment, but only a symbolic reference is used. That\nway, if you make a change in your zone, ALL units using that program are changed.\nThis however requires you keep the name. Upon loading, if a template is not\nfound, the program is halted and rendered useless until such a reference can be\nfound during loading.\n</pre>\n<pre>Technical note:\n</pre>\n<pre>  When you use several 'dilcopy' in your zonefile, only one instance is present\ngame-time, thus saving tremendous amounts of memory.  It is similar to a shared\nlibrary, in which code is shared  but variables are not.\n</pre>\n<pre>You may use your templates to define both procedure and functions for your other\ntemplates to call.\n</pre>\n<pre>A template is defined by beginning with 'dilbegin' and ending with 'dilend'.\nInside the template your program section is defined, marked by the keyword 'code',\nfollowed by the program itself;\n</pre>\n<pre>\n\n dilbegin myprogram();\n var\n   i : integer;\n   j : integer;\n\n code\n {\n   heartbeat:=PULSE_SEC*5;\n   :start:\n   exec(\"say Hello world\", self);\n   pause;\n   goto start;\n }\n dilend\n</pre>\n<pre>  This simple template does nothing but making its owner say 'Hello world' once\nevery 5 seconds. The template is called 'myprogram' and takes no arguments. The\n'pause' command waits for the program to receive a timer message, whose interval\nis set by the 'inline' variable 'heartbeat'. The 'self' variable is a unitptr\nreferring to the unit owning the DIL program. Other inline variables will be\nexplained later.\n</pre>\n<pre>  For a DIL program to work, it must be part of a *unit*: a room, player, non-player\nor object. The program uses *messages* to operate.  Your program gets activated\nwhen it receives a message that some command is being executed, or a certain amount\nof time has passed. You decide yourself in the program, what to wait for, before\nthe program continues executing.\n</pre>\n<pre>  Supposing you want your program to contain variables, you have to put them in a\nsection before the 'code' section marked 'var'. The variables are declared by\ntheir type and their name, separated by a ':' and ended by a ';'\n</pre>\n<pre>  For an example, see the program above. Variables of type 'string', 'stringlist'\nand 'integer' are saved, if the unit the program is attached to is saved with\nplayer inventory. Variables of type 'unitpr' and 'extraptr' are 'volatile'. This\nmeans that they are cleared whenever there is a chance that their contents may\nhave been rendered non usable.  This ensures that you do not have any 'loose'\npointers. However it is possible to 'secure' the contents of a 'unitptr' type\nvariable of a unit located in your local environment (the units directly 'visible'\nto the unit who owns the DIL program) (see the secure / unsecure functions).\n</pre>\n<p><br />\n<span id=\"types\"></span>\n</p>\n <h3><span class=\"mw-headline\" id=\"Data_Types:\"><b>Data Types:</b></span></h3>\n<pre>DIL supports a fixed set of types you can use and manipulate. Through these, you\ncan get and manipulate information about almost anything in the game. The types\nare listed below:\n</pre>\n<pre>---~---~---~---~---~---~---~---~---\n</pre>\n<p><br />\n<span id=\"str\"></span>\n</p>\n<pre><b>String:</b>\n</pre>\n<pre>   A string is some text. They are used for a lot of things such as command\narguments, room descriptions etc. String variables are automatically resized and\nallocated when you assign them, so you do not have to worry about the string\nlength nor allocation in your DIL programs. Strings may be compared either with\n'==' (equal to),\n'!=' (not equal),\n'&lt;=' (less than or equal to),\n'&gt;=' (greater than or equal to)\n'&lt;' (less than),\n '&gt;' (greater than.\n</pre>\n<pre>  Static strings are defined just as in the rest of the zone, within double\nquotations.  Strings may be searched easily with the 'in' operator.  Variables\nof type string are saved with DIL programs, if attached to a saved unit.\n</pre>\n<pre><b>Example:</b>\n</pre>\n<pre>  \"This is a static string\"\n</pre>\n<pre>Strings may also be added to each other, in an expression.\n</pre>\n<pre><b>Example:</b>\n</pre>\n<pre>  \"say \"+itoa(42)+\" is the answer!\"\n</pre>\n<pre><b>Example:</b>\n</pre>\n<pre>  if (self.name == self.names.[1]) ...\n</pre>\n<pre>  Elements of the string can also be accessed by referencing them by their position.\n</pre>\n<pre>  <b>Example</b>\n  if (str.[3]==f])\n  {\n  exec (\"say The 4th element is a F.\",self);\n  }\n</pre>\n<pre>  <b>Note</b>\n  Currently you can only access the single elements of a string you can not set\nthem.  In the future this will be possible.  You can still accomplish this by\ncopying one string to the other one element at a time and changing any that you\nwant something like this.\n</pre>\n<pre><b>Example</b>\ni:=0;\nln:=length (str);\nwhile (str.[i]&lt;ln)\n\t{\n\tif (str.[i]==\"f\")\n\tnewstr.[i]:=\"b\";\n\telse\n\tnewstr:=str.[i];\n\ti:=i+1;\n\t}\n\tstr:=newstr;\n</pre>\n<pre>  This snip of Dil would replace any 'f' in a string with a 'b' remember dil is\nnot case sensitive so it will also replace an 'F'.\n</pre>\n<pre>---~---~---~---~---~---~---~---~---\n</pre>\n<p><br />\n<span id=\"strl\"></span>\n</p>\n<pre><b>Stringlist:</b>\n</pre>\n<pre>  A stringlist is a list of separate strings. This is used for things such as\n(multiple) names or keywords. You may request a specified word in a stringlist\nby its number.\n<b>Example:</b>\n</pre>\n<pre>  mystring&#160;:= self.names.[2];\n</pre>\n<pre>  Returning null if out of bounds of the stringlist (see 'length()'). Static\nstringlists are defined just as in the rest of the zonefile, as a comma separated\nlist of static strings within curly brackets.\n</pre>\n<pre><b>Example:</b>\n</pre>\n<pre>  mysrtringlist&#160;:= {\"Some string\",\"another string\",\"the last string\"}\n</pre>\n<pre>  Stringlists are modified through the 'addstring()' and 'substring()' procedures.\nStringlists are searched easily by the 'in' operator. See documentation below.\nThey can also be set directly (see example above).  Variables of type string are\nsaved with DIL programs, if attached to a saved unit.\n</pre>\n<pre>  Elements of each separate string in a stringlist can be accessed by appending\na separate position at the end of the request for a string as follows:\n</pre>\n<pre><b>Example</b>\nif (strlist.[5].[3]==\"b\"){\ndo something\n}\n</pre>\n<pre><b>Note</b>\n  See the strings for more information on accessing a single element.\n</pre>\n<pre>---~---~---~---~---~---~---~---~---\n</pre>\n<p><br />\n<span id=\"int\"></span>\n</p>\n<pre><b>Integer:</b>\n</pre>\n<pre>  Non-fraction numbers can be used throughout your DIL programs.  They are given\nnormally, or in normal C style hexadecimal, preceded with '0x'. Integers are\nsigned 32-bit integers.  Variables of type string are saved with DIL programs,\nif attached to a saved unit.\n</pre>\n<pre><b>Example:</b>\n</pre>\n<pre>  0x10\n</pre>\n<pre><b>Example:</b>\n</pre>\n<pre>  2\n</pre>\n<pre>  Integers are used within expressions as both number value and boolean(true/false)\nvalues. You may use comparison between integers through the comparison operators:\n'==' (equality),\n'&lt;' (less than),\n'&gt;' (greater than),\n'&lt;=' (less or equal),\n'&gt;=' (greater or equal)\n'!=' (not equal).\n</pre>\n<p><br />\n</p>\n<pre><b>Example:</b>\n</pre>\n<pre>  if (42&lt;12) ...\n</pre>\n<pre>  Returning the boolean value (true/false) depending on the comparison between\nintegers. The result may be stored in an integer variable, and tested later, or\nused directly in an 'if' or 'while', etc.  You may also operate on boolean\nexpression themselves, using LOGICAL operators 'and','not','or', which allows\nyou to combine the expressions.\n</pre>\n<pre><b>Example:</b>\n</pre>\n<pre>  if ( not ( (self.hp&lt;42) or (self.level&gt;10) ) ) ..\n</pre>\n<pre>Integer expressions may also use a number of other operators:\n'+' (addition)\n'-' (subtraction/negation),\n'*' (multiplication),\n'/' (division),\n'|' (bitwise or, for flags),\n'&amp;' (bitwise and, for flags)\n</pre>\n<pre>Precedence rules for using these operators are still somewhat messed up.  You'd\nbetter use parenthesis where ever possible.\n</pre>\n<pre>---~---~---~---~---~---~---~---~---\n</pre>\n<p><br />\n<span id=\"intlist\"></span>\n</p>\n<pre><b>Intlist:</b>\n</pre>\n<pre>  Intlists are an array of integer types.  They can be set directly as follows:\n</pre>\n<pre><b>Example</b>\n</pre>\n<pre>wpn:={5,3,6,9,3,9};\n</pre>\n<pre>The intlists can be accessed in the same way stringlist are accessed as follows.\n</pre>\n<pre><b>Example</b>\n</pre>\n<pre>if (wpn.[5]==5)\n{\ndo something\n}\n</pre>\n<pre>The intlists are saved on savable units.\n</pre>\n<pre><b>Type:  </b><i>intlist</i>\n</pre>\n<pre>  This variable type allows you to keep an ordered list of integers with out\nhaving to create a variable for each integer.\n<b>Example:</b>  <i>Setting an intlist</i>\n<i>\n---~---~---~---~---~---~---~---~---\n</i></pre><i><pre>myintlist:={1,5,9,2,8,5};\nmyintlist.[10]:=50;\n</pre></i><i><pre>---~---~---~---~---~---~---~---~---\n</pre></i><i></i><pre><i></i>\n</pre>\n<pre>  If you set a index that is higher then the highest index, every index in\nbetween will be set to zero.  For example if you only have two values in the\nintlist and you set index value 10 to 50 all indexes between 2 and 10 will be\nset to 0.\n<b>Example:</b>  <i>Using intlists</i>\n<i>\n---~---~---~---~---~---~---~---~---\n</i></pre><i><pre>if (myintlist.[5]==5){\nstuff\n}\n</pre></i><i><pre>if (myintlist&lt;myint){\nstuff\n}\n</pre></i><i><pre>i:=0;\nln:=length(myintlist);\nwhile (i&lt;ln){\nmyintlist.[i]:=i;\ni:=i+1;\n}\n</pre></i><i><pre>---~---~---~---~---~---~---~---~---\n</pre></i><i></i><pre><i></i>\n<b>See Also:</b>\n<a href=\"#bpinsert\">Insert</a>\n<a href=\"#bpremove\">Remove</a>\n<a href=\"#eptr\">Extraptr</a>\n</pre>\n<p><br />\n<span id=\"eptr\"></span>\n</p>\n<pre><b>Extraptr:</b>\n</pre>\n<pre>  Extra descriptions, quests structures, etc can be searched and manipulated\nusing variables of this type. There is no way to declare static structures of\nthis type in DIL programs. Lists of extra descriptions are easily searched with\nthe 'in' operator (See below).  Extraptr variables are 'volatile', and thus\ncleared whenever there is a possibility that they are rendered unusable.\n</pre>\n<p>Members:\n</p>\n<table class=\"wikitable\">\n\n<tbody><tr>\n<th>member</th>\n<th>type</th>\n<th>description\n</th></tr>\n<tr>\n<td>next</td>\n<td>extraptr</td>\n<td>Points to the next linked extra description. NULL if none\n</td></tr>\n<tr>\n<td>names</td>\n<td><a href=\"/wiki/Manual:DIL_Manual/stringlist\" title=\"Manual:DIL Manual/stringlist\">stringlist</a></td>\n<td>Array of names on the extra description. NULL if none\n</td></tr>\n<tr>\n<td>vals</td>\n<td><a href=\"/wiki/Manual:DIL_Manual/integerlist\" title=\"Manual:DIL Manual/integerlist\">intlist</a></td>\n<td>Array of integers on the extra description. NULL if none\n</td></tr>\n<tr>\n<td>descr</td>\n<td><a href=\"/wiki/Manual:DIL_Manual/string\" title=\"Manual:DIL Manual/string\">string</a></td>\n<td>string of text\n</td></tr></tbody></table>\n<p><br />\n<span id=\"cptr\"></span>\n</p>\n<pre><b>Type:  </b><i>cmdptr</i>\n<b>cmdptr fields</b>\n</pre>\n<p><br />\n</p>\n<pre><b>name</b>\n            string - command name\n<b>type</b>\n            integer - command type like social or skill or just command\n<b>level</b>\n            integer - minimum level to use command\n<b>loglevel</b>\n            integer - level of character that can see the log 0 for no logs\n<b>position</b>\n            integer - minimum position to use command\n<b>next</b>\n            cmdptr - pointer to the next cmdptr\n<b>previous</b>\n            cmdptr - pointer to the previous cmdptr\n</pre>\n<p><br />\n</p>\n<pre>  The cmdptr can be used to search the command list or display all the commands.\nI0t is also now possible to sort the commands by type by defining your own command\ntypes and using the type field to sort on.\n</pre>\n<pre>  In order to get the first command in the list you use the following function:\n<b>Function:  </b><i>chead();</i>\nIf you want to get a specific command then you use the following function:\n<b>Function:  </b><i>cmdptr&#160;:= getcommand (s&#160;: string );</i>\n<b>Example:</b>\n<i>\n---~---~---~---~---~---~---~---~---\n</i></pre><i><pre>dilbegin cmdtst(arg&#160;: string);\nvar\n  cmd&#160;: cmdptr;\n  st&#160;: string;\n</pre></i><i><pre>code\n{\n   cmd&#160;:= chead();\n</pre></i><i><pre>\t  while (cmd)\n        {\n        st&#160;:= cmd.name + \" \" + itoa(cmd.level) + \" \" + itoa(cmd.type) + \" \" +\n        itoa(cmd.loglevel) + \" \" + itoa(cmd.position);\n        act(\"CMD: $2t\", A_ALWAYS, self, st, null, TO_CHAR);\n        cmd&#160;:= cmd.next;\n        }\n</pre></i><i><pre>        cmd:=getcommand(\"kick\");\n        sendtext (\"You must be \"+itoa(cmd.level+\" to use kick&amp;n\",self);\n</pre></i><i><pre>           quit;\n}\ndilend\n</pre></i><i><pre>---~---~---~---~---~---~---~---~---\n</pre></i><i></i><pre><i></i>\n</pre>\n<p><br />\n</p>\n<pre>---~---~---~---~---~---~---~---~---\n</pre>\n<p><br />\n<span id=\"unit\"></span>\n</p>\n<pre><b>The unitptr has the following fields:</b>\n</pre>\n<pre>   unitptr:\n      'names'        :stringlist (RW)\n         A list of names that matches the unit.\n      'name'         :string (RW)\n         The first name in the namelist in 'names'\n      'outside_descr' :string (RW)\n         The description of the unit from the 'outside'. f.inst.\n         the description of a boat, seen from the outside.\n      'inside_descr' :string (RW)\n         The description of the unit from the 'inside'. f.inst.\n         the description of a boat, seen from the inside.\n      'next'         :unitptr (RO)\n         The next unit in the local list of units. For instance, the\n         units in the inventory of a PC, is linked with this field.\n      'title'        :string (RW)\n         The title of the unit.\n      'extra'        :extraptr (RW)\n         Extra descriptions of the unit (identify, look at, read etc.).\n      'outside'      :unitptr (RO)\n         The outside of the unit hierarchy (carried by, contained by).\n         For instance, the contents of a bag have their 'outside'\n         field pointing to the bag.\n      'inside'       :unitptr (RO)\n         The inside of the unit hierarchy (carry, contains).\n         For instance the first unit in a PC's inventory is referenced\n         by the 'inside' field.\n      'key'       :string (RO)\n         The key that will open this unitptr\n         For instance \"big_key@blackzon\"\n\t\t          by the 'inside' field.\n      'gnext'        :unitptr (RO)\n         Next unit in the global list of units.\n      'gprevious'    :unitptr (RO)\n         Previous unit in the global list of units.\n      'hasfunc'      :integer (RO)\n         Returns TRUE if unit has special functions attached to it.\n      'max_hp'       :integer (RO/RW)\n         The maximum hitpoints of unit, RO for players, RW for mobiles.\n      'max_mana'       :integer (RO)\n         The maximum mana of the character (player or mobile).\n      'max_endurance'  :integer (RO)\n         The maximum endurance of the character (player or mobile).\n      'lifespan'       :integer (RW)\n         The lifespan of a character, write permission only on root access.\n      'hp'           :integer (RW)\n         The current hitpoints of unit. For objects, this can render\n         it 'broken' by being set low. If an unit has -1 hitpoints\n         its considered unbreakable.\n      'manipulate'   :integer (RW)\n         Bits that specify how unit can be handled, see MANIPULATE_*\n         flags in values.h and/or vme.h\n      'flags'        :integer (RW)\n         Bits that specify different properties of a unit, see\n         UNIT_FL_* in values.h and/or vme.h\n      'baseweight'   :integer (RO)\n         The empty weight of the unit. This can be set with the\n         procedure 'setweight()'\n      'weight'       :integer (RO)\n         The current weight of the unit (and its contents).\n      'capacity'     :integer (RW)\n         The amount of weight the unit can contain.\n      'height'       :integer (RW)\n         The height of a PC/NPC, the length of a rope, the size of weapons,\n         armours, and shields.\n      'alignment'    :integer (RW)\n         The alignment of the unit. [1000..-1000],\n         1000 is good, 0 is neutral, -1000 is evil.\n      'openflags'    :integer (RW)\n         Bits thats specify how a unit may be opened, locked, etc,\n         see EX_* in values.\n      'light'        :integer (RO)\n         How much light is inside the unit.\n      'bright'       :integer (RO)\n         How much the unit lights up. This can be set with the\n         procedure 'setbright()'\n      'illum'        :integer (RO)\n         How much light units inside a transparent unit create\n      'minv'         :integer (RW)\n         The 'wizard invisibility' level.\n      'spells'[]     :integer (RO)\n         The defence/skill of the different spell spheres/spells\n         The index should be one of the SPL_* in values.h and/or vme.h\n      'zoneidx'      :string (RO)\n         The unique database name (in the zone) for this unit.\n      'nameidx'      :string (RO)\n         The unique database zone name for this unit.\n      'idx'      :integer (RO)\n         The unique database index (in the zone) for this unit.\n         This provides a smart alternative to check for zoneidx\n         and nameidx. Thus if (u1.idx == u2.idx) then\n         (u1.nameidx == u2.nameidx) and (u1.zoneidx == u2.zoneidx).\n         Be warned, this value change between each reboot, so do not\n         count on it for purposes of saving.\n      'zone'         :string (RO)\n         The name of the zone the unit is in.\n      'type'         :integer (RO)\n         The type of the unit, see UNIT_ST_* in values.h and/or vme.h\n      'loadcount'    :integer (RO)\n         Returns the number of units loaded in the game\n         of this definition (zoneidx,nameidx / idx)\n</pre>\n<p><br />\n<span id=\"zptr\"></span>\n</p>\n<pre><b>Type:  </b><i>zoneptr</i>\n<b>Zone Pointer Fields</b>\n</pre>\n<p><br />\n</p>\n<pre>  <b>next</b>\n         unitptr - pointer to next zoneptr\n  <b>previous</b>\n         unitptr - pointer to previous zone\n  <b>creators</b>\n         stringlist - list of creators\n  <b>name</b>\n         string - zone name (%zone)\n  <b>title</b>\n         string - zone title (title \"\")\n  <b>rooms</b>\n         unitptr - pointer to the base room\n  <b>objs</b>\n         unitptr - pointer to the base objects of the zone\n  <b>npcs</b>\n         unitptr - pointer to base NPCs of the zone\n  <b>resetmode</b>\n         integer- reset mode of zone in 'values.h'\n  <b>resettime</b>\n         integer - the reset time of the zone\n  <b>access</b>\n         integer - the access level of the zone\n  <b>loadlevel</b>\n         integer - the loadlevel of the zone\n  <b>payonly</b>\n         integer - the paystatus of the zone\n  <b>roomcount</b>\n         integer - the number of rooms in a zone\n  <b>objcount</b>\n         integer - the numbner of objects in a zone\n  <b>npccount</b>\n         integer - the number of npcs/mobiles in a zone\n  <b>fname</b>\n         string - the filename of a zone\n  <b>notes</b>\n         string - the Zone Notes\n  <b>help</b>\n         string - the Zone Help\n</pre>\n<p><br />\n</p>\n<pre>  The 'zoneptr' works like a unitptr.  To get the first zoneptr in the global\nlist of zones you use 'zhead'.\n<b>Example: </b><i>zoneptr&#160;:= zhead();</i>\n<b>Zone list command</b>\n<i>\n---~---~---~---~---~---~---~---~---\n</i></pre><i><pre>dilbegin zonelist (arg:string);\nvar\n z:zoneptr;\n buf:string;\ncode\n{\n          z:=zhead();\n          while (z)\n          {\n          buf:=\"Name:  \"+z.name+\"&amp;n\";\n          buf:=buf+\"Filename:  \"+z.fname+\"&amp;n\";\n          buf:=buf+\"Creator:  \"+z.creators.[0]+\"&amp;n\";\n          buf:=buf+\"Notes:  &amp;n\"+z.notes+\"&amp;n&amp;n\";\n          z:=z.next;\n          }\n</pre></i><i><pre>          pagestring (buf,self);\n          quit;\n}\ndilend\n</pre></i><i><p><br />\n</p></i><i><pre>---~---~---~---~---~---~---~---~---\n</pre></i><i></i><pre><i></i>\n</pre>\n<p><br />\n<span id=\"messies\"></span>\n</p>\n <h3><span class=\"mw-headline\" id=\"Messages:\"><b>Messages:</b></span></h3>\n<pre>  In DIL, a program attached to a unit gets activated when the program receives\na message. In order to save CPU usage, there are a number of different message\ncategories which can cause activation of a program.  The 'wait()' commands first\nparameter is an integer, telling what message categories the program should\nreactivate on.  The second parameter is an expression, which also must evaluate\nto TRUE. 'pause' is just special instances of the 'wait()' command.\n</pre>\n<p><br />\n</p>\n<pre><strong>Caveat Builder: </strong>\n</pre>\n<pre>  Whenever you construct the arguments for the wait command, bear in mind that\nALL your tests will be executed EVERYTIME a message of the relevant kind comes\nthrough.  Thus you should keep the length of the activation expression to a\nreasonable minimum, and you should NEVER use the time-consuming findxxx-functions.\n</pre>\n<pre>Valid example (That prohibits a player from removing an object):\n</pre>\n<pre>:glue:\n</pre>\n<p><br />\n</p>\n<pre>\twait(SFB_CMD,command(CMD_REMOVE));\n\tu&#160;:= findunit(activator,argument,FIND_UNIT_IN_ME,null );\n\tif (u&#160;!= self)\n\t {\n\t\tgoto glue;\n\t }\n\tact(\"You can't remove $2n, it's sticky.\",\n\t   A_SOMEONE,activator,self,null,TO_CHAR););\n\tblock;\n\tgoto glue;\n</pre>\n<pre><b>See Also:</b>\n<a href=\"#findunit.html\">Dil and Findunit()</a>\n</pre>\n<pre>The message categories are as follows:\n---~---~---~---~---~---~---~---~---\n</pre>\n<p><br />\n<span id=\"sfbcmd\"></span>\n</p>\n<pre>SFB_CMD            Command message\n</pre>\n<pre>  When this flag is set, the program gets activated by all commands (legal\n  or illegal) issued by PC's or NPC's. Moving around is also considered a\n  command.\n</pre>\n<pre>  Assume a janitor executes the command '\n  Ge all from corpse',\n  And Ge interprets to 'get'\n</pre>\n<pre>  then this will occur in the DIL program:\n</pre>\n<pre>     'activator'... is a unitptr to the janitor.\n     'cmdstr'...... is a string which contains 'get'\n     'excmdstr'...... is a string which contains 'ge'\n     'excmdstr_case'...... is a string which contains 'Ge'\n     'argument'.... will contain 'all from corpse'\n</pre>\n<pre>     command(CMD_GET) will evaluate to TRUE.\n</pre>\n<p><br />\n</p>\n<pre>---~---~---~---~---~---~---~---~---\n</pre>\n<p><br />\n<span id=\"sfbdone\"></span>\n</p>\n<pre>SFB_DONE           'Command has now been executed' message\n</pre>\n<pre>  When this flag is set, the program gets activated by all successful commands\n  issued by PC's or NPC's. The 'activator', 'medium' and 'target' special\n  values are used as follows:\n</pre>\n<pre>     'activator'... The PC / NPC which executed the command\n     'medium'...... The unit which is operated upon.\n     'target'...... The target of the operation.\n</pre>\n<pre>  For example, assume the player John gives a garlic to Mary the Lumberjack\n  wife. The following values are set:\n</pre>\n<pre>     activator == John (unitptr)\n     medium    == Mushroom (unitptr)\n     target    == Mary (unitptr)\n</pre>\n<pre>  command(CMD_GIVE) will evaluate to true.\n</pre>\n<pre>  You thus know that Mary has in fact received the mushroom. It is NOT possible\n  to block (using the 'block' command) these commands since they have already\n  been executed at the time of notification.  In a 'get' command, medium would\n  be a unitptr to where the unit was taken from, and target would be the object\n  which was taken.\n</pre>\n<pre>  See the file commands.txt for a description of how the arguments are set for\n  each command. If you can not find a command in there, just ask to get it\n  implemented. Especially you should pay attention to the non-obvious SFB_DONE\n  command(CMD_AUTO_ENTER).\n</pre>\n<pre>---~---~---~---~---~---~---~---~---\n</pre>\n<p><br />\n<span id=\"sfbtick\"></span>\n</p>\n<pre>SFB_TICK           Timer message\n</pre>\n<pre>  When this flag is set, the routine gets activated by a \"clock\". The clock\n  ticks (in 1/4th of a second) are determined by the 'heartbeat' variable.\n</pre>\n<pre>     'activator'... is null.\n     'argument'.... will be empty.\n</pre>\n<pre>      command(CMD_AUTO_TICK) will evaluate to TRUE.\n---~---~---~---~---~---~---~---~---\n</pre>\n<p><br />\n<span id=\"sfbcom\"></span>\n</p>\n<pre>SFB_COM            Combat message\n</pre>\n<pre>  When this flag is set, the routine gets activated whenever a combat is in\n  progress. The unit containing the DIL program needs not be involved in the\n  combat itself:\n</pre>\n<pre>     'activator'... is a unitptr to the PC/NPC about to hit someone else.\n     'argument'.... is empty.\n</pre>\n<pre>      command(CMD_AUTO_COMBAT) will evaluate to TRUE.\n---~---~---~---~---~---~---~---~---\n</pre>\n<p><br />\n<span id=\"sfbdead\"></span>\n</p>\n<pre>SFB_DEAD           Death message\n</pre>\n<pre>  When this flag is set, the routine gets activated when a PC or NPC dies:\n</pre>\n<pre>     'activator'... will point to the PC/NPC that is about to die.\n     'argument'.... is empty.\n</pre>\n<pre>      command(CMD_AUTO_DEATH) will evaluate to TRUE\n</pre>\n<pre>  The SFB_DEAD message is sent, just as the character dies, while his items are\n  still equipped, just before the corpse is created.  The character's '.fighting'\n  field points to his primary opponent, although this person does not necessarily\n  have to be the one that killed him.\n</pre>\n<pre>  This can be exploited by making items wiz invisible (the .minv field) just as\n  the message is received, causing them to stay inside the player rather than\n  being transferred to the corpse. This does both give the ultimate crash\n  protection, as well as a means of letting items, such as bribe items, forever\n  be a part of the player (remember to make it un-wizinvis when the player\n  returns from heaven - players should not have access to items while in heaven).\n</pre>\n<pre>---~---~---~---~---~---~---~---~---\n</pre>\n<p><br />\n<span id=\"sfbmsg\"></span>\n</p>\n<pre>SFB_MSG            User message\n</pre>\n<pre>  When this flag is set, the routine gets activated when a message is passed\n  to it. Messages can be passed with the DIL commands 'sendto' and 'send':\n</pre>\n<pre>     'activator'... is a unitptr to the unit sending the message.\n     'argument'.... is a string containing possible data from the sender.\n</pre>\n<pre>      command(CMD_AUTO_MSG) will evaluate to true.\n</pre>\n<p><br />\n</p>\n<pre>  Messages are normally not generated by actions performed by the owner of the\n  program. For a program to be able to be aware of messages from the owner, a\n  keyword 'aware' should be listed just after 'dilbegin'.\n</pre>\n<pre>  When a unit is saved, normally, the DIL programs in it would restart when the\n  program is loaded. However it is possible to let DIL programs recall their\n  execution from where they left off when they where saved.  This is done by\n  listing the keyword 'recall' after the 'dilbegin'.  This is however a bit\n  limited.  Only the status of the original template are saved. Not the state\n  inside a template called as a function or procedure from inside the original\n  template. 'secure' and interrupts are not recalled upon loading the template.\n</pre>\n<p><br />\n</p>\n<pre><b>Example:</b>\n</pre>\n<pre>\n\n dilbegin recall aware mute();\n var\n    i : integer;\n\n code\n {\n    i:=10;\n    while (i&gt;0)\n    {\n       wait(SFB_CMD,command(CMD_SAY) or command(CMD_SHOUT));\n       exec(\"emote tries to make a sound, but only blood spurts through\"+\n            \"the lips\",self);\n       block;\n       i := i - 1;\n    }\n\n    i:=10;\n    while (i&gt;0)\n    {\n       wait(SFB_CMD,command(CMD_SAY) or command(CMD_SHOUT));\n       exec(\"emote tries to make a sound, but can't\",self);\n       block;\n       i := i - 1;\n    }\n\n    i:=10;\n    while (i&gt;0)\n    {\n       wait(SFB_CMD,command(CMD_SAY) or command(CMD_SHOUT));\n       exec(\"emote tries to make a loud sound, but can't\",self);\n       block;\n       i := i - 1;\n    }\n    quit;\n }\n dilend\n</pre>\n<pre>/* When attached to a PC, the pc will be unable to utter a sound the first 10\n   sound command, and blood will spurt out.\n   The next 10 sound commands, the victim just can't shout.\n   The last 10 sound commands only say will work.\n   In the end, 'quit' removes the program all together.\n   The smart thing is that the 'aware' keyword lets the program receive messages\n   from the owner (player) commands. Secondly, the keyword 'recall' makes sure\n   that the program does not start over, if the victim quits in the middle, but\n   restart at the position it had attained.\n   Do not put in the 'aware' if it is not needed. It saves some interpretation\n   time not having to pass the extra messages.\n*/\n</pre>\n<pre>---~---~---~---~---~---~---~---~---\n</pre>\n<p><br />\n<span id=\"sfbpre\"></span>\n</p>\n<pre>SFB_PRE            Command preprocessing\n</pre>\n<pre>  When this flag is set, the program is activated by a few special events\n  which can then be blocked or changed. Currently, this event is triggered\n  just prior to a spell being cast, and just prior to any sort of damage\n  being given to a target.\n</pre>\n<pre>  PRE \"command(CMD_CAST)\"\n</pre>\n<pre>  Assume a a spell is cast from player A on player B with a scroll C.\n</pre>\n<pre>     'activator'... is a unitptr to A.\n     'medium'   ... is a unitptr to C.\n     'target'   ... is a unitptr to B.\n</pre>\n<pre>     command(CMD_CAST) will evaluate to TRUE.\n</pre>\n<pre>     'argument'.... will contain a number followed by any\n                    argument to the spell itself. You should\n                    parse this number, it equals the spell number SPL_XXX.\n     'power' ....   is set to 'HM', i.e. how powerful the spell cast\n                    is going to be. YOu can change this number at will.\n                    If you decide to block the spell, you ought to set it\n                    to -1.\n</pre>\n<pre>Example:\n   wait(SFB_PRE, command(CMD_CAST));\n</pre>\n<pre>   s&#160;:= getword(argument);\n   splno&#160;:= atoi(s);\n</pre>\n<pre>   if (splno == SPL_FIREBALL_3)\n     power&#160;:= 0; /* No damage */\n   ...\n</pre>\n<p><br />\n</p>\n<pre>  PRE \"command(CMD_AUTO_DAMAGE)\"\n</pre>\n<pre>  Assume that damage is given from player A to player B with a sword C.\n</pre>\n<pre>     'activator'... is a unitptr to A.\n     'medium'   ... is a unitptr to C.\n     'target'   ... is a unitptr to B.\n</pre>\n<pre>     command(CMD_AUTO_DAMAGE) will evaluate to TRUE.\n</pre>\n<pre>     'power' ....   is set to how much damage will be given. You can change\n                    this number at will, but you should not set it to less\n                    than zero.\n</pre>\n<pre>     'argument'.... will contain three numbers that you must parse to\n                    determine what kind of damage we're talking about.\n</pre>\n<pre>                    First number is the attack group, this can be one of\n                    MSG_TYPE_XXX from values.h and/or vme.h.\n</pre>\n<pre>                    Second number is dependant on the attack group and\n                    identifies what damage compared to the group. For\n                    example WPN_XXX for weapon group.\n</pre>\n<pre>                    Third number is the body hit location, one of WEAR_XXX,\n                    (but not all of them, just hands, feet, legs, body, head,\n                     arms, i.e. the armour positions, not positions like finger\n                     or ear).\n</pre>\n<p><br />\n</p>\n<pre>Example:\n   wait(SFB_PRE, command(CMD_AUTO_DAMAGE));\n</pre>\n<pre>   s1&#160;:= getword(argument);\n   grpno&#160;:= atoi(s1);\n</pre>\n<pre>   s2&#160;:= getword(argument);\n   atkno&#160;:= atoi(s2);\n</pre>\n<pre>   s3&#160;:= getword(argument);\n   hitloc&#160;:= atoi(s3);\n</pre>\n<pre>   if (grpno == MSG_TYPE_SPELL)\n   {\n      if ((s2 == SPL_FINGER_DEATH))\n      {\n          act(\"Your scarabaeus lights up as it protects your life force.\");\n          power&#160;:= -1;\n          block;\n      }\n   }\n   ...\n</pre>\n<p><br />\n</p>\n<pre>---~---~---~---~---~---~---~---~---\n</pre>\n<pre><b><i>A note upon activating a DIL program</i></b>\n</pre>\n<pre>This is what you can't do:\n</pre>\n<pre>  If a DIL program is already active, e.g. it is sending a message or\n  perhaps using \"exec\" to perform an action, then it can not be activated.\n  Thus, any active DIL program is unable to catch further messages.\n  Imagine this setting:\n</pre>\n<pre>  You have five program P1..P5. P1 sends a message, which is intercepted\n  by P2. P2 now sends a message, but since P1 is busy it can not process\n  the message. P3..P5 are however possible candidates.\n  Assume P3 sends a message, and P4 acts upon it. P4 now sends a message\n  and the ONLY program which can catch it is P5, since all the other programs\n  are \"busy\". If P5 sends a message no-one can act upon it. When P5\n  returns, so does P4, P3, P2 and finally P1.\n</pre>\n<p><br />\n<span id=\"built_in\"></span>\n</p>\n <h3><span class=\"mw-headline\" id=\"Built-in_Variables:\"><b>Built-in Variables:</b></span></h3>\n<p><br />\n<span id=\"cmdstr\"></span>\n</p>\n<pre>'cmdstr'\n   This variable is a string which contains the \"command\" which was entered\n   by a player. The result of adding:\n</pre>\n<pre>      cmdstr + \" \" + argument\n</pre>\n<pre>   is the entire string as entered by the player.\n   The 'cmdstr' is EXPANDED by the interpreter, so assume a player\n   types 's' then the string is expanded to 'south'.\n</pre>\n<p><br />\n<span id=\"excmdstr\"></span>\n</p>\n<pre>'excmdstr'\n   This variable is a string which contains the \"first string\" which was entered\n   by a player. The result of adding:\n</pre>\n<pre>      excmdstr + \" \" + argument\n</pre>\n<pre>   is the entire string as entered by the player. The 'excmdstr' is not\n   EXPANDED by the interpreter, but it is converted to lower case. So\n   assume a player types 'S' then the string is returned as 's'.  The\n   'excmdstr' is however changed to all lower case if you don't want\n   this see 'excmdstr_case'.\n</pre>\n<p><br />\n<span id=\"excmdstr_case\"></span>\n</p>\n<pre>'excmdstr_case'\n   This variable is a string which contains the \"first string\" which was entered\n   by a player. The result of adding:\n</pre>\n<pre>      excmdstr_case + \" \" + argument\n</pre>\n<pre>   is the entire string as entered by the player.\n   The 'excmdstr' is not changed in anyway from how a player types it.\n   If a player types 'S' then the 'excmdstr_case' will have 'S' in it.\n</pre>\n<p><br />\n</p>\n<pre>---~---~---~---~---~---~---~---~---\n</pre>\n<p><br />\n<span id=\"self\"></span>\n</p>\n<pre>'self'\n   This variable is a unitptr to the unit owning the DIL program.\n   For C++ people, this is like the 'this' pointer.\n   For example, if Mary has a program, then self.title equals\n   \"Mary the Lumberjack wife\"\n</pre>\n<pre>---~---~---~---~---~---~---~---~---\n</pre>\n<p><br />\n<span id=\"activator\"></span>\n</p>\n<pre>'activator'\n   This variable is a unit pointer to the unit which activated the DIL\n   program. It is set if 'activator' issued a command or unknown command\n   and the program was setup to catch it, with&#160;: wait (SFB_CMD...).\n   See description of messages for more information.\n</pre>\n<pre>---~---~---~---~---~---~---~---~---\n</pre>\n<p><br />\n<span id=\"targ\"></span>\n</p>\n<pre>'target'\n   This variable is a unit pointer to the unit which is the target of the\n   current operation. For 'done' messages this could for example be the\n   destination in a give command.\n   See description of messages for more information.\n</pre>\n<pre>---~---~---~---~---~---~---~---~---\n</pre>\n<p><br />\n<span id=\"medium\"></span>\n</p>\n<pre>'medium'\n   This variable is a unit pointer to the unit which was used during an\n   operation. For 'done' messages this could for example be a bag which\n   was the medium in a get operation.\n   See description of messages for more information.\n</pre>\n<pre>---~---~---~---~---~---~---~---~---\n</pre>\n<p><br />\n<span id=\"power\"></span>\n</p>\n<pre>'power'\n   This variable is an integer which can be reassigned. It is used in\n   permission messages and in a few done messages. For example a permission\n   request to damage a person with 100 damage would have power equal 100.\n   This could then be reduced to 50 by assigning a new number.\n   See description of messages for more information.\n</pre>\n<pre>---~---~---~---~---~---~---~---~---\n</pre>\n<p><br />\n<span id=\"argu\"></span>\n</p>\n<pre>'argument'\n   This variable is a string, showing the argument of a command resulting\n   in the activation of the DIL program. See SFB_CMD for example.\n</pre>\n<pre>---~---~---~---~---~---~---~---~---\n</pre>\n<p><br />\n<span id=\"hb\"></span>\n</p>\n<pre>'heartbeat'\n   This is the DIL programs heartbeat. It can be assigned runtime to\n   change the rate with which SFB_TICK is activated. Do not set it\n   too low, and remember that it is specified in 1/4th of a second.\n   use the constant PULSE_SEC to multiply your wanted delay, for\n   Example:\n      heartbeat&#160;:= PULSE_SEC*25; /* Tick every 25 seconds */\n</pre>\n<pre>---~---~---~---~---~---~---~---~---\n</pre>\n<p><br />\n<span id=\"null\"></span>\n</p>\n<pre>'null'\n   This is a null pointer.\n</pre>\n<pre>---~---~---~---~---~---~---~---~---\n</pre>\n<p><br />\n<span id=\"weather\"></span>\n</p>\n<pre>'weather'\n   This is the state of the mud-weather. It will equal one of the\n   SKY_XXX values in values.h and/or vme.h.\n</pre>\n<pre>---~---~---~---~---~---~---~---~---\n</pre>\n<p><br />\n<span id=\"bvrealtime\"></span>\n</p>\n<pre>'realtime'\n   This variable returns the number of seconds passed since 1970 something.\n   For C buffs this is equivalent to time(NULL).\n</pre>\n<pre>---~---~---~---~---~---~---~---~---\n</pre>\n<p><br />\n<span id=\"mmmm\"></span>\n</p>\n<pre>'mudday'\n'mudhour'\n'mudmonth'\n'mudyear'\n   These variables lets your program keep track of the time in the mud.\n   They all have integer types.\n</pre>\n<p><br />\n<span id=\"const\"></span>\n</p>\n <h3><span class=\"mw-headline\" id=\"DIL_constructs:\"><b>DIL constructs:</b></span></h3>\n<pre>DIL offers a set of construct for you to program with.\n</pre>\n<pre>---~---~---~---~---~---~---~---~---\n</pre>\n<p><br />\n<span id=\"dcif\"></span>\n</p>\n<pre><b>if:</b>\n    The if statement is much like C. It takes any type as\n    argument. Non integers are considered 'TRUE' if they are\n    not null.\n</pre>\n<pre><b>Example:</b>\n</pre>\n<pre>\n\n   dilbegin foo();\n   code\n   {\n     if (self.hp&gt;10)\n     {\n       exec(\"say Hehe!\",self);\n     }\n     else\n     {\n       exec(\"say ouch!\", self);\n     }\n   }\n   dilend\n</pre>\n<pre><b>Example:</b>\n</pre>\n<pre>\n\n   dilbegin foo();\n   code\n   {\n     if (self.loaded&gt;10)\n     {\n       exec(\"say its getting crowded!\",self);\n     }\n   }\n   dilend\n</pre>\n<pre><b>Example:</b>\n</pre>\n<pre>\n\n   dilbegin foo();\n   code\n   {\n     if (self.loaded&lt;10)\n       exec(\"say plenty of room!\",self);\n   }\n   dilend\n</pre>\n<pre>---~---~---~---~---~---~---~---~---\n</pre>\n<p><br />\n<span id=\"dcgoto\"></span>\n</p>\n<pre><b>goto:</b>\n    The goto statement lets you jump about in the code.\n    Labels in your DIL programs, for 'goto' or interrupts\n    are defined within ':'. For an example, see the program below.\n</pre>\n<pre><b>Example:</b>\n</pre>\n<pre>\n\n dilbegin foo();\n   code\n   {\n     :mylabel:\n     exec(\"say Hello world\",self);\n     pause;\n     goto mylabel;\n   }\n   dilend\n</pre>\n<pre>---~---~---~---~---~---~---~---~---\n</pre>\n<p><br />\n<span id=\"dcwhile\"></span>\n</p>\n<pre><b>while:</b>\n    The while statement lets you execute a series of\n    statements while an expression evaluates to TRUE.\n</pre>\n<pre><b>Example:</b>\n</pre>\n<pre>\n\n dilbegin foo();\n   code\n   {\n     while (not self.inside) {\n       exec(\"say I own nothing\", self);\n       pause;\n     }\n     exec(\"say ahh.. now i own something\", self);\n   }\n   dilend\n</pre>\n<pre>---~---~---~---~---~---~---~---~---\n</pre>\n<p><br />\n<span id=\"dcbreak\"></span>\n</p>\n<pre><b>break:</b>\n    The break statement makes you break out of any\n    loop you're currently in.\n</pre>\n<pre><b>Example:</b>\n</pre>\n<pre>\n\n dilbegin foo();\n   code\n   {\n     while (self.inside) {\n       if (self.position &amp;lt POSITION_SLEEPING)\n         break;\n       exec(\"say I own something\", self);\n       pause;\n     }\n   }\n   dilend\n</pre>\n<pre>---~---~---~---~---~---~---~---~---\n</pre>\n<p><br />\n<span id=\"dccont\"></span>\n</p>\n<pre><b>continue:</b>\n    The continue statement makes you jump to the top\n    of any loop you're currently in.\n</pre>\n<pre><b>Example:</b>\n</pre>\n<pre>\n\n   dilbegin foo();\n   code\n   {\n     while (self.inside) {\n       if (self.position &amp;lt POSITION_SLEEPING)\n         break;\n       pause;\n       if (self.hp&lt;0) continue;\n       exec(\"say I own something\", self);\n       pause;\n     }\n   }\n   dilend\n</pre>\n<pre>---~---~---~---~---~---~---~---~---\n</pre>\n<p><br />\n<span id=\"ongoto\"></span>\n</p>\n<pre><b>on <i>n</i> goto <i>la</i>, <i>lb</i>, ..., <i>ln</i>:</b>\n</pre>\n<pre>    This construct is an easy way of performing a goto operation\n    based on the result of an integer. The integer value 'n' must\n    be zero or positive and less than the number of labels specified\n    in the label-list. If n is outside this range, the on-goto operation\n    is skipped and execution continues at the next instruction.\n</pre>\n<pre>    Based on the value of 'n' execution continues at the label\n    corresponding to number 'n' in the list. I.e. if n is 0, then\n    execution continues at the first specified label, if n is 1\n    then at the second, etc. etc.\n</pre>\n<p><br />\n</p>\n<pre><b>Example:</b>\n</pre>\n<pre>  Assume you have an integer 'i' larger than zero, which takes\n  on 0, 1, 2, 3, 4 or 5. Based on each value you need to take a\n  different action, this is how you can do it:\n</pre>\n<pre>\n\n     on i goto grin, laugh, grin, nada, poke, laugh;\n     log(\"Value was not in the range 0..5\");\n     quit;\n\n       :laugh:\n       exec(\"grin\", self);\n       goto ...;\n\n       :grin:\n       exec(\"cackle\", self);\n       goto ...;\n\n       :blank:\n       exec(\"cry\", self);\n       goto ...;\n\n       :poke:\n       exec(\"smirk\", self);\n       goto ...;\n \nIt is often used in this context\n</pre>\n<pre>\n\n     on rnd(0,4) goto l1, l2, l3, l4, l5;\n\n     :l1:\n     bla;\n\n     :l2:\n     bla;\n\n     ....\n\n \n</pre>\n<pre>---~---~---~---~---~---~---~---~---\n</pre>\n<p><br />\n<span id=\"forea\"></span>\n</p>\n<pre><b>foreach:</b>\n  Foreach is an easy way to process all the units in the\n  local environment relative to the 'self' executing the\n  foreach. Foreach takes care of creating a list of local\n  units, and of securing them. You can use both break and\n  continue in a foreach statement. The unit executing the\n  foreach ('self') is always a part of the foreach.\n</pre>\n<pre>      It is important to understand that the units in the local\n      environment are relative to the 'self' executing the foreach.\n</pre>\n<pre><b>Example:</b>\n    This foreach is copied onto the spell caster, and hence all units\n    relative to the spell caster (i.e. self) are processed in the foreach.\n    Assume that it was executed on the spell caster's staff, then all units\n    found would be relative to the staff, i.e. the spell caster's inventory.\n</pre>\n<pre>\n\n ...\n    foreach (UNIT_ST_PC|UNIT_ST_NPC, u)\n    {\n       if (u.hp &lt; u.max_hp)\n       {\n          act(\"Warm raindrops fall upon you, cleaning your wounds.\",\n              A_ALWAYS, u, null, null, TO_CHAR);\n          u.hp := u.hp + 6;\n          if (u.hp &gt; u.max_hp)\n            u.hp := u.max_hp;\n       }\n       else\n         act(\"Warm raindrops fall upon you.\",\n             A_ALWAYS, u, null, null, TO_CHAR);\n       pause;\n    }\n ...\n</pre>\n<p><br />\n<span id=\"assgn\"></span>\n</p>\n <h3><span class=\"mw-headline\" id=\"Assignment:\"><b>Assignment:</b></span></h3>\n<pre>    You can assign values to the variables you declare\n    in your 'var' section, and some of the built-in\n    variables. This is  done by the ':=' operator.\n    Note that you can also assign a variable the result\n    of an expression\n    (the addition of strings below as an example)\n</pre>\n<pre><b>Example:</b>\n</pre>\n<pre>\n\n   dilbegin foo();\n   var\n     myvarsl : stringlist;\n     myvars : string;\n   code\n   {\n     :start:\n     myvarsl := {\"a string\",\"another\",\"the first\"};\n     myvars := self.name+\" XX \";\n     myvarsl.[2] := \"the last\";\n     myvarsl.[3] := \"illegal\";  /* Will not work since [3] is not defined */\n     pause;\n     goto start:\n   }\n   dilend\n</pre>\n<p><br />\n<span id=\"express\"></span>\n</p>\n <h3><span class=\"mw-headline\" id=\"Expressions:\"><b>Expressions:</b></span></h3>\n<pre>  The expressions used in assignment can return any\n  of the types you can declare variables. Also they might return\n  fail or null. An expression returning fail will not result\n  in any action being taken. Fail is returned when you\n  request a field from a null pointer, or the like.\n</pre>\n<pre><b>Example:</b>\n</pre>\n<pre>\n\n   dilbegin foo();\n   var\n     myvarsl : stringlist;\n     myvars : string;\n     myvarint : integer;\n     myvaredp : extraptr;\n     myvarunit : unitptr;\n   code\n   {\n     :start:\n     myvarunit := self.inside.next;\n     myvarsl := {\"a string\",\"another\",\"the last\"};\n     myvars := self.name+\" XX \"+itoa(self.hp);\n     myvarint := activator.hp;\n     myvaredp := \"Rabbit Stew Complete\" in activator.quests;\n     pause;\n     goto start:\n   }\n   dilend\n</pre>\n<pre>---~---~---~---~---~---~---~---~---\n</pre>\n<p><br />\n<span id=\"ops\"></span>\n</p>\n <h3><span class=\"mw-headline\" id=\"Operators:\"><b>Operators:</b></span></h3>\n<pre>  DIL features many other operators. For integers,\n  '&lt;', '&gt;', '&lt;=', '&gt;=', '!=' '==' signify less than,\n  greater than, less or equal, greater or equal, not equal,\n  and equality operators. Furthermore, you can compare\n  strings with '==' or '$=' for equality test, and '!='\n  for non equality. Pointers may also use '==' and '!='\n  and you may force DIL to compare pointers, even for\n  strings with the '#=' pointer-equality operator.\n  The '$=' and '#=' is considered obsolete, and only\n  used for backward compatibility.\n</pre>\n<pre>---~---~---~---~---~---~---~---~---\n</pre>\n<p><br />\n<span id=\"ein\"></span>\n</p>\n<pre><b>in:</b>\n\tThe special operator 'in' is a multipurpose operator for\n\ta lot of things. It allows you to search through\n\tquests and extra descriptions, stringlists and search\n\tfor words in strings.\n</pre>\n<pre>---~---~---~---~---~---~---~---~---\n</pre>\n<p><br />\n<span id=\"esins\"></span>\n</p>\n<pre>string 'in' string\n   Argument 1: A string to find.\n   Argument 2: A string to search.\n   Return: TRUE, if first string is found in second string.\n</pre>\n<pre><b>Example:</b>\n</pre>\n<pre>\n\n   dilbegin foo();\n   code\n   {\n     if (\"guard\" in activator.title)\n       exec(\"say hello guard\",self);\n     pause;\n   }\n   dilend\n</pre>\n<pre>---~---~---~---~---~---~---~---~---\n</pre>\n<p><br />\n<span id=\"esinsl\"></span>\n</p>\n<pre>string 'in' stringlist\n   Argument 1: A string to find.\n   Argument 2: A stringlist to search.\n   Returns: 1.. if first string is found in stringlist, or 0 if it is\n            non existent. If found the number equals the index of the\n            string found plus one.\n</pre>\n<pre>Example 1:\n  s&#160;:= \"c\";\n  sl&#160;:= {\"a\",\"b\",\"c\",\"d\"};\n  i&#160;:= s in sl;\n</pre>\n<pre>  The result of 'i' is 3, and sl.[i-1] equals \"c\" (s).\n</pre>\n<pre>Example 2:\n</pre>\n<pre>\n\n   dilbegin foo();\n   code\n   {\n     if (\"james\" in activator.names)\n       exec(\"say hello james.\",self);\n     pause;\n   }\n   dilend\n</pre>\n<pre>---~---~---~---~---~---~---~---~---\n</pre>\n<p><br />\n<span id=\"esine\"></span>\n</p>\n<pre>string in extraptr\n   Argument 1: A string to find.\n   Argument 2: An extra description list to search.\n   Return: Extraptr to first entry with string matching .names or\n           null if none. (names must be exact letter by letter\n           match, although case is ignored).\n</pre>\n<pre><b>Example:</b>\n</pre>\n<pre>\n\n   dilbegin foo();\n   code\n   {\n     if (\"Rabbit Stew Complete\" in activator.quests) {\n       exec(\"say wow!, you helped Mary get her stew!\", self);\n       exec(\"app \", self);\n     }\n     pause;\n   }\n   dilend\n</pre>\n<p><br />\n<span id=\"funcs\"></span>\n</p>\n <h3><span class=\"mw-headline\" id=\"Functions:\">Functions:</span></h3>\n<pre>  DIL features an extended set of built-in functions\n  for extended program control. Built-in functions can be part of\n  any expression in DIL. The built-in functions are\n  listed later.\n</pre>\n<pre><b>Example:</b>\n</pre>\n<pre>\n\n   dilbegin foo();\n   code\n   {\n     exec(\"say I exist in \"+itoa(self.loaded)+\"copies\", self);\n     pause;\n   }\n   dilend\n</pre>\n<pre>  DIL also lets you use templates as functions, but in a\n  limited way. Using templates as functions, you may only\n  use the return value to assign it to one of the variables\n  declared in the 'var' section. No fields.\n</pre>\n<pre><b>Example:</b>\n</pre>\n<pre>\n\n   dilbegin integer bar(s:string);\n   code\n   {\n     exec(\"say \"+s,self);\n     return rnd(1,10);\n   }\n   dilend\n</pre>\n<pre>\n\n   dilbegin foo();\n   external\n     integer bar(s:string);\n   var\n     myint:integer;\n   code\n   {\n     myint := bar(\"rolling the dice.\");\n     exec(\"say I rolled a \"+itoa(myint));\n     pause;\n   }\n   dilend\n</pre>\n<pre>---~---~---~---~---~---~---~---~---\n</pre>\n<p><br />\n<span id=\"fquit\"></span>\n</p>\n<pre>quit:\n  This simple command quits the entire DIL program, even if\n  called while inside a procedure or function.\n</pre>\n<pre>---~---~---~---~---~---~---~---~---\n</pre>\n<p><br />\n<span id=\"fret\"></span>\n</p>\n<pre>return:\n  Return from a call to a procedure template (no return type\n  declared). The execution continues from where the procedure\n  was called.\n</pre>\n<pre>---~---~---~---~---~---~---~---~---\n</pre>\n<p><br />\n<span id=\"fret2\"></span>\n</p>\n<pre>return():\n  Return from a call to a function (return type declared).\n  The expression inside the parenthesis evaluates to the value\n  returned.\n</pre>\n<pre>---~---~---~---~---~---~---~---~---\n</pre>\n<pre>  DIL also allows for game-time *symbolic* resolving of\n  function/procedure names. This allows you to pass template names\n  as string arguments and call them in your program. This kind of\n  function call requires taxing look ups and type check runtime, so\n  use the normal kind of procedures if possible.\n</pre>\n<pre>  In effect, the syntax of a symbolic call is similar to that of\n  a normal, except you use a string variable as function name\n  instead of the real function name. If the string variable contains\n  a valid reference to a procedure/function, and all the argument\n  types matches the found templates argument types, the call\n  is made. Otherwise, the call is skipped. Note that you will get no\n  type check by the compiler when using symbolic references.\n</pre>\n<p><br />\n<span id=\"fields\"></span>\n</p>\n <h3><span class=\"mw-headline\" id=\"Fields:\"><b>Fields:</b></span></h3>\n<pre>The 'extraptr' and 'unitptr' types contain information which is available to\nyou by using fields. For example (self is a unitptr), self.inside is a\nunitptr to what is inside the 'self' unit. (Hence '.inside' is the field).\nAnd self.inside.outside is a unitptr to self (assuming that something is\nactually inside self, otherwise self.inside would evaluate to null).\nSome fields may not be changed by DIL programs directly but must be modified\nindirectly using certain procedure calls in DIL. Others may not be changed\nat all. All are readable for DIL programs.\n</pre>\n<pre>The extraptr structure is used for several things. The primary is\nextra descriptions for units, and quest data. Keywords in the 'names'\nfield and the actual description/data in the 'descr' field.\n</pre>\n<pre>In the following (RW) means the value may be assigned new values by DIL,\nwhile (RO) means the the value only can be read. A (RO) value might be\npossible to change through built-in functions/procedures\n---~---~---~---~---~---~---~---~---\n</pre>\n<p><br />\n<span id=\"eptr\"></span>\n</p>\n<pre><b>Extraptr:</b>\n</pre>\n<pre>  Extra descriptions, quests structures, etc can be searched and manipulated\nusing variables of this type. There is no way to declare static structures of\nthis type in DIL programs. Lists of extra descriptions are easily searched with\nthe 'in' operator (See below).  Extraptr variables are 'volatile', and thus\ncleared whenever there is a possibility that they are rendered unusable.\n</pre>\n<p>Members:\n</p>\n<table class=\"wikitable\">\n\n<tbody><tr>\n<th>member</th>\n<th>type</th>\n<th>description\n</th></tr>\n<tr>\n<td>next</td>\n<td>extraptr</td>\n<td>Points to the next linked extra description. NULL if none\n</td></tr>\n<tr>\n<td>names</td>\n<td><a href=\"/wiki/Manual:DIL_Manual/stringlist\" title=\"Manual:DIL Manual/stringlist\">stringlist</a></td>\n<td>Array of names on the extra description. NULL if none\n</td></tr>\n<tr>\n<td>vals</td>\n<td><a href=\"/wiki/Manual:DIL_Manual/integerlist\" title=\"Manual:DIL Manual/integerlist\">intlist</a></td>\n<td>Array of integers on the extra description. NULL if none\n</td></tr>\n<tr>\n<td>descr</td>\n<td><a href=\"/wiki/Manual:DIL_Manual/string\" title=\"Manual:DIL Manual/string\">string</a></td>\n<td>string of text\n</td></tr></tbody></table>\n<p><br />\n<span id=\"unit\"></span>\n</p>\n<pre><b>The unitptr has the following fields:</b>\n</pre>\n<pre>   unitptr:\n      'names'        :stringlist (RW)\n         A list of names that matches the unit.\n      'name'         :string (RW)\n         The first name in the namelist in 'names'\n      'outside_descr' :string (RW)\n         The description of the unit from the 'outside'. f.inst.\n         the description of a boat, seen from the outside.\n      'inside_descr' :string (RW)\n         The description of the unit from the 'inside'. f.inst.\n         the description of a boat, seen from the inside.\n      'next'         :unitptr (RO)\n         The next unit in the local list of units. For instance, the\n         units in the inventory of a PC, is linked with this field.\n      'title'        :string (RW)\n         The title of the unit.\n      'extra'        :extraptr (RW)\n         Extra descriptions of the unit (identify, look at, read etc.).\n      'outside'      :unitptr (RO)\n         The outside of the unit hierarchy (carried by, contained by).\n         For instance, the contents of a bag have their 'outside'\n         field pointing to the bag.\n      'inside'       :unitptr (RO)\n         The inside of the unit hierarchy (carry, contains).\n         For instance the first unit in a PC's inventory is referenced\n         by the 'inside' field.\n      'key'       :string (RO)\n         The key that will open this unitptr\n         For instance \"big_key@blackzon\"\n\t\t          by the 'inside' field.\n      'gnext'        :unitptr (RO)\n         Next unit in the global list of units.\n      'gprevious'    :unitptr (RO)\n         Previous unit in the global list of units.\n      'hasfunc'      :integer (RO)\n         Returns TRUE if unit has special functions attached to it.\n      'max_hp'       :integer (RO/RW)\n         The maximum hitpoints of unit, RO for players, RW for mobiles.\n      'max_mana'       :integer (RO)\n         The maximum mana of the character (player or mobile).\n      'max_endurance'  :integer (RO)\n         The maximum endurance of the character (player or mobile).\n      'lifespan'       :integer (RW)\n         The lifespan of a character, write permission only on root access.\n      'hp'           :integer (RW)\n         The current hitpoints of unit. For objects, this can render\n         it 'broken' by being set low. If an unit has -1 hitpoints\n         its considered unbreakable.\n      'manipulate'   :integer (RW)\n         Bits that specify how unit can be handled, see MANIPULATE_*\n         flags in values.h and/or vme.h\n      'flags'        :integer (RW)\n         Bits that specify different properties of a unit, see\n         UNIT_FL_* in values.h and/or vme.h\n      'baseweight'   :integer (RO)\n         The empty weight of the unit. This can be set with the\n         procedure 'setweight()'\n      'weight'       :integer (RO)\n         The current weight of the unit (and its contents).\n      'capacity'     :integer (RW)\n         The amount of weight the unit can contain.\n      'height'       :integer (RW)\n         The height of a PC/NPC, the length of a rope, the size of weapons,\n         armours, and shields.\n      'alignment'    :integer (RW)\n         The alignment of the unit. [1000..-1000],\n         1000 is good, 0 is neutral, -1000 is evil.\n      'openflags'    :integer (RW)\n         Bits thats specify how a unit may be opened, locked, etc,\n         see EX_* in values.\n      'light'        :integer (RO)\n         How much light is inside the unit.\n      'bright'       :integer (RO)\n         How much the unit lights up. This can be set with the\n         procedure 'setbright()'\n      'illum'        :integer (RO)\n         How much light units inside a transparent unit create\n      'minv'         :integer (RW)\n         The 'wizard invisibility' level.\n      'spells'[]     :integer (RO)\n         The defence/skill of the different spell spheres/spells\n         The index should be one of the SPL_* in values.h and/or vme.h\n      'zoneidx'      :string (RO)\n         The unique database name (in the zone) for this unit.\n      'nameidx'      :string (RO)\n         The unique database zone name for this unit.\n      'idx'      :integer (RO)\n         The unique database index (in the zone) for this unit.\n         This provides a smart alternative to check for zoneidx\n         and nameidx. Thus if (u1.idx == u2.idx) then\n         (u1.nameidx == u2.nameidx) and (u1.zoneidx == u2.zoneidx).\n         Be warned, this value change between each reboot, so do not\n         count on it for purposes of saving.\n      'zone'         :string (RO)\n         The name of the zone the unit is in.\n      'type'         :integer (RO)\n         The type of the unit, see UNIT_ST_* in values.h and/or vme.h\n      'loadcount'    :integer (RO)\n         Returns the number of units loaded in the game\n         of this definition (zoneidx,nameidx / idx)\n</pre>\n<p><br />\n<span id=\"uobj\"></span>\n</p>\n<pre><b>if the type is UNIT_ST_OBJ</b>\n</pre>\n<pre>      'objecttype'   :integer (RW)\n         The type of an object, see ITEM_* in values.h and/or vme.h for types.\n      'value'[]      :integer (RW)\n         Values for an object. The meaning of the values differ\n         from object type to object type. Index should be [0..4].\n         These values are used differently for each object type.\n      'objectflags'  :integer (RW)\n         Bits specifying special properties for an object. Some\n         combinations may not be logical, see OBJ_* in values.h and/or vme.h\n      'cost'         :integer (RW)\n         The basic cost of an object. (old gold value)\n      'rent'         :integer (RW)\n         The basic cost of renting an object. Mostly used on very\n         special objects. (old gold value)\n      'equip'        :integer (RO)\n         The position in equipment. This is used by units in a PC/NPC's\n         inventory to tell if they are equipped by that PC/NPC.\n         use the 'addequip()' and 'unequip()' procedures.\n</pre>\n<p><br />\n<span id=\"uroom\"></span>\n</p>\n<pre><b>if the type is UNIT_ST_ROOM</b>\n</pre>\n<pre>      Note: the descr fields of exits are available as standard extra\n         keywords, ie. 'north' ,'east',...,'down'.\n         Example:\n           ex&#160;:= 'north' in self.extra;\n</pre>\n<pre>      'exit_names'[]  :stringlist (RW)\n         The names matching the exit name 'open grate' The index should\n         be one of NORTH EAST SOUTH WEST UP DOWN in values.h and/or vme.h\n         Example:\n           sl&#160;:= self.exit_names[SOUTH];\n           act(\"The $2t slides open as you press the button.\",\n                A_ALWAYS, activator, sl.[0], null, TO_CHAR);\n      'exit_info'[]  :integer (RW)\n         Bits specifying the conditions of the exits, see EX_* in\n         values.h and/or vme.h The index should be one of NORTH EAST SOUTH WEST\n         UP DOWN in values.h and/or vme.h\n      'exit_to'[]    :unitptr (RO)\n         The unit, the direction exits to. The index should\n         be one of NORTH EAST SOUTH WEST UP DOWN in values.h and/or vme.h\n         You may not change the directions through DIL programs.\n      'roomflags'    :integer (RW)\n         Bits specifying properties of the room, see ROOM_FL_* in\n         values.h and/or vme.h\n      'movement'     :integer (RW)\n         The type of movement in the room, see SECT_* in values.h and/or vme.h\n</pre>\n<p><br />\n<span id=\"upcnpc\"></span>\n</p>\n<pre><b>if the type is UNIT_ST_PC or UNIT_ST_NPC </b>\n</pre>\n<pre>      'speed'        :integer (RO)\n         The current default combat-speed (as seen by wstat)\n      'fighting'     :unitptr (RO)\n         The unit the PC/NPC is fighting.\n      'master'       :unitptr (RO)\n         The unit the PC/NPC is following.\n      'follower'     :unitptr (RO)\n         The first follower of a PC/NPC. There is currently no way\n         of finding other followers, except using a foreach loop in\n         the local environment.\n      'exp'          :integer (RO)\n         The number of experience points for PC, or experience\n         quality of monster. The exp can be set by the function\n         'experience()'\n      'charflags'     :integer (RW)\n         Bits specifying by spells affects and other PC/NPC affects,\n         and many other things, see CHAR_* in values.h and/or vme.h\n      'lastroom'     :unitptr (RO)\n         The room the player just left.\n      'mana'         :integer (RW)\n         The amount of mana a PC/CHAR has left.\n      'dex_red'      :integer (RO)\n         The amount of DEX reduction the PC/NPC suffers due to\n         encumbrance or otherwise.\n      'endurance'    :integer (RW)\n         The amount of endurance a PC/NPC has left.\n      'attack_type'  :integer (RW)\n         The non-weapon attack type of a PC/NPC.\n      'race'         :integer (RW)\n         The race of a PC/NPC, see RACE_* in values.h and/or vme.h\n      'sex'          :integer (RW)\n         The sex of a PC/NPC, see SEX_* in values.h and/or vme.h\n      'level'        :integer (RO)\n         The level of a PC/NPC.\n      'position'     :integer (RW)\n         The position of a PC/NPC, see POSITION_* in values.h and/or vme.h\n         affected by the 'position_update()' procedure\n      'abilities'[]  :integer (RO)\n         The abilities of a PC/NPC. Index should be ABIL_* in values.h and/or vme.h\n      'weapons'[]    :integer (RO)\n         The weapon skills of a PC/NPC. Index should be WPN_* in values.h and/or vme.h\n      'opponentcount' :integer (RO)\n         The number of opponents the player is fighting.\n</pre>\n<p><br />\n<span id=\"unpc\"></span>\n</p>\n<pre><b>if the type is UNIT_ST_NPC </b>\n</pre>\n<pre>      'defaultpos'   :integer (RW)\n         The default position of an NPC, see POSITION_* in values.h and/or vme.h\n\t  'natural_armour'   :integer (RW)\n\t     The natural armour of the NPC when naked.\n      'npcflags'     :integer (RW)\n         Some small options for NPC's see NPC_* in values.h and/or vme.h\n\t\t       'switched'   :unitptr (RW)\n\t\t\t      Character that is switched into this NPC.\n</pre>\n<p><br />\n<span id=\"upc\"></span>\n</p>\n<pre><b>if the type is UNIT_ST_PC</b>\n</pre>\n<pre>      'birth'         :integer (RO)\n         The time a PC was created.\n\t  'editing'         :integer (RO)\n\t     Is the PC editing?  TRUE for yes FALSE for no.\n      'hometown'      :integer (RO)\n         The hometown of a PC.\n      'pcflags'       :integer (RW)\n         The setup of player options. See PC_* in values.h and/or vme.h\n      'playtime'      :integer (RO)\n         The time a PC has played.\n      'skill_points'   :integer (RW)\n         The amount of unused skill points the PC has.\n      'ability_points' :integer (RW)\n         The amount of unused ability points the PC has.\n\t        'exptol' :integer (RW)\n         The amount of experience player needs to level\n      'skills'[]     :integer (RO)\n         The skills of a PC. Index should be SKI_* in values.h and/or vme.h\n      'guild'        :string (RW)\n         The guild the PC belongs to.\n      'prompt'        :string (RW)\n         The players prompt string..\n      'crimes'       :integer (RW)\n         The number of crimes the PC has.\n      'full'         :integer (RW)\n         How hungry the PC is.\n      'thirst'       :integer (RW)\n         How thirsty the PC is.\n      'drunk'        :integer (RW)\n         How drunk the PC is.\n      'quests'       :extraptr (RW)\n         The quests a PC is finishing/has finished.\n      'info'         :extraptr (RW)\n         The info structure of a PC.\n      'acc_balance'  : integer (RO)\n         If the game is in accounting mode, then this returns the balance\n         of the player, what would be shown on balance in wstat &lt;player&gt; acc.\n      'acc_total'  : integer (RO)\n         If the game is in accounting mode, then this returns the total\n         credit of the player, what would be shown on total in wstat\n         &amp;ltplayer&amp;gt acc.\n</pre>\n<p><br />\n<span id=\"built_func\"></span>\n</p>\n <h3><span class=\"mw-headline\" id=\"Built-In_Functions:\">Built-In Functions:</span></h3>\n<pre>    The following are definitions and documentation for the\n  built-in functions in DIL. The definitions are not\n  definitions 'as such', but serve to distinguish arguments\n  in the documentation below.\n</pre>\n<p><br />\n</p>\n<pre>---~---~---~---~---~---~---~---~---\n</pre>\n<p><br />\n<span id=\"bfasctime\"></span>\n</p>\n<pre>string asctime(i&#160;: integer)\n   i&#160;: the time to convert in seconds (<a href=\"#bvrealtime\">realtime</a> variable)\n</pre>\n<pre>   Returns: The seconds converted into an ascii format date of the following\n            form  \"Mon Nov 18 18:49:08 1996\"\n</pre>\n<pre>   Example:\n      log(asctime(realtime));\n</pre>\n<pre>&lt;/PRE\n</pre>\n<p><br />\n<span id=\"bfstrcmp\"></span>\n</p>\n<pre><b>Function:</b>  <i>integer strcmp( s1:string, s2:string)&#160;;</i>\n</pre>\n<pre>  <b>s1</b>\n         first string\n  <b>s2</b>\n         second string\n</pre>\n<pre> <b>returns</b>\n  <b>-1</b>\n         if s1 &lt; s2\n  <b>0</b>\n         if s1 = s2\n  <b>1</b>\n         if s1 &gt; s2\n</pre>\n<p><br />\n</p>\n<pre>This allows you to compare strings with case sensitivity in place.  If\nyou don't care about the case of the string use the normal '==' '&gt;',\n'&lt;', '&lt;=', '&gt;=', symbols.\n<b>example:</b>\n<i>\n---~---~---~---~---~---~---~---~---\n</i></pre><i><pre>if (strcmp(\"I Care about Capitals\",s2)==0))\n        {\n        sendtext (\"You care I can see.&amp;n\",self);\n        quit;\n        }\n</pre></i><i><p><br />\n</p></i><i><pre>---~---~---~---~---~---~---~---~---\n</pre></i><i></i><pre><i></i>\n</pre>\n<p><br />\n<span id=\"bfstrncmp\"></span>\n</p>\n<pre><b>Function:</b>  <i>integer strcmp( s1:string, s2:string l :integer)&#160;;</i>\n</pre>\n<pre>  <b>s1</b>\n         first string\n  <b>s2</b>\n         second string\n  <b>l</b>\n         amount of significant digits to compare\n</pre>\n<pre> <b>returns</b>\n  <b>-1</b>\n         if s1 &lt; s2\n  <b>0</b>\n         if s1 = s2\n  <b>1</b>\n         if s1 &gt; s2\n</pre>\n<p><br />\n</p>\n<pre>This allows you to compare strings with case sensitivity in place and it\nallows you to choose how much of the strings are compared.\n<b>example:</b>\n<i>\n---~---~---~---~---~---~---~---~---\n</i></pre><i><pre>if (strcmp(\"Mark Carper\",s2,4)==0))\n        {\n        sendtext (\"Hi Mark how is it going?&amp;n\",self);\n                quit;\n        }\n</pre></i><i><p><br />\n</p></i><i><pre>---~---~---~---~---~---~---~---~---\n</pre></i><i></i><pre><i></i>\n</pre>\n<p><br />\n</p>\n<pre>---~---~---~---~---~---~---~---~---\n</pre>\n<p><br />\n<span id=\"bftextformat\"></span>\n</p>\n<pre>string textformat(s&#160;: string)\n   s&#160;: The text string to format. The string is formatted according to\n       the escape format codes as defined in one of the other documents.\n</pre>\n<pre>   Returns: The formatted string which will automatically adapt to each\n            individual player's settings.\n</pre>\n<pre>   Example:\n      ts&#160;:= note.extra.descr;\n      rs&#160;:= textformat(ts);\n</pre>\n<p><br />\n</p>\n<pre>---~---~---~---~---~---~---~---~---\n</pre>\n<p><br />\n<span id=\"bfsplind\"></span>\n</p>\n<pre>integer spellindex(s&#160;: string)\n   s  : The abbreviated or full spell name\n</pre>\n<pre>   Returns: -1 if no such spell, otherwise it returns the spell index\n            for that spell.\n</pre>\n<pre>   Example:\n      s&#160;:= \"cu li wo\"; /* cure light wounds */\n      i&#160;:= spellindex(s);\n</pre>\n<pre>---~---~---~---~---~---~---~---~---\n</pre>\n<p><br />\n<span id=\"bfsplinf\"></span>\n</p>\n<pre>string spellinfo(idx&#160;: integer, i1&#160;: integer, i2&#160;: integer, i3&#160;: integer,\n                 i4&#160;: integer, i5&#160;: integer, i6&#160;: integer, i7&#160;: integer, )\n</pre>\n<pre>    idx&#160;: The spell index (SPL_XXX). You might want to use spellindex\n          to find this value.\n</pre>\n<pre>    Returns:\n      The full name of the spell, or the empty string if no such spell.\n</pre>\n<pre>    All the integer parameters are set to the following values:\n      i1  : Spell realm (MAG / DIC)\n      i2  : Spell sphere (SPL_XXX)\n      i3  : Mana usage\n      i4  : 0 if a non-offensive spell, non-zero otherwise\n      i5  : Resistance required (SPLCST_XXX)\n      i6  : Mediums (MEDIA_XXX)\n      i7  : Targets (FIND_UNIT_XXX &amp; TAR_XXX)\n</pre>\n<pre>  Example:\n    s&#160;:= \"cu li wo\"; /* cure light wounds */\n    i&#160;:= spellindex(s);\n    s&#160;:= spellinfo(i, i1, i2, i3, i4, i5, i6, i7);\n    /* s &amp; i1 - i7 now set */\n</pre>\n<p><br />\n<span id=\"bpbeginedit\"></span>\n</p>\n<pre><b>Function:</b>  <i>beginedit ( u&#160;: unitptr);</i>\n</pre>\n<pre>  <b>u</b>\n         the PC unit doing the editing\n  <b>return</b>\n         When done  editing it returns SFB_EDIT and activator is set to PC\n</pre>\n<pre>The 'BEGINEDIT' function sets a PC into editing mode.  while in edit mode\nthe PC field 'editing is set to true.  Once the PC is done editing a 'SFB_EDIT'\nmessage is sent to the unit editing to continue on with the DIL.\nIf for some reason the PC needs to break\nout of the editor before it is done editing then the Dil needs to call\nthe 'killedit' function\n<a href=\"#sect-beginedit\">interrupt editing before done</a>\n</pre>\n<pre><b>example:</b>\n<i>\n---~---~---~---~---~---~---~---~---\n</i></pre><i><pre>dilbegin edextra ();\nvar\n        temp:string;\ncode\n{\n        beginedit (self);\n        wait(SFB_EDIT,self==activator)&#160;;\n        temp:=textformat(argument);\n        addextra (self.extra,\"general\",temp);\n        quit;\n}\ndilend\n</pre></i><i><pre>---~---~---~---~---~---~---~---~---\n</pre></i><i></i><pre><i></i>\nThe previous DIL is an example of how you could make a command to set the\ngeneral extra which is the characters description when you do 'look player'\n</pre>\n<p><br />\n</p>\n<pre>---~---~---~---~---~---~---~---~---\n</pre>\n<p><br />\n<span id=\"bfcancarry\"></span>\n</p>\n<pre>integer can_carry(ch&#160;: unitptr, u&#160;: unitptr, n&#160;: integer)\n   ch&#160;: The character to check\n   u  : The unit to check if he can carry.\n   n  : How many copies of that unit.\n</pre>\n<pre>   Returns: 0 if 'ch' can carry 'n' times 'u'.\n            1 if 'n' items are too many (his hands are full)\n            2 if 'n' times 'u' are too heavy\n</pre>\n<pre>   Example:\n</pre>\n<pre>      i&#160;:= can_carry(activator, item, 1);\n</pre>\n<pre>      if (i == 1)\n        exec(\"say Your hands are full!\", self);\n      else if (i == 2)\n        exec(\"say You cant carry that much weight.\", self);\n      else\n        exec(\"give \"+item.name+\" to \"+activator.name, self);\n</pre>\n<pre>---~---~---~---~---~---~---~---~---\n</pre>\n<p><br />\n<span id=\"bffits\"></span>\n</p>\n<pre>string fits( char&#160;: unitptr, obj&#160;: unitptr, pos&#160;: integer );\n   char: Character which we want to test if obj can be fitted upon\n   obj:  The object we want to see if fits char.\n   pos:  -1 or WEAR_XXX\n   Returns: Empty string if ok, or a textual description of the size problem.\n</pre>\n<pre>   Fits tests if \"obj\" can be worn by \"char\" in position \"pos\". If\n   pos is -1, then fits automatically figures out the default worn\n   position for \"obj\".\n</pre>\n<pre>   Example:\n</pre>\n<pre>      s&#160;:= fits(self, obj, -1);\n      if (s&#160;!= \"\")\n        exec(\"say Don't buy it, its \"+s, self);\n</pre>\n<p><br />\n<span id=\"bfreplace\"></span>\n</p>\n<pre><b>Function:</b>  <i>string replace( t :string, n&#160;: string, o&#160;: string);</i>\n</pre>\n<pre>  <b>t</b>\n         the target string you want to replace\n  <b>n</b>\n         what you want to replace the target with\n  <b>o</b>\n         the original string\n  <b>return</b>\n         the string with the old string replaced by the new string\n</pre>\n<pre>This function replaces all occurences of a string in another string with a\nnew string.\n<b>Example:</b>\n<i>\"Jafar %t% %l%\"&#160;:= replace(%n%,pc.name,\"%n% %t% %l%\");</i>\n<i>\"Jafar the human %l%\"&#160;:= replace(%t%,pc.title,\"Jafar %t% %l%\");</i>\n<i>\"Jafar the human 1\"&#160;:= replace(%l%,itoa(pc.vlevel),\"Jafar the human %l%\");</i>\n</pre>\n<p><br />\n<span id=\"bfrestore\"></span>\n</p>\n<pre><b>Function:</b>  <i>unitptr restore( filename&#160;: string , u&#160;: unitptr );</i>\n</pre>\n<pre>  <b>filename</b>\n         The name of the Unit file\n  <b>u</b>\n         The Unit you want to restore into or null if none\n  <b>Return</b>\n         if 'u' null returns a pointer to the Unit loaded, if 'u' not null returns null and loads Units from the specified file into the unit 'u'\n</pre>\n<pre>restore loads a copy of a unit or units which were previously saved with the\n'store' command. Just as with \"load\", the unit is put inside the unit which\nexecutes the restore command unless the 'u' argument is not null.  If the 'u'\nargument is an unitptr like room, object, npc, or pc the items restored will be\nplaced inside the 'u' Unit..\n<b>Note</b>, It is only possible to restore items as long as the main-database\ncontains a reference for the unit 'name@zone'.  Use 'Store' and 'Restore'\nsparingly, remember that items saved in player's inventories are automatically\nsaved in this instance.\nThe 'store' and 'restore' are perfect for operations such as mud mailing\nobjects from player to player, storage devices for players that will keep\ninventory through a reboot.  Even the ability to save a players inventory while\nthey fight in an arena and restore it to them undamaged when finished.  Finally\nit could be used to save a donation room through reboots since it can be used on\na room to store the contents of a room any NPC or objects in the room would be\nsaved through reboot.\n<b>Disk access is always slow</b>.\nIf you use 'Restore' on a continuous basis always attempt to keep file sizes to\na minimum for quick loading.  Otherwise you might cause serious delays on the\nserver.  If the Dil that uses Restore saves at certain times try to make it so\nthe saves are spread out over as large amounts of time as possible.\n</pre>\n<pre><b>Example 1:</b>\n<i>\n---~---~---~---~---~---~---~---~---\n</i></pre><i><pre>dilbegin chest_load ();\nvar\n        waist:unitptr;/*to hold the null returned in this example*/\n        chest:unitptr;/*pointer to the storage chest*/\ncode\n{\nchest:=load (\"chest@myzone\");/*get the container*/\nif (chest==null)\n        {\n        log (\"Error\");/*log an error*/\n        quit;\n        }\n</pre></i><i><pre>waist:=restore(\"chest.\"+self.zoneidx,chest);\n/*\nrestore given filename into chest\nwaist can be ignored in this dil since it is not used.\n*/\nlink (chest, self);/*link chest into room*/\nquit;/*dil load routine done destroy self.*/\n}\ndilend\n</pre></i><i><pre>---~---~---~---~---~---~---~---~---\n</pre></i><i></i><pre><i></i>\n<b>Example 2:</b>\n<i>\n---~---~---~---~---~---~---~---~---\n</i></pre><i><pre>dilbegin chest_load ();\nvar\n        chest:unitptr;/*item to be loaded*/\ncode\n{\nchest:=restore(\"chest.\"+self.zoneidx,null);/*restore into chest*/\nif (chest== null)/*see if something was restored*/\n        chest:=load(\"donate_chest@\"+self.zoneidx);\n        /*load a new one if there is nothing restored*/\n</pre></i><i><pre>link (chest, self);/*link item into room*/\nquit;/*destroy the load dil.*/\n}\ndilend\n</pre></i><i><pre>---~---~---~---~---~---~---~---~---\n</pre></i><i></i><pre><i></i>\n<b>Note:</b>  Example 1 is to be used if 'storall' was used not storing a container.\nExample 2 is for items stored with 'store' with the container saved as\nwell.\n<b>See Also</b>\n<a href=\"#bpstore\">Store a Unit to a Unit file</a> and\n<a href=\"#bfdelunit\">Delete a Unit file</a>.\n</pre>\n<p><br />\n</p>\n<pre>---~---~---~---~---~---~---~---~---\n</pre>\n<p><br />\n<span id=\"bfmelee\"></span>\n</p>\n<pre>integer meleeattack ( ch&#160;: unitptr, vict&#160;: unitptr,\n                     bonus&#160;: integer, wtype&#160;: integer )\n   ch    : The character which should make an additional attack.\n   vict  : The victim of the attack.\n   bonus&#160;: Any penalty or bonus added to the attack.\n   wtype&#160;: The weapon type of the attack, if a valid type then that is\n           used for the attack purpose, otherwise the default weapon/hand\n           attack is used.\n</pre>\n<pre>   result: 'ch' performs a melee attack (using whatever weapon is wielded\n           or his bare hands) against 'vict'. Returns the amount of damage\n           given (-1 is failed).\n</pre>\n<pre>   If wtype is within a valid weapon range (WPN_XXX) any weapon will\n   be bypassed, and the value will be used as the attacktype. Good\n   for things like \"meleeattack(ch, vict, bonus, WPN_CIRCLE_KICK)\"\n   if you want person to be able to perform an extra attack even\n   though wielding a weapon or something. Note that this will require\n   BOTH a weapon type WPN_CIRCLE_KICK and a skill \"kick\" in order for\n   it to work.\n</pre>\n<p><br />\n<span id=\"bfmeleedamage\"></span>\n</p>\n<pre><b>Function:  </b>\n<i>meleedamage ( c&#160;: unitptr, v&#160;: unitptr, b&#160;: integer, wt&#160;: integer );</i>\n</pre>\n<pre>  <b>c</b>\n         the character that should make an additional attack\n  <b>v</b>\n         the character being attacked\n  <b>b</b>\n         any penalty or bonus added to the attack.\n  <b>wt</b>\n         the weapon type of the attack, if a valid type then that is used for the attack purpose, otherwise the default weapon/hand attack is used.\n  <b>returns</b>\n         The amount of damage done or -1 for failed\n</pre>\n<pre>ch' performs an attack (using whatever weapon is wielded or his bare hands) against 'vict'.\nIf wtype is within a valid weapon range (WPN_XXX) any weapon will be bypassed,\nand the value will be used as the attacktype.  Good for things like \"meleeattack\n(ch, vict, bonus, WPN_CIRCLE_KICK)\"  If you want person to be able to perform an\nextra attack even though wielding a weapon or something.  Note that this will\nrequire BOTH a weapon type WPN_CIRCLE_KICK and a skill \"kick\" in order for it to\nwork.\n<b>Example:</b>\n<i>\n---~---~---~---~---~---~---~---~---\n</i></pre><i><pre>dilbegin kick(arg&#160;: string);\nexternal\n   provoked_attack (victim&#160;: unitptr, ch&#160;: unitptr);\n</pre></i><i><pre>var\n   bonus&#160;: integer;\n   targ  : unitptr;\n</pre></i><i><pre>code\n{\n   if ((self.type == UNIT_ST_PC) and (self.weapons[WPN_KICK] &lt;= 0))\n   {\n      act(\"You must practice first.\", A_ALWAYS, self, null, null, TO_CHAR);\n      quit;\n   }\n</pre></i><i><pre>   if (arg == \"\")\n   {\n      if (self.fighting)\n      {\n         targ&#160;:= self.fighting;\n         goto kick;\n      }\n</pre></i><i><pre>      act(\"Kick who?\", A_SOMEONE, self, null, null, TO_CHAR);\n      quit;\n   }\n</pre></i><i><pre>   targ&#160;:= findunit(self, arg, FIND_UNIT_SURRO, null);\n</pre></i><i><pre>   if ((targ == null) or not visible(self, targ))\n   {\n      act(\"That person is not here!\", A_SOMEONE, self, null, null, TO_CHAR);\n      quit;\n   }\n</pre></i><i><pre>   if (not (targ.type &amp; (UNIT_ST_PC | UNIT_ST_NPC)))\n   {\n      act(\"You can't kick that, silly!\", A_SOMEONE, self, null, null,\n          TO_CHAR);\n      quit;\n   }\n</pre></i><i><pre>   if (targ == self)\n   {\n      act(\"You kick yourself.\", A_HIDEINV, self, null, null,\n          TO_CHAR);\n      act(\"$1n kicks $1mself.\", A_HIDEINV, self, null, null,\n          TO_ROOM);\n      quit;\n   }\n</pre></i><i><pre>   if ((targ.type==UNIT_ST_PC) and\n   (self.type==UNIT_ST_PC))\n  {\nif (not(isset (self.pcflags, PC_PK_RELAXED)))\n  {\n  act (\"You are not allowed to do this unless you sign the book of blood.\",\n  A_ALWAYS,self,null,null,TO_CHAR);\n  quit;\n  }\n</pre></i><i><pre>if (not(isset (targ.pcflags, PC_PK_RELAXED)))\n  {\n  act (\"You are not allowed to do this unless $2e signs the book of blood.\",\n  A_ALWAYS,self,targ,null,TO_CHAR);\n  quit;\n  }\n  }\n</pre></i><i><p><br />\n</p></i><i><pre>   :kick:\n   /* Penalty for wielding a weapon while kicking! */\n   if (equipment(self, WEAR_WIELD))\n     bonus&#160;:= -25;\n   else\n     bonus&#160;:= +25;\n   if (self.endurance &lt; 2)\n     act(\"You are too exhausted to attempt that.\", A_ALWAYS, self, null,\n         null, TO_CHAR);\n   else self.endurance&#160;:= self.endurance - 2;\n   provoked_attack (targ, self);\n   bonus&#160;:= meleeattack(self, targ, (bonus+self.level), WPN_KICK);\n   quit;\n}\ndilend\n</pre></i><i><pre>---~---~---~---~---~---~---~---~---\n</pre></i><i></i><pre><i></i>\n</pre>\n<p><br />\n<span id=\"bfmid\"></span>\n</p>\n<pre><b>Function:</b>  <i>string mid ( o&#160;: string, s&#160;: integer, e&#160;: integer );</i>\n</pre>\n<pre>  <b>o</b>\n         the original string to be parsed\n  <b>s</b>\n         The starting point of the string to be parsed out\n  <b>e</b>\n         the ending point of the string to be parsed out\n  <b>return</b>\n         the portion of the string defined by the 's' and 'e' values\n</pre>\n<pre>This function parses the string passed to it and returns the portion of the string\n defined by the start value and the end value that is also passed to the function.\n<b>Example:</b>  <i>\"rock\"&#160;:= mid (\"sprocket\",3,6);</i>\n</pre>\n<pre>---~---~---~---~---~---~---~---~---\n</pre>\n<p><br />\n<span id=\"bfmonstr\"></span>\n</p>\n<pre>string moneystring(amt&#160;: integer, verbose&#160;: integer)\n   amt    : The amount of money\n   verbose: True if an expanded string (copper pieces) or false\n            if abbreviated money types (cp).\n   result&#160;: The moneystring for the given currency.\n</pre>\n<pre>---~---~---~---~---~---~---~---~---\n</pre>\n<p><br />\n<span id=\"bfeq\"></span>\n</p>\n<pre>unitptr equipment ( u&#160;: unitptr , i&#160;: integer )\n   u&#160;: The character to search.\n   i&#160;: What equipment to find, any of the WEAR_XXX macros.\n   result: Returns the unit on 'u' which is equipped on position 'i'.\n           See WEAR_* in values.h and/or vme.h\n</pre>\n<p><br />\n<span id=\"bftolower\"></span>\n</p><p><br />\n</p>\n<pre><b>Function:</b> <i>string tolower ( s&#160;: string );</i>\n   <b>s</b>\n         String to lower case\n  <b>return</b>\n         the string passed in lower cased\n</pre>\n<pre>This function returns a copy of the string passed in but with out capitals.\n <b>Example:</b> <i>\"hello!\"&#160;:=  tolower(\"HELLO!\");</i>\n</pre>\n<p><br />\n<span id=\"bftoupper\"></span>\n</p>\n<pre><b>Function:</b>  <i>string toupper ( s&#160;: string );</i>\n</pre>\n<pre>  <b>s</b>\n         String to lower case\n  <b>return</b>\n         the string passed in lower cased\n</pre>\n<pre>This function returns a copy of the string passed in with all characters changed\nto be capitalized.\n<b>Example:</b>  <i>\"HELLO!\"&#160;:= toupper (\"hello!\");</i>\n</pre>\n<p><br />\n</p>\n<pre>---~---~---~---~---~---~---~---~---\n</pre>\n<p><br />\n<span id=\"bfvis\"></span>\n</p>\n<pre>integer visible(u1&#160;: unitptr, u2&#160;: unitptr)\n   u1: The character who is looking at u2\n   u2: The unit which the character u1 is trying to see.\n   return: TRUE if u1 can see u2, FALSE otherwise.\n   Example: if (visible(self, victim)) ...\n</pre>\n<pre>---~---~---~---~---~---~---~---~---\n</pre>\n<p><br />\n<span id=\"bfop\"></span>\n</p>\n<pre>integer opponent(u1&#160;: unitptr, u2&#160;: unitptr)\n   u1, u2: Two characters\n   return: TRUE if u1 is in combat with u2, FALSE otherwise.\n   Example: if (opponent(self, victim)) ...\n</pre>\n<pre>   When in a combat, you are usually only melee-attacking one opponent,\n   although you may have many other opponents. This function lets you\n   check if you are directly / indirectly an opponent to another unit.\n</pre>\n<pre>---~---~---~---~---~---~---~---~---\n</pre>\n<p><br />\n<span id=\"bfpurse\"></span>\n</p>\n<pre>integer purse(u&#160;: unitptr, coinage&#160;: integer)\n   u&#160;: The unit to check\n   coinage: The money type (e.g. gold, silver), one of IRON_PIECE, etc.\n   Returns: The number of such units found.\n   Example: if (purse(self, PLATINUM_PIECE) &gt; 10)\n              exec(\"say I am loaded with platinum!\", self);\n</pre>\n<pre>---~---~---~---~---~---~---~---~---\n</pre>\n<p><br />\n<span id=\"bfatoi\"></span>\n</p>\n<pre>integer atoi ( s&#160;: string )\n   s&#160;: A string with a number.\n   return: The number in the string.\n   Example: i&#160;:= atoi(\"42\");\n</pre>\n<p><br />\n<span id=\"bfcheckpassword\"></span>\n</p>\n<pre><b>Function:</b>  <i>integer check_password( u&#160;: unitptr, s&#160;: string )&#160;;</i>\n</pre>\n<pre>  <b>u</b>\n         the unit that you want to check the password of\n  <b>s</b>\n         the password you are using to check\n  <b>Return</b>\n         Returns an integer TRUE if pcname is the units password FALSE if not\n</pre>\n<pre>This function checks the string against the units password and returns TRUE\nif they match.\n<b>Example:</b>\n<i>\n---~---~---~---~---~---~---~---~---\n</i></pre><i><pre>if (not check_password(pc,arg))\n        {\n        sendtext (arg+\" is not \"+pc.name\"'s password.\",self);\n                quit;\n        }\n</pre></i><i><p><br />\n</p></i><i><pre>---~---~---~---~---~---~---~---~---\n</pre></i><i></i><pre><i></i>\n</pre>\n<p><br />\n</p>\n<pre>---~---~---~---~---~---~---~---~---\n</pre>\n<p><br />\n<span id=\"bfcomm\"></span>\n</p>\n<pre>integer command ( cmd&#160;: string or integer )\n   cmd&#160;: A string of the full typed command, e.g. \"push\" or \"say\".\n         Alternatively you can specify one of the macros defined in\n         values.h and/or vme.h, e.g. CMD_SAY\n return: Whether the command specified by the activator is the one of\n         the argument.\n</pre>\n<pre>It is noteworthy, that unlike simple compares like this;\n</pre>\n<pre>\tif (\"spook\" in cmdstr) {\n\t...\n\t...\n\t}\nor\n\tif (cmdstr == \"spook\") {\n\t...\n\t...\n\t}\n</pre>\n<pre>where the first will activate even if the cmdstr is \"nospook\", and the\nsecond only if cmdstr equals the word \"spook\" to the letter, the\nfollowing construct will activate as long as the contents\nof cmdstr doesn't conflict with cmd;\n</pre>\n<pre>\tif (command(\"spook\")) {\n\t...\n\t...\n\t}\n</pre>\n<pre>ie, it will receive the same kind of treatment as a 'regular' command.\nThat means that you provide ease of use to the user (allowing shorthand\nnotation), while securing that you're doing what the user wants.\n<strong>CAVEAT</strong> Builder:\nIf you use a string argument as cmd, be sure that\nthere are no white-space in it, ie, that the argument does only\nconsist of letters.\n</pre>\n<pre>Example:\n    command(\"spook\");\n</pre>\n<pre>    is a valid string, while this construct;\n</pre>\n<pre>    command(\"spook him\");\n</pre>\n<pre>    is NOT valid. The reason of that is that cmdstr only contains the\n    FIRST word of the input from the player, and thus the latter\n    construct could never evaluate to true. This should be evident\n    taking the above information into account, as \"spook him\" could\n    never equal \"spook\" (which would indeed be the text in cmdstr\n    if the player entered the string \"spook him\".)\n</pre>\n<p><br />\n<span id=\"bfdelstr\"></span>\n</p>\n<pre><b>Function:</b>  <i>integer delstr( filename&#160;: string )&#160;;</i>\n</pre>\n<pre>  <b>filename</b>\n         The name of the String file to be deleted\n  <b>Return</b>\n         Returns an integer TRUE if deleted FALSE if not\n</pre>\n<pre>The delstr is used to delete files that are used with the 'loadstr' and\n'savestr'       functions.  The delstr function will only delete files that\neach individual Zone has access to which is set up in the Zonelist file in the\nVME etc directory.\n<b>Example:</b>\n<i>\n---~---~---~---~---~---~---~---~---\n</i></pre><i><pre>dilbegin news|del (\"arg&#160;: string /*filename to be deleted);\nvar\n        ret:integer;/*to hold the return value if deleted or not*/\ncode\n{\nret:= delstr(\"news.txt\");\nif (!ret)\n        {\n        log (\"File not deleted.\");\n        quit;\n        }\n</pre></i><i><pre>sendtext (\"News file deleted[&amp;]n\",self);\nquit;/*dil delete routine done\n}\ndilend\n</pre></i><i><p><br />\n</p></i><i><pre>---~---~---~---~---~---~---~---~---\n</pre></i><i></i><pre><i></i>\n<b>See Also</b> <i>\n<a href=\"#bfloadstr\">Load String file</a> and\n<a href=\"#bfsavestr\">Save String file</a></i>\n</pre>\n<p><br />\n<span id=\"bfdelunit\"></span>\n</p>\n<pre><b>Function:</b>  <i>integer delunit( filename&#160;: string )&#160;;</i>\n</pre>\n<pre>  <b>filename</b>\n         The name of the Unit file to be deleted.\n  <b>Return</b>\n         Returns an integer TRUE if deleted FALSE if not delunit is used to delete files that are used with the 'Restore' and 'store' functions.\n</pre>\n<pre><b>Example:</b>\n<i>\n---~---~---~---~---~---~---~---~---\n</i></pre><i><pre>dilbegin chest_del (\"arg&#160;: string /*filename to be deleted*/);\nvar\n        ret:integer;/*to hold the return value if deleted or not*/\ncode\n{\nret:= delstr(\"chest.file\");\nif (!ret)\n        {\n        log (\"File not deleted.\");\n        quit;\n        }\n</pre></i><i><pre>sendtext(\"Chest file deleted[&amp;]n\",self);\nquit;/*dil delete routine done\n}\ndilend\n</pre></i><i><pre>---~---~---~---~---~---~---~---~---\n</pre></i><i></i><pre><i></i>\n<b>See Also</b>\n<a href=\"#bfrestore\">Restore a Unit from a Unit file</a> and\n<a href=\"#bpstore\">Store Units to a Unit file</a>.\n</pre>\n<p><br />\n</p>\n<pre>---~---~---~---~---~---~---~---~---\n</pre>\n<p><br />\n<span id=\"bfdd\"></span>\n</p>\n<pre>integer dildestroy( s&#160;: string, u&#160;: unitptr )\n   s&#160;: name of dil template to delete.\n   u&#160;: unit to remove program from.\n   return: Whether a program using a template with same name as in 's'\n           attached to unit 'u' was deleted.\n</pre>\n<pre>---~---~---~---~---~---~---~---~---\n</pre>\n<p><br />\n<span id=\"bfdf\"></span>\n</p>\n<pre>integer dilfind( s&#160;: string, u&#160;: unitptr )\n   s&#160;: name of dil template to find.\n   u&#160;: unit to find program in.\n   return: Whether a program using a template with same name as in 's'\n           attached to unit 'u' was found.\n</pre>\n<pre>---~---~---~---~---~---~---~---~---\n</pre>\n<p><br />\n<span id=\"bfitoa\"></span>\n</p>\n<pre>string itoa ( i&#160;: integer )\n   i&#160;: A number.\n   return: A string with the number.\n   Example: s&#160;:= itoa(42);\n</pre>\n<pre>---~---~---~---~---~---~---~---~---\n</pre>\n<p><br />\n<span id=\"bfisaff\"></span>\n</p>\n<pre>integer isaff ( u&#160;: unitptr , i&#160;: integer )\n   u&#160;: A unit to be examined.\n   i&#160;: An id of an affect, see ID_* in values.h and/or vme.h\n   return: TRUE, if unit 'u' is affected by affect id 'i'\n</pre>\n<p><br />\n<span id=\"bfislight\"></span>\n</p>\n<pre><b>Function:  </b><i>integer islight ( u&#160;: unitptr )</i>\n</pre>\n<pre>  <b>u</b>\n         Unit that you are checking\n  <b>returns</b>\n         <i>TRUE' if item is a light, 'FALSE' if it is notway to small', 'to small', 'way to large', 'to large', or null if fits</i>\n</pre>\n<pre>Simply checks the item to see if it is a light.\n</pre>\n<p><br />\n<span id=\"bfisplayer\"></span>\n</p>\n<pre><b>Function:</b>  <i>integer isplayer( pcname&#160;: string )&#160;;</i>\n</pre>\n<pre>  <b>pcname</b>\n         the name of the player being checked\n  <b>Return</b>\n         Returns an integer TRUE if pcname is a player FALSE if not\n</pre>\n<pre>This function is used to find out if a string you pass to it is a player or not.\nThis can be used and is used to find out if a player is truly a player that an\nAdministrator is deleting with out having that player on line.\n<b>Example:</b>\n<i>\n---~---~---~---~---~---~---~---~---\n</i></pre><i><pre>if (not isplayer(arg))\n        {\n        sendtext (arg+\" is not a character.&amp;n\",self);\n        quit;\n        }\n</pre></i><i><p><br />\n</p></i><i><pre>---~---~---~---~---~---~---~---~---\n</pre></i><i></i><pre><i></i>\n</pre>\n<p><br />\n</p>\n<pre>---~---~---~---~---~---~---~---~---\n</pre>\n<p><br />\n<span id=\"bfisset\"></span>\n</p>\n<pre>integer isset ( i&#160;: integer , bit&#160;: integer )\n   i&#160;: An integer to examine.\n   bit&#160;: A set of bits to match.\n   return: TRUE, if bits in 'bit' is set in 'i'.\n   Example: if (isset(self.manipulate, MANIPULATE_TAKE)) ...\n</pre>\n<pre>---~---~---~---~---~---~---~---~---\n</pre>\n<p><br />\n<span id=\"bfpaychk\"></span>\n</p>\n<pre>integer paycheck( u1&#160;: unitptr, u2:unitptr)\n   u1&#160;: unit to check against\n   u2&#160;: player to check access for\n   return: TRUE if the player u2 has pay access to the location\n\tin which the unit u1 is located. FALSE if the player does not\n\thave access. Using non-players as u2 will return TRUE. The\n\tfunction checks if the player has pay-access (if needed) to\n\tthe zone in which u1 is located.\n</pre>\n<pre>---~---~---~---~---~---~---~---~---\n</pre>\n<p><br />\n<span id=\"bffindu\"></span>\n</p>\n<pre>unitptr findunit ( u&#160;: unitptr , s&#160;: string , i&#160;: integer , l&#160;: unitptr )\n     u&#160;: The unit the local environment is relative to.\n     s&#160;: A string with name of the unit to find.\n     i&#160;: The environment, where to look for it, see FIND_UNIT_*\n         in values.h and/or vme.h.\n     l&#160;: An optional list of units to search.\n return: If the unit is found, the function returns that unit.\n          Returns null if nothing found.\n</pre>\n<pre>  The first argument is typically the char that's looking for something,\n  i.e. if Mary needs a spoon to stir the pot, she'll be the first argument.\n</pre>\n<pre>  The second argument is what you're looking for, represented by a string.\n  In the above mentioned example, that'd be \"spoon\".\n</pre>\n<pre>  For the second or third argument, you have a choice, as you'll only need to\n  use one of them, and let the other be 0 or null.  For instance, if you have\n  a pointer to Mary's kitchen utensil pot, you can use the line:\n</pre>\n<pre>     findunit(mary, \"spoon\", 0, pot);\n</pre>\n<pre>  Or you can just let her look around for it with:\n</pre>\n<pre>     findunit(mary, \"spoon\", FIND_UNIT_INVEN or FIND_UNIT_SURRO, null);\n</pre>\n<pre>  You can use all the FIND_UNIT_ values defined in values.h and/or vme.h, if you\n  want to look for something for example within the zone (FIND_UNIT_ZONE), the\n  entire world (FIND_UNIT_WORLD) (you rarely need to do that, it's mainly for\n  tell etc.), or just the inventory or equipment of the char in question\n  (FIND_UNIT_INVEN and FIND_UNIT_EQUIP).  Finally, as in the example above,\n  you can look in the room of the char (FIND_UNIT_SURRO).\n</pre>\n<pre>  Using FIND_UNIT_PAY or FIND_UNIT_NOPAY in this function will be ignored.\n</pre>\n<pre>The flags for findunit, intuitively:\n</pre>\n<p><br />\n</p>\n<pre>FIND_UNIT_EQUIP:\n  The objects you will see with `equipment'\n  Assumes first argument to findunit is a char.\n</pre>\n<p><br />\n</p>\n<pre>FIND_UNIT_INVEN:\n  The objects you will see with `inventory' or `look in bag'\n</pre>\n<p><br />\n</p>\n<pre>FIND_UNIT_SURRO:\n  The objects you can see, and get with `get',\n  or the characters you can `poke'&#160;:-)\n</pre>\n<p><br />\n</p>\n<pre>FIND_UNIT_ZONE:\n  As FIND_UNIT_WORLD, only more local.\n</pre>\n<p><br />\n</p>\n<pre>FIND_UNIT_WORLD:\n  Any object in the entire world.  Does NOT start looking close to the\n  object of findunit's first argument, but rather somewhat randomly.\n</pre>\n<p><br />\n</p>\n<pre>On top of these, the following (new) values are defined:\n</pre>\n<p><br />\n</p>\n<pre>FIND_UNIT_IN_ME:\n  Anything inside of the object of the first argument.\n</pre>\n<p><br />\n</p>\n<pre>FIND_UNIT_HERE:\n  Anything `here', i.e. in object or around it (same as IN_ME + SURRO)\n</pre>\n<p><br />\n</p>\n<pre>FIND_UNIT_GLOBAL:\n  ANYTHING, starting close to object and working out.\n</pre>\n<p><br />\n</p><p><br />\n</p>\n<pre>---~---~---~---~---~---~---~---~---\n</pre>\n<p><br />\n<span id=\"bffindru\"></span>\n</p>\n<pre>unitptr findrndunit( u&#160;: unitptr, sv&#160;: integer, uf&#160;: integer)\n   Returns: A pointer to a random unit, or null\n   u  : The unit pointer which the search is relative to.\n   sv&#160;: The search-location, a value (not bit vector) of FIND_UNIT_XXX\n   uf&#160;: Bit vector. The unit flags which can match of UNIT_ST_XXX\n</pre>\n<pre>   Example: u&#160;:= findrndunit(self, FIND_UNIT_ZONE, UNIT_ST_PC|UNIT_ST_NPC);\n</pre>\n<pre>   This routine returns a random unit. Notice how the 'uf' lets you\n   specify exactly what unit types to look for. The 'sv' is not a\n   bit vector, although FIND_UNIT_XXX is usually used as such. If\n   you need to search multiple environments, then call the routine\n   once for each.\n</pre>\n<pre>   Using FIND_UNIT_PAY or FIND_UNIT_NOPAY in this function will\n   pick a random player which in addition to being in the search\n   environment also is registered as valid payer (or not). Asking\n   for a room would yield a random room registered to be accessible\n   for paying players only (or not). Asking for objects would\n   return no unit (null).\n</pre>\n<p><br />\n<span id=\"bffilesize\"></span>\n</p>\n<pre><b>Function:</b>  <i>integer filesize ( filename :string);</i>\n</pre>\n<pre>  <b>file</b>\n         The file name you want to check\n  <b>return</b>\n         a file size in bites 0 if no file\n</pre>\n<p><br />\n</p><p><br />\n</p>\n<pre>This function does exactly what it says it does it checks a files size.\n</pre>\n<pre><b>Example DIL:</b>\n<i>\n---~---~---~---~---~---~---~---~---\n</i></pre><i><pre>dilbegin notebook ();\ncode\n{\n        ns&#160;:= filesize (self.name+\"notebook\");\n        if ( ns &gt;500000)\n        {\n                sendtext (\"Your notebook is full.&amp;n\",self);\n                quit;\n        }\n        else if ( ns &gt; 250000)\n        {\n                sendtext (\"Your notebook is more than half full.&amp;n\",self);\n                quit;\n        }\n        else if (ns &gt;125000)\n        {\n                sendtext (\"Your Notebook is only 1/4 full.&amp;n\",self);\n                quit;\n        }\n        else if (ns &gt;0)\n        {\n                sendtext (\"Your notebook is less than 1/4 full.&amp;n\",self);\n                quit;\n        }\n        else\n        {\n                sendtext (\"You don't have anything in your Notebook.&amp;n\",self);\n                quit;\n        }\n</pre></i><i><pre>}\ndilend\n</pre></i><i><pre>---~---~---~---~---~---~---~---~---\n</pre></i><i></i><pre><i></i>\nThe previous DIL example shows how you could use the 'filesize' instruction to\ncheck the size of a player stored notebook.\n</pre>\n<p><br />\n</p>\n<pre>---~---~---~---~---~---~---~---~---\n</pre>\n<p><br />\n<span id=\"bffindr\"></span>\n</p>\n<pre>unitptr findroom ( s&#160;: string )\n   s&#160;: Symbolic name of room.\n   return: A pointer to the room, or null\n   Example: findroom(\"inn@udgaard\")\n</pre>\n<pre>---~---~---~---~---~---~---~---~---\n</pre>\n<p><br />\n<span id=\"bffinds\"></span>\n</p>\n<pre>unitptr findsymbolic ( s&#160;: string )\n   s&#160;: Symbolic name of the NPC or Object to find.\n   return: A pointer to an instance of the unit, or null.\n   Example: findsymbolic(\"bread@midgaard\")\n</pre>\n<pre>   This routine supplements findroom and findunit. It comes in handy,if it is\n   important to get a correct reference to a NPC in the world.  If for example,\n   Mary needs to send a message to John the Lumberjack,  then she should NOT\n   use the findunit() since it may locate a different John - even a player!\n   If she instead locates him using findsymbolic(\"john@haon_dor\") she will be\n   certain that it is in fact her husband, and not the player John Dow from\n   Norway.  It will NOT locate rooms, for the only reason that findroom is a\n   lot more efficient.\n</pre>\n<p><br />\n</p>\n<pre>unitptr findsymbolic ( u&#160;: unitptr, s&#160;: string, i&#160;: integer )\n   u&#160;: Search is relative to this unit.\n   s&#160;: Symbolic name of the NPC or Object to find.\n   i&#160;: FIND_UNIT_XXX bit vector of places to search.\n   return: A pointer to an instance of the unit, or null.\n   Example: findsymbolic(self, \"bread@midgaard\", FIND_UNIT_INVEN)\n</pre>\n<pre>   This routine supplements findroom, findunit and findsymbolic(#).  It comes in\n   handy, if it is important to get a correct reference to a unit somewhere\n   relative to 'u'.  If for example, Mary needs to check if she has her own\n   cooking pot, then she should NOT use the findunit since it may locate a\n   different pot, not belonging to Haon-Dor but to some other zone.  If she\n   instead locates it using findsymbolic(self, \"pot@haon_dor\", FIND_UNIT_IN_ME)\n   she would be certain that it is in fact her own cooking pot that she is\n   carrying around, and not some other pot from a Joe Blow's zone.\n</pre>\n<p><br />\n</p>\n<pre>---~---~---~---~---~---~---~---~---\n</pre>\n<pre>dilbegin zonelog (s:string);\ncode\n{\nflog (self.zonidx+\".log\",s,\"a\");\nreturn;\n}\ndilend\n</pre>\n<pre>---~---~---~---~---~---~---~---~---\n</pre>\n<pre>\n\nThe previous DIL function will work in any zone to log to a file with that zones\n name each zone could use it to keep zone logs separate.\n</pre>\n<p><br />\n</p>\n<pre>---~---~---~---~---~---~---~---~---\n</pre>\n<p><br />\n<span id=\"bfgword\"></span>\n</p>\n<pre>string getword ( var s&#160;: string )\n   s&#160;: A string with zero or more words separated by space.\n   return: The first word of the string.\n</pre>\n<pre>   NB: The argument string has the returned word removed.\n</pre>\n<pre>---~---~---~---~---~---~---~---~---\n</pre>\n<p><br />\n<span id=\"bfgwords\"></span>\n</p>\n<pre>stringlist getwords ( var s&#160;: string )\n       s&#160;: A string with zero or more words separated by space.\n   return: A stringlist where each string was a word in 's'.\n</pre>\n<pre>---~---~---~---~---~---~---~---~---\n</pre>\n<p><br />\n<span id=\"bfghead\"></span>\n</p>\n<pre>unitptr ghead ( )\n</pre>\n<pre>return the first unit in the global list which will be the last\nchar to have logged on.\n</pre>\n<pre>---~---~---~---~---~---~---~---~---\n</pre>\n<p><br />\n<span id=\"bfsplit\"></span>\n</p>\n<pre>stringlist split ( var s&#160;: string, var t&#160;: string)\n       s&#160;: A string with zero or more words separated by var t.\n   return: A stringlist where each string was a word in 's'\n           separated by string 't'.\n</pre>\n<pre>\t\t   You can use '&amp;x' to split a string by line.  This is very usefull when reading in files with 'loadstr'.\n</pre>\n<p><br />\n<span id=\"bfleft\"></span>\n</p>\n<pre><b>Function:</b>  <i>string left ( o&#160;: string, l&#160;: integer );</i>\n</pre>\n<pre>  <b>o</b>\n         the original string to be parsed\n  <b>l</b>\n         The amount of characters to parse out\n  <b>return</b>\n         the left portion of the string with length l\n</pre>\n<pre>This function parses the string passed to it and returns the number\nof characters defined in its second argument.\n</pre>\n<pre><b>Example:</b>  <i>\"short\"&#160;:= left (\"shorten me\",5);</i>\n<b>Example:</b>\n<i>\n---~---~---~---~---~---~---~---~---\n</i></pre><i><pre>dilbegin aware describe (arg:string);\nvar\n        side:string;\n        oneword:stringlist;\n        location:string;\n        ln:integer;\n        args:stringlist;\n        temp:string;\n        i:integer;\n        x:extraptr;\ncode\n{\n        if (self.type!=UNIT_ST_PC)\n                quit;\n        if (self.position &lt;POSITION_SLEEPING)\n        {\n        act (\"Recover first and then you can describe your body parts.\",\n        A_ALWAYS,self,null,null,TO_CHAR);\n                quit;\n        }\n</pre></i><i><pre>        args:=getwords(arg);\n        ln:=length(args);\n        if ((ln&lt;1) or (ln&gt;2))\n        {\n        sendtext (\"No such location to describe.\",self);\n        quit;\n        }\n        else if (ln&gt;1)\n        goto two_word;\n</pre></i><i><pre>        :one_word:\n</pre></i><i><pre>        if ((arg==left(\"help\",length(arg))) or\n                (arg==\"\"))\n                goto hlp_dscr;\n</pre></i><i><pre>        oneword&#160;:= {\"arms\",\"butt\",\"ears\",\"eyes\",\"face\",\"feet\",\n\t\t            \"general\",\"hair\",\"hands\",\"head\",\"legs\",\n\t\t\t\t\t\"mouth\",\"neck\",\"nose\",\"nostrils\",\"teeth\",\n\t\t\t\t\t\"toes\",\"tongue\"};\n</pre></i><i><pre>        i&#160;:= 0;\n        ln&#160;:= length(args.[0]);\n        temp:=\"ERROR\";\n        while (i&lt;18)\n        {\n                if (args.[0]==left(oneword.[i],ln))\n                {\n                        temp&#160;:= oneword.[i];\n                        break;\n                }\n                i&#160;:= i+1;\n        }\n</pre></i><i><pre>        if (temp==\"ERROR\")\n        {\n                sendtext (\"No such location to describe.\",self);\n                quit;\n        }\n</pre></i><i><pre>        goto describe;\n</pre></i><i><pre>        :two_word:\n</pre></i><i><pre>        oneword&#160;:= {\"arm\",\"leg\",\"foot\",\"hand\",\"eye\",\"ear\"};\n        temp&#160;:= \"ERROR\";\n        ln&#160;:= length(args.[0]);\n        if (args.[0] == left(\"left\",ln))\n                side:=\"left\";\n        else if (args.[0] == left(\"right\",ln))\n                side:=\"right\";\n        else\n        {\n                sendtext (\"No such location to describe.\",self);\n                quit;\n        }\n</pre></i><i><pre>        i&#160;:= 0;\n        while (i&lt;6)\n        {\n                if (args.[1]==left(oneword.[i],ln))\n                {\n                        temp&#160;:= oneword.[i];\n                        break;\n                }\n                i&#160;:= i+1;\n        }\n</pre></i><i><pre>        if (temp==\"ERROR\")\n        {\n                sendtext (\"No such location to describe.\",self);\n                quit;\n        }\n</pre></i><i><pre>        temp&#160;:= side+\" \"+temp;\n</pre></i><i><pre>        :describe:\n        if (temp==\"General\")\n                location&#160;:= \"\";\n        else\n                location&#160;:= temp;\n</pre></i><i><pre>        x&#160;:= location in self.extra;\n        if (x!=null)\n          if (location==\"\")\nsendtext(\"your Current description for your body is:  &amp;n\"+x.descr+\"&amp;n\",self);\n        else\nsendtext(\"your Current description for your \"+location+\"is:  &amp;n\"+x.descr+\"&amp;n\",self);\n        if (location==\"\")\nsendtext (\"Enter a text you would like others to see when they look at your body.&amp;n\",self);\n        else\nsendtext (\"Enter a text you would like others to see when they look at your \"+location+\".&amp;n\",self);\n</pre></i><i><pre>        beginedit (self);\n        wait(SFB_EDIT,self==activator)&#160;;\n        temp&#160;:= textformat(argument);\n        oneword:={\"\"};\n        subextra(self.extra,location);\n        addstring (oneword, location);\n        addextra (self.extra,oneword,temp);\n        sendtext (\"Description added.&amp;n\",self);\n        quit;\n</pre></i><i><pre>        :hlp_dscr:\n</pre></i><i><pre>        sendtext (\"&amp;nCorrect usage of 'describe':&amp;n&amp;n\",self);\n        sendtext (\"describe &lt;position&gt;&amp;n&amp;n\",self);\n        sendtext(\"&lt;position&gt; being one of the following:&amp;n&amp;n\",self);\n        sendtext( \"arms        butt        ears        eyes&amp;n\"+\n                  \"face        feet        General     hair&amp;n\"+\n                  \"hands       head        left arm    left leg&amp;n\"+\n                  \"left foot   left hand   left eye    left ear&amp;n\"+\n                  \"legs        mouth       neck        nose&amp;n\"+\n                  \"nostrils    right arm   right leg   right foot&amp;n\"+\n                  \"right hand  right eye   right ear   teeth&amp;n\"+\n                  \"toes        tongue&amp;n&amp;n\",self);\n        sendtext (\"Example:  &amp;n&amp;n\",self);\n        sendtext (\"describe left leg&amp;n\",self);\n        quit;\n}\ndilend\n</pre></i><i><pre>---~---~---~---~---~---~---~---~---\n</pre></i><i></i><pre><i></i>\n</pre>\n<pre>---~---~---~---~---~---~---~---~---\n</pre>\n<p><br />\n<span id=\"bflen\"></span>\n</p>\n<pre>integer length ( a&#160;: string or stringlist )\n       a&#160;: a string or stringlist to examine.\n   return: The length of the string in characters, or the number\n           of strings in a list.\n</pre>\n<pre>---~---~---~---~---~---~---~---~---\n</pre>\n<p><br />\n<span id=\"bfload\"></span>\n</p>\n<pre>unitptr load ( s&#160;: string )\n   s&#160;: Symbolic name of unit.\n   return: A pointer to the unit, or null\n   Example: load(\"garlic@midgaard\")\n   The loaded unit is automatically placed inside the object\n   which loaded it.  Use for example the link command to move\n   it into other units.\n</pre>\n<p><br />\n<span id=\"bfloadstr\"></span>\n</p>\n<pre><b>Function:</b>\n<i>integer loadstr( filename&#160;: string , buff&#160;: string );</i>\n</pre>\n<pre>  <b>filename</b>\n         The name of the string file to be loaded\n  <b>buff</b>\n         The string that you wish to read the file contents into\n  <b>Return</b>\n         <i>FILE_LOADED, FILE_NOT_FOUND, FILE_OUT_OF_MEMORY,or FILE_TO_LARGE</i>\n</pre>\n<pre>Loadstr is used to load strings from disk that were saved either by savestr\nor any text editor.\nThe 'loadstr' is perfect for operations such as\non-line edited newspaper, a lottery where the tickets are sold to players,\ncreating smarter NPC's that can remember through reboots who they are hunting,\nDil based teachers, message boards, mail system, news command., zone or\nroom based help,  competition boards, and much much more.\n<b>Disk access is always slow</b>.\nattempt to keep file sizes to a minimum for quick loading.  Otherwise you\nmight cause serious delays on the server.\n<b>Example:</b>\n<i>\n---~---~---~---~---~---~---~---~---\n</i></pre><i><pre>dilbegin news_load ();\nvar\n        ret:integer;/*to hold the return value if loaded or not*/\n        buff:string;/*to hold the loaded string*/\ncode\n{\nret:= loadstr(\"news.txt\",buff);\nif (!ret)\n        {\n        log (\"File not read.\");\n        quit;\n        }\n</pre></i><i><pre>sendtext(buff+\"[&amp;]n\",self);\nquit;/*dil load routine done destroy self.*/\n}\ndilend\n</pre></i><i><pre>---~---~---~---~---~---~---~---~---\n</pre></i><i></i><pre><i></i>\n<b>See Also</b> <i>\n<a href=\"#bfdelstr\">Delete a String file</a> and\n<a href=\"#bfsavestr\">Save String file</a></i>\n</pre>\n<pre>---~---~---~---~---~---~---~---~---\n</pre>\n<p><br />\n<span id=\"bforoll\"></span>\n</p>\n<pre>integer openroll( dice&#160;: integer , end&#160;: integer )\n   dice&#160;: The size of the dice being rolled.\n   end  : The margin for the open-ended roll.\n   return: A random integer in approximately +/- 2^31 in worst case.\n   Example: i&#160;:= openroll(100,5); The \"100\" roll continues on values\n            96 - 100 and on values 1 - 5.\n</pre>\n<pre>---~---~---~---~---~---~---~---~---\n</pre>\n<p><br />\n<span id=\"bfpathto\"></span>\n</p>\n<pre>integer pathto( from&#160;: unitptr, to&#160;: unitptr )\n   from   : The unit which the path is taken from\n   to     : The unit which the path is taken to\n   returns: DIR_XXX from values.h and/or vme.h.\n   Example: i&#160;:= pathto(self, findroom(\"inn@midgaard\"));\n</pre>\n<pre>---~---~---~---~---~---~---~---~---\n</pre>\n<p><br />\n<span id=\"bppagestring\"></span>\n</p>\n<pre>pathto(buff&#160;: string, u&#160;: unitptr )\n   buff   : The string that is to be paged to the player.\n\t u\t\t\t: The unitptr the buff is to be paged for.\n   returns: nothing\n\t example:\n\t pagestring (buff,self);\n\t would format the buff string to the player so the buff text doesn't scroll\n\t off the screen until after the player presses enter.\n</pre>\n<p><br />\n<span id=\"bfright\"></span>\n</p>\n<pre><b>Function:</b>  <i>string right ( o&#160;: string, r&#160;: integer );</i>\n</pre>\n<pre>  <b>o</b>\n         the original string to be parsed\n  <b>r</b>\n         The amount of characters to parse out\n  <b>return</b>\n         the right portion of the string with length r\n</pre>\n<pre>This function parses the string passed to it and returns the number of characters\nfrom the right defined in its second argument.\n<b>Example:</b>  <i>\"Easy\"&#160;:= right (\"This is Easy\",4);</i>\n</pre>\n<pre>---~---~---~---~---~---~---~---~---\n</pre>\n<p><br />\n<span id=\"bfrnd\"></span>\n</p>\n<pre>integer rnd ( i1&#160;: integer , i2&#160;: integer )\n   i1&#160;: Start of range.\n   i2&#160;: End of range.\n   return: A random integer in an interval from 'i1' to 'i2'.\n   Example: i&#160;:= rnd(1,10);\n</pre>\n<p><br />\n<span id=\"biproc\"></span>\n</p>\n <h3><span class=\"mw-headline\" id=\"Built-In_Procedures:\">Built-In Procedures:</span></h3>\n<pre>    DIL features some built-in procedures that allows you increased control over\n  in-game data structures and event handling. Once such procedure (used above)is\n  'exec()'. The inline procedures are used as any other procedure by typing its\n  name, followed by a list of argument expression enclosed in parentheses. The\n  return types of the expressions used for built-in procedure calls are checked\n  by the compiler.\n</pre>\n<pre>    DIL also lets you call templates defined in the current or other zones.  The\n  naming of templates follows the normal naming convention for zone, using the\n  'name@zone' as a symbolic name for a procedure.  Before being able to use\n  external procedures, you must define their name and type in a separate\n  'external' section in the template.  The declaration in the 'external' section\n  should match the original declaration of the referenced program. You can define\n  the number and type of arguments the template take, by listing them inside the\n  declaration parenthesis (as well as in the original declaration of that template)\n  (see example below)\n</pre>\n<pre><b>Example:</b>\n</pre>\n<pre>\n\n   dilbegin bar(s:string);\n   code\n   {\n     exec(\"say \"+s,self);\n     return;\n   }\n   dilend\n</pre>\n<pre>\n\n   dilbegin foo();\n   external\n     someproc@hades1();\n     bar(s:string);\n   code\n   {\n     someproc@hades1();\n     bar(\"Hello \"+activator.name);\n     pause;\n   }\n   dilend\n</pre>\n<pre>    When the procedure is called, the argument expressions are calculated, and\n   passed to the template.  Built-in procedures, their arguments and function\n   are listed later.\n</pre>\n<pre>    The following are definitions and documentation for the built-in procedures\n   in DIL. The definitions are not definitions 'as such', but serve to distinguish\n   arguments in the documentation below.\n</pre>\n<p><br />\n</p>\n<pre>---~---~---~---~---~---~---~---~---\n</pre>\n<p><br />\n<span id=\"bpfol\"></span>\n</p>\n<pre>follow( f&#160;: unitptr, m&#160;: unitptr )\n   f&#160;: The character to follow\n   m&#160;: The character to be followed\n</pre>\n<pre>   Unconditionally makes 'f' follow 'm', even if 'f' is mortally\n   wounded, sleeping, fighting or whatever.\n</pre>\n<p><br />\n<span id=\"bpflog\"></span>\n</p>\n<pre><b>Function:</b>  <i>flog (filename&#160;: string,  s&#160;: string, wa&#160;: string );</i>\n</pre>\n<pre>  <b>filename</b>\n         The Filename of the file to appear in the log directory.\n  <b>s</b>\n         The string to be logged.\n  <b>wa</b>\n         Write or Append\n</pre>\n<pre>The 'flog' function allows you to split up your logs in the log directory\nso that you don't end up with everything in the main vme.log.\n<b>Note:</b>The append/write argument must be in lower case and can only be a\n'w' or a 'a' surrounded by '\"'.  If the argument is a 'w' it will over write\nany log file by that name.  If the argument is 'a' it will append to the\nfile by that name.\n<b>Example:</b>\n<i>\n</i></pre><i><pre>---~---~---~---~---~---~---~---~---\n</pre></i><i><pre>dilbegin zonelog (s:string);\ncode\n{\nflog (self.zonidx+\".log\",s,\"a\");\nreturn;\n}\ndilend\n</pre></i><i><pre>---~---~---~---~---~---~---~---~---\n</pre></i><i></i><pre><i></i>\nThe previous DIL function will work in any zone to log to a file with that\nzones name each zone could use it to keep zone logs separate.\n</pre>\n<p><br />\n</p>\n<pre>---~---~---~---~---~---~---~---~---\n</pre>\n<p><br />\n<span id=\"bplogcrime\"></span>\n</p>\n<pre>logcrime( c&#160;: unitptr, v&#160;: unitptr, t&#160;: integer )\n   c&#160;: The criminal (main suspect)\n   v&#160;: The victim\n   t&#160;: The crime type (CRIME_XXX)\n</pre>\n<pre>      Registers a crime committed against 'v' by 'c'. Use the\n    CRIME_XXX values from values.h and/or vme.h as the 't' argument.\n    The logcrime routine automatically registers group members\n    of the criminal, etc. In stuff like steal, remember to make\n    the criminal visible if he fails his attempts.\n</pre>\n<pre>---~---~---~---~---~---~---~---~---\n</pre>\n<p><br />\n<span id=\"bpacc_mod\"></span>\n</p>\n<pre>acc_modify( u&#160;: unitptr, i&#160;: integer )\n   u&#160;: A player\n   i&#160;: An amount in 1/100s, for example 100 would equal $1.00, and\n       -100 would equal -$1.00.\n</pre>\n<pre>      Access only allowed with 'root' access and all transactions are\n    registered in the specially encrypted account log file. Use with\n    great caution, and always test thoroughly before using.\n    Use without prior permission may cause deletion of god / zone.\n</pre>\n<p><br />\n<span id=\"bfstrdir\"></span>\n</p>\n<pre><b>Function:</b>  <i>stringlist strdir( match&#160;: string )&#160;;</i>\n</pre>\n<pre>  <b>match</b>\n         The wild card file you want to match or '*' for all.\n  <b>return</b>\n         a Stringlist with all the filenames that match the 'match' argument.\n</pre>\n<pre>The 'match' argument uses the same wild cards as the Linux 'ls' command\nso the following will work.\n</pre>\n<pre>  <b>&amp;ast;</b>\n         Match any character or group of characters\n  <b>&amp;quest;</b>\n         Match one of any character\n  <b>[...]</b>\n         Match one of a set of characters\n</pre>\n<pre><b>Example:</b>\n<i>\n---~---~---~---~---~---~---~---~---\n</i></pre><i><pre>\"corpse*\" matches:  corpse.10938 corpse.whistler corpseofwhistler ...\n\"corpse?\" matches corpse1 corpses corpse5 ...\n\"[abc]*\" matches ability about cost back ...\n\"[a-z]*\" about zoo man father ...\n\"start[nm]end\" matches startnend startmend\n</pre></i><i><pre>---~---~---~---~---~---~---~---~---\n</pre></i><i></i><pre><i></i>\n<b>Example DIL:</b>\n<i>\n---~---~---~---~---~---~---~---~---\n</i></pre><i><pre>dilbegin wanted ();\nvar\n        wantedlist:stringlist;\n        templist:stringlist;\n        i:integer;\n        ln:integer;\ncode\n{\n</pre></i><i><pre>        wantedlist&#160;:= strdir (\"dead*\");\n</pre></i><i><pre>                i&#160;:= 0;\n                ln&#160;:= length (wantedlist);\n</pre></i><i><pre>        while (i &lt; ln )\n                {\n                templist&#160;:= split (wantedlist.[i],\".\");\n                sendtext (templist.[1]+\" wanted dead!&amp;n\",self);\n                i:=i+1;\n                }\n</pre></i><i><pre>quit;\n}\ndilend\n</pre></i><i><p><br />\n</p></i><i><pre>---~---~---~---~---~---~---~---~---\n</pre></i><i></i><pre><i></i>\nThe previous DIL would be an example of a command to check the wanted dead\nplayers on the VME if you saved the files with the first word being\n'dead' and separated it with a '.' and the players name. For example if\n'whistler' was wanted dead  the file name would be 'dead.whistler'\n</pre>\n<p><br />\n<span id=\"bpsetpassword\"></span>\n</p>\n<pre><b>Function:</b>  <i>set_password( u&#160;: unitptr, s&#160;: string )&#160;;</i>\n</pre>\n<pre>  <b>u</b>\n         the unit that you want to set the password of\n  <b>s</b>\n         the password you are using to set\n</pre>\n<pre>This function sets a unit password it only works on Players characters of corse.\n<b>Example:</b>\n<i>\n---~---~---~---~---~---~---~---~---\n</i></pre><i><pre>dilbegin aware do_password (arg:string);\nvar\n        prmt:string;\n firstpwd:string;\n</pre></i><i><pre> i:integer;\n tlist:stringlist;\n</pre></i><i><pre>code\n{\n</pre></i><i><pre>if(self.type&#160;!= UNIT_ST_PC) quit;\narg:=\"\";\nprmt:=self.prompt;\nself.prompt:=\"Enter new password:  \";\nwait (SFB_CMD,self==activator);\nblock;\ntlist:=getwords (excmdstr);\nif (length(tlist)&gt;1){\nsendtext (\"Password must be only one word.  Try again.&amp;n\",self);\nself.prompt:=prmt;\nquit;\n}\nif (length(excmdstr)&lt;5){\n        sendtext (\"Password to short. Password must be 5 characters or longer.\\\n\t\tTry again.&amp;n\",self);\n        self.prompt:=prmt;\n        quit;\n        }\n</pre></i><i><pre>if (length(excmdstr)&gt;16){\n        sendtext (\"Password to long. Try again.&amp;n\",self);\n        self.prompt:=prmt;\n        quit;\n        }\n</pre></i><i><pre>        firstpwd:=excmdstr;\n        self.prompt:=\"Enter password again:  \";\n</pre></i><i><pre>wait (SFB_CMD,self==activator);\nblock;\nif (excmdstr!=firstpwd){\nsendtext (\"Passwords do not match try again.&amp;n\",self);\nself.prompt:=prmt;\nquit;\n}\nset_password(self,excmdstr);\nsendtext(\"Changed your Password to '\"+excmdstr+\"' Please write it down!&amp;n\",self);\nself.prompt:=prmt;\n</pre></i><i><pre>quit;\n}\ndilend\n</pre></i><i><p><br />\n</p><p><br />\n</p></i><i><pre>---~---~---~---~---~---~---~---~---\n</pre></i><i></i><pre><i></i>\n</pre>\n<p><br />\n<span id=\"bpstore\"></span>\n</p>\n<pre><b>Function:</b>  <i>store( u&#160;: unitptr , filename&#160;: string , container&#160;: integer );</i>\n</pre>\n<pre>  <b>u</b>\n         The Unit that has the contents to be stored or is to be stored\n  <b>filename</b>\n         The name of the file you want to store the Units to\n  <b>container</b>\n         Do you want to save the container 'TRUE' for yes, 'False' for no\n</pre>\n<p><br />\n</p>\n<pre>Store saves a copy of a unit or units.  If the container value is 'TRUE'\neverything inside  including the container itself will be saved. If the container\nargument is 'FALSE' only the contents of the object will be saved.  You will want\nto use the 'TRUE' value when saving something like a Clan chest that has items\ninside to store and has extras on the chest that you also wish to keep.  The\n'FALSE' value for container would be good for temporary storage of PC inventory\nor for storing room contents.\n</pre>\n<p><br />\n</p>\n<pre>The 'store' and 'restore' are perfect for operations such as\nmud mailing objects from player to player, storage devices for players that will\nkeep inventory through a reboot.  Even the ability to save a players inventory\nwhile they fight in an arena and restore it to them undamaged when finished.\nFinally it could be used to save a donation room through reboots since it can be\nused on a room to store the contents of a room any NPC or objects in the room\nwould be saved through reboot.\n</pre>\n<p><br />\n</p>\n<pre><b>Disk access is always slow</b>.\nIf you use store on a continues basis, it is essential that you do so ONLY if it\nis needed and even then, only at amply spaced intervals.  Otherwise you might\ncause serious delays on the server.  Remember that items saved in player's\ninventories are automatically saved in their instance.\n<b>Example 1:</b>\n<i>\n---~---~---~---~---~---~---~---~---\n</i></pre><i><pre>dilbegin save_contents ();\ncode\n{\n</pre></i><i><pre>:start:\nwait (SFB_CMD,command (\"store\")); wait for the store command*/\nblock;\nstore(\"chest.\"+self.zoneidx,self,FALSE);/*store everything inside self.*/\ngoto start;\n}\ndilend\n</pre></i><i><pre>---~---~---~---~---~---~---~---~---\n</pre></i><i></i><pre><i></i>\n<b>Example 2:</b>\n<i>\n</i></pre><i><p><br />\n</p></i><i><pre>dilbegin save_container_n_contents ();\ncode\n{\n</pre></i><i><pre>:start:\nwait (SFB_CMD,command (\"store\")); wait for the store command*/\nblock;\nstore(\"chest.\"+self.zoneidx,self,TRUE);/*store everything inside self and self.*/\ngoto start;\n}\ndilend\n</pre></i><i><pre>---~---~---~---~---~---~---~---~---\n</pre></i><i></i><pre><i></i>\n<b>See Also</b>\n<a href=\"#bfrestore\">Store a Unit to a Unit file</a> and\n<a href=\"#bfdelunit\">Delete a Unit file</a>.\n</pre>\n<pre>---~---~---~---~---~---~---~---~---\n</pre>\n<p><br />\n<span id=\"bpp_u\"></span>\n</p>\n<pre>position_update ( u&#160;: unitptr )\n   u&#160;: A pointer to a player or a monster. The character will be\n       updated and perhaps killed, incapacitated, mortally\n       wounded, revived, etc. depending on current hitpoints.\n       Useful when tampering with the 'hp' field. Example:\n</pre>\n<pre>       pc.hp&#160;:= pc.hp - 100;\n       position_update(pc);\n</pre>\n<p><br />\n<span id=\"bpsend_done\"></span>\n</p>\n<pre><b>Function:</b>\nsend_done( c&#160;: string, a :unitptr, m&#160;: unitptr, t :unitptr, p&#160;: integer, arg&#160;: string, o&#160;: unitptr);\n</pre>\n<pre>  <b>c</b>\n         the command string that is sending the message\n  <b>a</b>\n         the unitptr (activator) that activated the message\n  <b>m</b>\n         the unitptr (medium) that the Dil is acting through\n  <b>t</b>\n         the unitptr (target) the Dil is acting on\n  <b>p</b>\n         the power of the message\n  <b>arg</b>\n         the argument sent with the message\n  <b>o</b>\n         the unitptr (other) you also want the message to go to\n</pre>\n<p><br />\n</p>\n<pre>  This sends the 'SFB_DONE' message to any dils that are waiting for it in the\n  surrounding area and to the other pointer if not null.  The following is just\n  one example you can find many more in <b>commands.zon</b>\n</pre>\n<pre><b>Example:</b>\n<i>\n---~---~---~---~---~---~---~---~---\n</i></pre><i><pre>dilbegin do_read (arg:string);\nvar\nbrdname:string;\n        i:integer;\n        u:unitptr;\n        x:extraptr;\n        ln:integer;\n        temp:string;\n        templist:stringlist;\n        buff:string;\n        f_name:string;\n        act_str:string;\ncode\n{\ni:=atoi (arg);\nif (i&lt;0)\n        {\n        exec (\"look \"+arg,self);\n        goto read_quit;\n        }\n</pre></i><i><pre>if (itoa (i)!=arg)\n        {\n        exec (\"look \"+arg,self);\n        goto read_quit;\n        }\n</pre></i><i><pre>u:=self.outside.inside;\nwhile (u!=null)\n        {\n        if ((u.type==UNIT_ST_OBJ) and (u.objecttype==ITEM_BOARD))\n                break;\n        u:=u.next;\n        }\n</pre></i><i><pre>if (u==null)\n        {\n        act (\"You do not see that here.\",A_ALWAYS,self,null,null,TO_CHAR);\n        quit;\n        }\n</pre></i><i><pre>                if (u.extra.[\"$BOARD_L_RES\"].descr!=\"\")\n                {\n                act_str:=u.extra.[\"$BOARD_L_RES\"].descr(self,u);\n                if (act_str!=\"\")\n                {\n        act(act_str,\n                        A_ALWAYS,self,null,null,TO_CHAR);\n                quit;\n                }\n                }\n</pre></i><i><pre>brdname:=u.names.[length (u.names)-1];\ni:=loadstr (brdname+\".idx\",temp);\nif (i&lt;=0)\n        {\n        act (\"But the board is empty!\",\n                A_ALWAYS,self,null,null,TO_CHAR);\n        goto read_quit;\n        }\n</pre></i><i><pre>templist:=split(temp,\"&amp;x\");\nln:=length (templist);\nx:=\"$BOARD_MAX\" in self.extra;\nif ((atoi(arg)&gt;atoi(x.descr)) or\n(atoi(arg)&gt;ln))\n        {\n        act(\"That message exists only within the boundaries of your mind.\",\n                A_ALWAYS,self,null,null,TO_CHAR);\n        goto read_quit;\n        }\n</pre></i><i><pre>i:=atoi(arg);\ntemp:=templist.[i-1];\nf_name:=getword(temp);\ni:=loadstr (brdname+\".\"+f_name,buff);\nif (i==0)\n        {\n        sendtext(\"You have to let the poster finish the post before reading it.\",self);\n        quit;\n        }\nif (i&lt;1)\n        {\n        log(\"05: Error when loading board info.\");\n        act (\"This board is not working report to an Administrator\",\n                A_ALWAYS,self,null,null,TO_CHAR);\n                quit;\n                }\n</pre></i><i><pre>templist:=split(f_name,\".\");\nif (length(templist)&lt;2)\n        act (\"Message \"+arg+\":  \"+temp,\n                A_ALWAYS,self,null,null,TO_CHAR);\nelse\n        act (\"Message \"+arg+\":  Re:  \"+temp,\n                A_ALWAYS,self,null,null,TO_CHAR);\n</pre></i><i><pre>pagestring(buff,self);\n</pre></i><i><pre>:read_quit:\n send_done(\"read\",self,null,u,0,arg,null);\nquit;\n}\ndilend\n</pre></i><i><pre>---~---~---~---~---~---~---~---~---\n</pre></i><i></i><pre><i></i>\n</pre>\n<p><br />\n<span id=\"bfsend_pre\"></span>\n</p>\n<pre><b>Function:</b>send_pre( c&#160;: string, a :unitptr, m&#160;: unitptr, t :unitptr, p&#160;: integer, arg&#160;: string, o&#160;: unitptr);\n</pre>\n<pre>  <b>c</b>\n         the command string that is sending the message\n  <b>a</b>\n         the unitptr (activator) that activated the message\n  <b>m</b>\n         the unitptr (medium) that the Dil is acting through\n  <b>t</b>\n         the unitptr (target) the Dil is acting on\n  <b>p</b>\n         the power of the message\n  <b>arg</b>\n         the argument sent with the message\n  <b>o</b>\n         the unitptr (other) you also want the message to go to\n</pre>\n<p><br />\n</p>\n<pre>New Function send_pre() takes same arguments as send_done but returns either\n SFR_SHARE or SFR_BLOCK.\nIf the command is blocked by another special or dil, then SFB_BLOCK will be returned,\n and you should quit your dil.\n<b>Example:</b>\n<i>\n---~---~---~---~---~---~---~---~---\n</i></pre><i><pre>dilbegin cmdtst(arg&#160;: string);\nvar\n  i&#160;: integer;\ncode\n{\n   i:=send_pre(\"cmdtest\",self,null,null,0,argument,null);\n</pre></i><i><pre>if (i == SFR_BLOCK)\n  quit;\n</pre></i><i><pre>          sendtext (\"No one blocked me!&amp;n\",self);\n          quit;\n          }\n          dilend\n</pre></i><i><p><br />\n</p></i><i><pre>dilbegin pretest();\ncode\n{\n   :loop:\n   wait(SFB_PRE, command(\"cmdtest\"));\n   block;\n        act(\"hahahaha I blocked your cmdtest command\",\n       A_SOMEONE, activator, medium, null, TO_ALL);\n        goto loop;\n}\ndilend\n</pre></i><i><pre>---~---~---~---~---~---~---~---~---\n</pre></i><i></i><pre><i></i>\n</pre>\n<p><br />\n</p>\n<pre>---~---~---~---~---~---~---~---~---\n</pre>\n<p><br />\n<span id=\"bpset\"></span>\n</p>\n<pre>set ( var i&#160;: integer , bit&#160;: integer )\n   i&#160;: Integer variable to alter.\n   bit&#160;: Bits to set in integer variable.\n   result: Sets bits in 'i'\n</pre>\n<pre>---~---~---~---~---~---~---~---~---\n</pre>\n<p><br />\n<span id=\"bpunset\"></span>\n</p>\n<pre>unset ( var i&#160;: integer , bit&#160;: integer )\n   i&#160;: Integer variable to alter.\n   bit&#160;: Bits to unset in integer variable.\n   result: unset bits in 'i'.\n</pre>\n<p><br />\n<span id=\"bpaddcolor\"></span>\n</p>\n<pre><b>Function:  </b><i>addcolor (ch&#160;: unitptr, ks&#160;: string, cstr&#160;: string )&#160;;</i>\n</pre>\n<pre>  <b>ch</b>\n         character you are adding the color to\n  <b>ks</b>\n         key string for the color\n  <b>cstr</b>\n         color string\n</pre>\n<pre>This function allows your Dils to create and add their own personal colors to a players\ncolor list.  That way you can actually make an act in a color that the player chooses or\nyou yourself choose.\n<b>Function:  </b><i>addcolor(pc, \"clan_who\",\"&amp;c+w&amp;bn\");</i>\n</pre>\n<p><br />\n<span id=\"bpdelcolor\"></span>\n</p>\n<pre><b>Function:  </b><i>delcolor (ch&#160;: unitptr, ks&#160;: string)&#160;;</i>\n</pre>\n<pre>  <b>ch</b>\n         character you are deleting the color from\n  <b>ks</b>\n         key string for the color\n</pre>\n<pre>This function is used to delete any colors from a players personal color list.\n<b>Function:  </b><i>delcolor(pc, \"clan_who\");</i>\n</pre>\n<p><br />\n<span id=\"bfgcolor\"></span>\n</p>\n<pre><b>Function:  </b><i> string getcolor (ch&#160;: unitptr, ks&#160;: string)&#160;;</i>\n</pre>\n<pre>  <b>ch</b>\n         character you are deleting the color from\n  <b>ks</b>\n         key string for the color\n  <b>returns</b>\n         returns the color in a string\n</pre>\n<pre>This function returns what color a player has for a key in the players list.\n<b>Function:  </b><i>string&#160;:= getcolor(pc, \"clan_who\");</i>\n</pre>\n<p><br />\n<span id=\"bpchangecolor\"></span>\n</p>\n<pre><b>Function:  </b><i>changecolor (ch&#160;: unitptr, ks&#160;: string, cstr&#160;: string )&#160;;</i>\n</pre>\n<pre>  <b>ch</b>\n         character you are changing the color on\n  <b>ks</b>\n         key string for the color\n  <b>cstr</b>\n         color string\n</pre>\n<pre>This will change a color in a players personal list.\n<b>Function:  </b><i>changecolor(pc, \"clan_who\",\"&amp;c+w&amp;bn\");</i>\n</pre>\n<p><br />\n<span id=\"bpgamestate\"></span>\n</p>\n<pre><b>Function:  </b><i>  gamestate( u&#160;: unitptr, gs&#160;: integer ); </i>\nChange the gamestate of a unitptr, uses the GS_ defines from the\n<b>vme.h</b>. This is used on the log on menu of the VME 2.0 release. Which is\nshown here as an example but it can also be used in a command.  When used it\nremoves the char from playing so be aware that players could use this to hide\nif you run a player killing style mud.\n<b>Example:</b>\n<i>\n---~---~---~---~---~---~---~---~---\n</i></pre><i><pre>dilbegin informer();\nvar\ntgt&#160;: unitptr;\ncode\n{\nheartbeat&#160;:= PULSE_SEC;\n</pre></i><i><pre>tgt&#160;:= ghead();\n</pre></i><i><pre>while(tgt.type == UNIT_ST_PC)\n{\n</pre></i><i><pre> if((isset(tgt.pcflags,PC_INFORM)) and (tgt&#160;!= self))\n {\n     if(visible(tgt,self))\n        {\n        if(self.outside == tgt.outside)\n        sendtext(self.name+\" has arrived.&amp;n\", tgt);\n     else\n        sendtext(self.name+\" has entered the world.&amp;n\", tgt);\n        }\n }\n</pre></i><i><pre>tgt&#160;:= tgt.gnext;\n}\n</pre></i><i><pre>return;\n}\ndilend\n</pre></i><i><pre>dilbegin aware on_connect();\nexternal\n        informer();\n        login_modify(tgt&#160;: unitptr);\n</pre></i><i><pre>var\n  wizlvl&#160;: integer;\n        i:integer;\n     err&#160;: integer;\n    motd&#160;: string;\n welcome&#160;: string;\n goodbye&#160;: string;\ncode\n{\nheartbeat&#160;:= PULSE_SEC;\n</pre></i><i><pre>if(dilfind(\"do_quit@commands\",self))\n        i&#160;:= dildestroy(\"do_quit@commands\", self);\n</pre></i><i><pre>err&#160;:= loadstr(\"motd\",motd);\n</pre></i><i><pre>if(err &gt; 0)\n{\n        motd&#160;:= textformat(motd);\n        sendtext(motd+\"&amp;n&amp;n\", self);\n</pre></i><i><pre>}\n</pre></i><i><pre>err&#160;:= loadstr(\"welcome\",welcome);\nif(welcome)\n        welcome&#160;:= textformat(welcome);\n</pre></i><i><pre>if (self.level &lt; 200)\n{\n</pre></i><i><pre>login_modify(self);\ndilcopy (\"clan_delete@clans\",self);\ndilcopy (\"clan_clear@clans\",self);\n</pre></i><i><p><br />\n</p></i><i><pre>if(err &gt; 0)\n        sendtext(\"&amp;n\"+welcome+\"&amp;n&amp;n\", self);\n  informer();\n  exec(\"look\", self);\n  quit;\n}\ngamestate(self, GS_MENU);\n</pre></i><i><pre>:wiz_menu:\nsendtext(\"Welcome to Valhalla&amp;n&amp;n\", self);\nsendtext(\"1) Enter Valhalla&amp;n\", self);\nsendtext(\"W) Change Wizinv level&amp;n [&amp;c+g\"+itoa(self.minv)+\"&amp;[default]]&amp;n\",self);\nsendtext(\"0) Exit Valhalla&amp;n&amp;n\", self);\nsendtext(\"Make your choice: \", self);\nwait(SFB_CMD, TRUE);\n</pre></i><i><pre>if (command(\"1\") )\n{\n  gamestate(self, GS_PLAY);\n  if(err &gt; 0)\n        sendtext(\"&amp;n\"+welcome+\"&amp;n&amp;n\", self);\n  informer();\n  exec(\"look\", self);\n  quit;\n} else if (command(\"0\") ) {\n  err&#160;:= loadstr(\"goodbye\",goodbye);\n  if(err &gt; 0)\n  {\n  goodbye&#160;:= textformat(goodbye);\n  sendtext(goodbye, self);\n  }\n  destroy(self);\n  quit;\n} else if (command(\"w\") ) {\n  sendtext(\"Enter new WizInv Level: \", self);\n  wait(SFB_CMD, TRUE);\n  wizlvl&#160;:= atoi(cmdstr);\n  if (wizlvl &gt; self.level)\n    wizlvl&#160;:= self.level;\n  self.minv&#160;:= wizlvl;\n} else {\n  sendtext(\"Invalid Selection&amp;n&amp;n\", self);\n  goto wiz_menu;\n}\n</pre></i><i><pre>}\ndilend\n</pre></i><i><pre>---~---~---~---~---~---~---~---~---\n</pre></i><i></i><pre><i></i>\nLook in <b>vme.h</b> for the possible values you can send to the menu\nfunction.\n</pre>\n<p><br />\n</p>\n<pre>---~---~---~---~---~---~---~---~---\n</pre>\n<p><br />\n<span id=\"bpaddex\"></span>\n</p>\n<pre>addextra ( var e&#160;: extraptr, l&#160;: stringlist , s&#160;: string )\n   e&#160;: Extra description list to add element to.\n   l&#160;: Stringlist for the .names field.\n   s&#160;: String for the .descr field.\n   result: Adds an extra description to a list of extra descriptions.\n</pre>\n<pre><strong>CAVEAT</strong> builder: You cannot use an extraptr variable as the e\nargument, but you may continue to use the following form:\n</pre>\n<pre>   ...\n   ...\n   addextra (self.quests, \"Bozo's Quest\");\n   ...\n   ...\n</pre>\n<p>See also:\n</p>\n<pre> subextra\n</pre>\n<p><br />\n<span id=\"bpadds\"></span>\n</p>\n<pre>addstring ( var l&#160;: stringlist, s&#160;: string )\n   l&#160;: Stringlist to add string to.\n   s&#160;: String to add.\n   result&#160;: Adds a string 's' to a stringlist 'l'.\n</pre>\n<pre>---~---~---~---~---~---~---~---~---\n</pre>\n<p><br />\n<span id=\"bpsubex\"></span>\n</p>\n<pre>subextra ( var e&#160;: extraptr, s&#160;: string )\n   e&#160;: Extra description list to remove element from.\n   s&#160;: String matching .names field in element\n   result: Removes first extra description from list with matching name.\n</pre>\n<pre>&lt;emp&gt;CAVEAT&lt;/EMP&gt; builder: You cannot use an extraptr variable as the e\nargument, but you may continue to use the following form:\n</pre>\n<pre>   ...\n   ...\n   subextra (self.quests, \"Bozo's Quest\");\n   ...\n   ...\n</pre>\n<pre>---~---~---~---~---~---~---~---~---\n</pre>\n<p><br />\n<span id=\"bpsubs\"></span>\n</p>\n<pre>substring ( var l&#160;: stringlist, s&#160;: string )\n   l&#160;: Stringlist to remove string from.\n   s&#160;: String to remove\n   result: Removes string 's' from stringlist 'l'.\n</pre>\n<p><br />\n<span id=\"bpstopfighting\"></span>\n</p>\n<pre><b>Function:</b>  <i>stop_fighting( ch: unitptr, vict&#160;: unitptr )&#160;;</i>\n</pre>\n<pre>  <b>ch</b>\n         unitptr - person you are stoping the fighting for\n  <b>vict</b>\n         unitptr - person you are removing from the fighting or null for everyone\n</pre>\n<pre>This function can be used to cancel combat in a room or with two people.\nThe following example copied to a player will stop any fight the player is in.\n<b>Example:</b>\n<i>\n---~---~---~---~---~---~---~---~---\n</i></pre><i><pre>dilbegin stop_combat();\ncode\n{\nstop_fighting(self,null);\nquit;\n}\ndilend\n</pre></i><i><pre>---~---~---~---~---~---~---~---~---\n</pre></i><i></i><pre><i></i>\n</pre>\n<p><br />\n</p>\n<pre>---~---~---~---~---~---~---~---~---\n</pre>\n<p><br />\n<span id=\"bpsubaff\"></span>\n</p>\n<pre>subaff ( u&#160;: unitptr, i&#160;: integer )\n   u&#160;: Unit remove affect from.\n   i&#160;: Affect id to remove, see ID_* in values.h and/or vme.h\n   result: Removes first affect at 'u' with matching id 'i'.\n</pre>\n<pre>---~---~---~---~---~---~---~---~---\n</pre>\n<p><br />\n<span id=\"bpaddaff\"></span>\n</p>\n<pre>addaff ( u&#160;: unitptr, id&#160;: integer, tif_first&#160;: integer, tif_tick&#160;: integer,\n         tif_last&#160;: integer, apf&#160;: integer, )XXX\n   u  : Unit to add affect to.\n   id&#160;: Affect id to add, see ID_* in values.h and/or vme.h\n   result: Adds affect 'id' at 'u' with first, tick, and last TIF_XXX's\n</pre>\n<p><br />\n<span id=\"bpdest\"></span>\n</p>\n<pre><b>Function:</b>  <i>destroy ( u&#160;: unitptr );</i>\n</pre>\n<pre>  <b>u</b>\n         :Unit to remove from game\n</pre>\n<pre>The destroy function works in two ways depending on the Unit being acted on.\nIf the Unit being acted on is a PC the player is saved and ejected from the game.\nIf the Unit being acted on is a NPC, or an Object. the purge function destroys\nthe Unit.  Currently destroy will not destroy rooms.\nThis is different from the old destroy function in that it removes the player\nout of the game instead of leaving the player in the menu.\n<b>Example</b>\n<i>\n---~---~---~---~---~---~---~---~---\n</i></pre><i><pre>dilbegin purge_all_pc();\nvar\n        u:unitptr/*Unit used to purge each player*/\n        n:unitptr;/*used to keep track of next player*/\ncode\n{\nu:=ghead();/*get first pc in game list*/\nn:=u;\n</pre></i><i><p><br />\n</p></i><i><pre>while (n.type==UNIT_ST_PC)/*while unit is a pc*/\n        {\n        n:=u.gnext;\n        destroy(u);\n        }\n</pre></i><i><pre>quit;/*done whiping out the players*/\n}\ndilend\n</pre></i><i><pre>---~---~---~---~---~---~---~---~---\n</pre></i><i></i><pre><i></i>\n</pre>\n<p><br />\n</p>\n<pre>---~---~---~---~---~---~---~---~---\n</pre>\n<p><br />\n<span id=\"bpwalkto\"></span>\n</p>\n<pre>walkto ( u&#160;: unitptr )\n   u&#160;: Room to walk to.\n   result: Makes unit (self) walk to room, taking a 'step' at each 'tick'.\n</pre>\n<pre><b>Example:</b>\n</pre>\n<pre>   walkto(findroom(\"inn@udgaard\"));\n</pre>\n<pre>---~---~---~---~---~---~---~---~---\n</pre>\n<p><br />\n<span id=\"bplink\"></span>\n</p>\n<pre>link ( u&#160;: unitptr, t&#160;: unitptr )\n   u&#160;: Unit to link.\n   t&#160;: Unit to link into.\n   result: Link a unit into another unit hierarchy. (Automatically\n           unequipps if equipped).\n</pre>\n<p><br />\n<span id=\"bfweapon_name\"></span>\n</p>\n<pre><b>Function:</b>  <i>string weapon_name( i&#160;: integer )&#160;;</i>\n</pre>\n<pre>  <b>i</b>\n         Weapon to get the name of ass defined in 'values.h' and 'weapons.def'\n  <b>returns</b>\n         The name of the weapon that corresponds with the integer value\n</pre>\n<pre><b>example:</b>\n<i>\n---~---~---~---~---~---~---~---~---\n</i></pre><i><pre>myweap:=weapon_name(5);\n</pre></i><i><pre>---~---~---~---~---~---~---~---~---\n</pre></i><i></i><pre><i></i>\n</pre>\n<p><br />\n<span id=\"bfweapon_info\"></span>\n</p>\n<pre><b>Function:</b>  <i>intlist weapon_info( i&#160;: integer )&#160;;</i>\n</pre>\n<pre>  <b>i</b>\n         Weapon to get the info of ass defined in 'values.h' and 'weapons.def'\n  <b>returns</b>\n         Intlist containing 4 values:\n</pre>\n<pre>  <b>0</b>\n         Number of hands\n  <b>1</b>\n         weapon speed\n  <b>2</b>\n         weapon type\n  <b>3</b>\n         shield block value\n</pre>\n<p><br />\n</p>\n<pre>This function gives you access to the values in the weapons.def file.\nWith this things like 'wear' equipment' and 'look' are much easier to\nwrite in Dil.\n<b>Example</b>\n<i>\n---~---~---~---~---~---~---~---~---\n</i></pre><i><pre>dilcopy id_weap (arg:string);\nvar\n  i:integer;\n  il:intlist;\ncode\n{\nil:=weapon_info(atoi(arg));\n</pre></i><i><pre>if (il!=null)\n{\nsendtext (\"Number of hands:  \"+itoa(il.[0])+\"&amp;n\";\n             sendtext (\"Speed:  \" +itoa(il.[1])+\"&amp;n\",self);\n                         sendtext (\"Type:  \"+itoa(il.[0])+\"&amp;n\",self);\n                         sendtext (\"Shield value:  \"+itoa(il.[0])+\"&amp;n\",self);\n                         }\nelse\n{\nsendtext (\"No such weapon.&amp;n\",self);\n}\n</pre></i><i><pre>quit;\n}\ndilend\n</pre></i><i><p><br />\n</p></i><i><pre>---~---~---~---~---~---~---~---~---\n</pre></i><i></i><pre><i></i>\n</pre>\n<p><br />\n<span id=\"bfskill_name\"></span>\n</p>\n<pre><b>Function:</b>  <i>string skill_name( i&#160;: integer )&#160;;</i>\n</pre>\n<pre>  <b>i</b>\n         Skill to get the name of ass defined in 'values.h' and 'commands.def'\n  <b>returns</b>\n         The name of the skill that corresponds with the integer value\n</pre>\n<pre><b>example:</b>\n<i>\n---~---~---~---~---~---~---~---~---\n</i></pre><i><pre>myski:=skill_name(5);\n</pre></i><i><pre>---~---~---~---~---~---~---~---~---\n</pre></i><i></i><pre><i></i>\n</pre>\n<p><br />\n<span id=\"bpreboot\"></span>\n</p>\n<pre><b>Function:  </b><i>reboot&#160;;</i>\nThis function works like a quit command.  Anything after the reboot function in a Dil will not be\nexecuted the mud will reboot instantly.  The zone must have root privileges in\nthe zonelist in order to use this function.\n<b>Simple reboot command</b>\n<i>\n---~---~---~---~---~---~---~---~---\n</i></pre><i><pre>dilbegin cmd_reboot (arg:string);\ncode\n{\nsendtext (\"Rebooting the mud.&amp;n\",self);\nreboot;\n}\ndilend\n</pre></i><i><pre>---~---~---~---~---~---~---~---~---\n</pre></i><i></i><pre><i></i>\n</pre>\n<p><br />\n<span id=\"bpkilledit\"></span>\n</p>\n<pre><b>Function:  </b><i>killedit&#160;;</i>\nThis function is used to kill the editor on a PC if it needs to\nstop editing before the PC is done editing.  An example of when this is needed\nis when a player is killed while editing or is transfered away from a place where he was editing.\nYou can let them finish but it may be wierd for a person to finish\nposting in one room while in another.\n<b>Example</b>\n<i>\n---~---~---~---~---~---~---~---~---\n</i></pre><i><pre>dilbegin editextra (arg:string);\ncode\n{\ninterrupt (SFB_DEAD,self==activator,int_quit);\n        beginedit (self);\n        wait(SFB_EDIT,self==activator)&#160;;\n        temp&#160;:= textformat(argument);\naddextra (self.outside.extra ,{\"graphitee\"},temp);\nquit;\n:int_quit:\nkilledit;\nquit;\n}\ndilend\n</pre></i><i><pre>---~---~---~---~---~---~---~---~---\n</pre></i><i></i><pre><i></i>\n</pre>\n<p><br />\n</p>\n<pre>---~---~---~---~---~---~---~---~---\n</pre>\n<p><br />\n<span id=\"bpexp\"></span>\n</p>\n<pre>experience ( i&#160;: integer, u&#160;: unitptr )\n   i&#160;: A integer number of experience to gain or loose.\n   u&#160;: The player to receive the experience.\n   result: The integer amount of experience is added to the players\n           total amount of experience (thus causing more or less\n           experience). USE WITH CARE! SUGGEST THAT YOU ONLY USE\n           INTEGER CONSTANTS AS THE EXPRESSION TO AVOID ERRORS.\n</pre>\n<pre>---~---~---~---~---~---~---~---~---\n</pre>\n<p><br />\n<span id=\"bpact\"></span>\n</p>\n<pre>The purpose of act is to send a message to a number of players <b>present</b> in\na room.  The room is defined as the room containing the afore mentioned\ncharacter (provided he himself is in the room, i.e. not in a closed\ncontainer.)\n</pre>\n<p><br />\n</p>\n<pre>---~---~---~---~---~---~---~---~---\n</pre>\n<pre><b>Syntax:</b>\n</pre>\n<pre>act(message, visibility, char, medium, victim, to_whom);\n</pre>\n<p><br />\n</p>\n<pre> <b>message</b>\n          - is a string that will be shown to other mobiles when the act is executed. To refer to the following arguments use the <a href=\"#formatters\">formatters</a> listed below.\n <b>visibility</b>\n          - is an integer that defines what happens if the mobile that is about to receive the message can't see the activator.\n         <b>A_SOMEONE</b>\n                If the receiver cannot see char, replace any reference to char with <i>someone</i>.\n         <b>A_HIDEINV</b>\n                If the receiver cannot see char, don't send the message at all.\tUse this when missing vision should eliminate the perception of the action the message represent. One instance where it is used is in smile. You would need a ridiculously sensitive ear to hear, let alone percept that someone's smiling if you can't see them. Do not use it if 'sound' is inherent in the message.\n         <b>A_ALWAYS</b>\n                Works exactly like <i>A_SOMEONE</i>, except that the receiver will see the message even when sleeping.\n <b>char</b>\n          - is a unitptr, and the most important argument in the act. If this is not valid the act will never show, leaving mobiles without the message.\n <b>medium</b>\n          - is a unit pointer, an integer or a string. Use this at your leisure.\n <b>victim</b>\n          - is a unit pointer, an integer or a string. Certain flags in the next argument rely on the validity of victim.\n <b>to_whom</b>\n          - is an integer that defines who gets the message.\n         <b>TO_ROOM</b>\n                Sends the message to the entire room, excluding 'char'.\n         <b>TO_VICT</b>\n                Sends to 'victim' only. 'victim' must be valid, naturally.\n         <b>TO_NOTVICT</b>\n                Sends the message to the entire room, excluding 'char' and 'victim'.  Perfect for bystanders in a melee.\n         <b>TO_CHAR</b>\n                Sends the message to 'char' and no one else.\n         <b>TO_ALL</b>\n                Sends the message to everybody in the room.\n         <b>TO_REST</b>\n                This is a bit different from the rest.  In sends the message to all other units in the local environment, excluding those inside 'char'.\n</pre>\n<pre>---~---~---~---~---~---~---~---~---\n</pre>\n<pre><span id=\"formatters\"></span>\n<b>Act Formatters</b>\n</pre>\n<pre>Just as the description formatters, act has its own set of formatters that\nenable you to create generic messages that will be interpreted at run-time,\nlessening the load on you.\n</pre>\n<pre>The format string is a normal message, containing some special characters:\n</pre>\n<pre> '$$'\n         will be sent to the receiver as a single `$'\n</pre>\n<pre>'$', followed by a number and an extra character.\n  <b>The numbers:</b>\n</pre>\n<pre> '1'\n          means this formatter refers to the 'char' argument.\n '2'\n         means this formatter refers to the 'medium' argument.\n '3'\n          means this formatter refers to the 'victim' argument.\n</pre>\n<pre>   <b>The characters</b>\n</pre>\n<pre> 'N'\n          the formatter will be replaced with the name of the unit, or (depending on the visibility) 'something' or 'someone'.\n 'a'\n         'a' or 'an' depending on the name of the unit referred by the number.\n 'e'\n         'it', 'he' or 'she' depending on the gender of the unit referred by the number.\n 'm'\n         'it', 'him' or 'her' depending on the gender of the unit referred by the number.\n 'n'\n          the formatter will be replaced with the title of the unit, or (depending on the visibility) 'something' or 'someone'.\n 'p'\n         'fighting', 'standing', 'sleeping', etc., depending on the positionof the unit referred by the number.\n 's'\n         'its', 'his' or 'her' depending on the gender of the unit referred by the number.\n 't'\n         the string in the argument referred by the number.\n</pre>\n<p><br />\n</p>\n<pre><b>Example:</b>\n</pre>\n<pre>\n\n   act(\"You step over $2n.\", A_SOMEONE, self, litter, null, TO_CHAR);\n   act(\"$1n steps over $2n.\", A_SOMEONE, self, litter, null, TO_REST);\n</pre>\n<p><br />\n</p>\n<pre><b>See Also:</b>\n  <a href=\"#act.html\">DIL Act() for Dummies</a>\n</pre>\n<pre>---~---~---~---~---~---~---~---~---\n</pre>\n<p><br />\n<span id=\"bpexec\"></span>\n</p>\n<pre>exec ( s&#160;: string , u&#160;: unitptr )\n   s&#160;: Command and arguments to perform.\n   u&#160;: Unit to perform command.\n   result: Unit (PC/NPC) executes command. The argument is treated just as\n           if a normal PC entered a command at the command prompt in the\n           game. It is not directly possible to detect whether the command\n           was a success or fail. For example, you might force a PC to\n           \"get key\". If there is no 'key' available, the PC will get\n           notified the normal way. Plenty of examples are given above.\n</pre>\n<pre>---~---~---~---~---~---~---~---~---\n</pre>\n<p><br />\n<span id=\"bpwait\"></span>\n</p>\n<pre>wait ( i&#160;: integer , dilexp )\n   i&#160;: Message class to accept, see SFB_* in values.h and/or vme.h\n   dilexp&#160;: Expression that has to be TRUE or not null to accept message.\n   result: Waits for a command, matching the flagset, and satisfies the\n           expression. When using the 'wait()' command, the first argument\n           is an integer, that tells what classes of messages to wait for.\n           Each message class is represented by a bit named as described in\n           the chapter on messages.\n<b>Example:</b>\n</pre>\n<pre>   wait (SFB_TICK|SFB_MSG, TRUE)\n   /* Will accept a message, either from another DIL program or a\n      timer message. As the second argument is always TRUE, any\n      such message will reactivate the DIL program.\n    */\n</pre>\n<pre><b>Example:</b>\n</pre>\n<pre>  wait (SFB_CMD, command(\"transmutate\"))\n  /* waits for an command entered named 'transmutate'.\n     Activates the DIL program, that then can block the command, or\n     let it pass (and then let the game produce the normal error\n     message for unknown commands).\n  */\n</pre>\n<p><br />\n<span id=\"bfsavestr\"></span>\n</p>\n<pre><b>Function:</b>  <i>integer savestr( filename&#160;: string , buff&#160;: string , wa :string);</i>\n</pre>\n<pre>  <b>filename</b>\n         The name of the String file to save the String to\n  <b>buff</b>\n         The String you wish to save into the file\n  <b>wa</b>\n         Write or append\n  <b>Return</b>\n         <i>FILE_SAVED, FILE_NOT_SAVED, FILE_NOT_CREATED, or FILE_ILEGAL_OPP</i>\n</pre>\n<pre>Savestr is used to save strings to disk to be loaded later by the 'load' function.\nThe 'savestr' and 'Loadstr' is perfect for operations such as\non-line edited newspaper, a lottery where the tickets are sold to players,\ncreating smarter NPC's that can remember through reboots who they are hunting,\nDil based teachers, message boards, mail system, news command., zone or\nroom based help,  competition boards, and much much more.\n<b>Note:</b>The append/write argument must be in lower case and can only be a\n'w' or a 'a' surrounded by '\"'.  If the argument is a 'w' it will over write\nany string file by that name.  If the argument is 'a' it will append to the\nfile by that name.\n<b>Disk access is always slow</b>.\nIf you use loadstr on a continuous basis always\nattempt to keep file sizes to a minimum for quick loading.  Otherwise you\nmight cause serious delays on the server.\n<b>Example:</b>\n<i>\n---~---~---~---~---~---~---~---~---\n</i></pre><i><pre>dilbegin news_save (arg:string  /*for saving*/);\nvar\n        ret:integer;/*to hold the return value if saved or not*/\ncode\n{\nret:= savestr(\"news.txt\",arg,\"w\");\nif (!ret)\n        {\n        log (\"File not wrote\");\n        quit;\n        }\n</pre></i><i><pre>sendtext(\"New news file wrote.[&amp;]n\",self);\nquit;/*dil save routine done destroy self.*/\n}\ndilend\n</pre></i><i><pre>---~---~---~---~---~---~---~---~---\n</pre></i><i></i><pre><i></i>\n<b>See Also</b> <i>\n<a href=\"#bfdelstr\">Delete a String file</a> and\n<a href=\"#bfloadstr\">Load a String file</a></i>\n</pre>\n<p><br />\n<span id=\"bpremove\"></span>\n</p>\n<pre><b>Function:</b>  <i>remove( sl&#160;: stringlist, i&#160;: integer )&#160;;</i>\n</pre>\n<pre>  <b>sl</b>\n         the stringlist you are removing from\n  <b>i</b>\n         the index you want to remove\n</pre>\n<pre>This function allows you to remove a string from a stringlist with out\nleaving a blank spot in the stringlist.\n<b>Example:  </b><i>remove (sl, i);</i>\n</pre>\n<p><br />\n<span id=\"bpresetlevel\"></span>\n</p>\n<pre><b>Function:</b>  <i>reset_level( u&#160;: unitptr )&#160;;</i>\n</pre>\n<pre>  <b>u</b>\n         player your resetting\n</pre>\n<pre>This function simply resets a players level.  Can be used in functions\nlike reroll where you set the players back to the way he first logged on.\n<b>Example:  </b><i>reset_level (u);</i>\n<b>See Also</b>\n<i>\n<a href=\"#bpresetvlevel\">reset a players virtual level</a> and\n<a href=\"#bpresetrace\">reset a players race information</a></i>\n</pre>\n<p><br />\n<span id=\"bpresetvlevel\"></span>\n</p>\n<pre><b>Function:</b>  <i>reset_vlevel( u&#160;: unitptr )&#160;;</i>\n</pre>\n<pre>  <b>u</b>\n         player your resetting\n</pre>\n<pre>This function simply resets a players virtual level.  Can be used in functions\nlike reroll where you set the players back to the way he first logged on.\n<b>Example:  </b><i>reset_vlevel (u);</i>\n<b>See Also</b>\n<i>\n<a href=\"#bpresetlevel\">reset a players level</a> and\n<a href=\"#bpresetrace\">reset a players race information</a></i>\n</pre>\n<p><br />\n<span id=\"bpresetrace\"></span>\n</p>\n<pre><b>Function:</b>  <i>reset_race( u&#160;: unitptr )&#160;;</i>\n</pre>\n<pre>  <b>u</b>\n         player your resetting\n</pre>\n<pre>Reset a characters race, weight, height, age, lifespan, and costs for training.\nAs if you first log on the character.  Great for reroll along with 'reset_level' and 'reset_vlevel'.\n<b>Example:  </b><i>reset_race (u);</i>\n<b>See Also</b>\n<i>\n<a href=\"#bpresetlevel\">reset a players level</a> and\n<a href=\"#bpresetvlevel\">reset a players virtual level</a></i>\n</pre>\n<p><br />\n</p>\n<pre>---~---~---~---~---~---~---~---~---\n</pre>\n<p><br />\n<span id=\"bpsec\"></span>\n</p>\n<pre>secure ( u&#160;: unitptr , label )\n   u&#160;: Unit to secure.\n   label&#160;: Label to jump to, on removal.\n   result: Secures a unitptr, so that the program will go to 'label'\n           if unit leaves local environment. If this happens, during\n           a call to another function/procedure, it will continue\n           at that label when the function/procedure returns.\n           If you perform some kind of call to a template, the removing\n           of a unit from the local environment will not have affect.\n           until the return from that function, as the program execution\n           will continue at the designated label after a call. Should\n           several secured units leave local environment, the last such\n           event will determine the point of execution upon return.\n</pre>\n<p><br />\n<span id=\"bfunitdir\"></span>\n</p>\n<pre><b>Function:</b>  <i>stringlist unitdir( match&#160;: string )&#160;;</i>\n</pre>\n<pre>  <b>match</b>\n         The wild card file you want to match or '*' for all.\n  <b>return</b>\n         a Stringlist with all the filenames that match the 'match' argument.\n</pre>\n<pre>The 'match' argument uses the same wild cards as the Linux 'ls' command\nso the following will work.\n</pre>\n<pre>  <b>&amp;ast;</b>\n         Match any character or group of characters\n  <b>&amp;quest;</b>\n         Match one of any character\n  <b>[...]</b>\n         Match one of a set of characters\n</pre>\n<pre><b>Example:</b>\n<i>\n---~---~---~---~---~---~---~---~---\n</i></pre><i><pre>\"corpse*\" matches:  corpse.10938 corpse.whistler corpseofwhistler ...\n\"corpse?\" matches corpse1 corpses corpse5 ...\n\"[abc]*\" matches ability about cost back ...\n\"[a-z]*\" about zoo man father ...\n\"start[nm]end\" matches startnend startmend\n</pre></i><i><pre>---~---~---~---~---~---~---~---~---\n</pre></i><i></i><pre><i></i>\n<b>Example DIL:</b>\n<i>\n---~---~---~---~---~---~---~---~---\n</i></pre><i><pre>dilbegin aware reload_corpse();\nvar\n        corpselist:stringlist;\n        u:unitptr;\n        ln:integer;\n        i:integer;\n        x:extraptr;\ncode\n{\n        corpselist:=unitdir(\"corpse*\");\n        ln:=length(corpselist);\n        i:=0;\n        while (i&lt;ln)\n        {\n        u:=restore(corpselist.[i],null);\n        x:=CORPSE_EXTRA in u.extra;\n        if (u!=null)\n                if (x!=null)\n                        link (u,findroom(x.descr));\n                else\n                        link (u,findroom(\"temple@udgaard\"));\n        i:=i+1;\n        }\n</pre></i><i><pre>quit;\n}\ndilend\n</pre></i><i><pre>---~---~---~---~---~---~---~---~---\n</pre></i><i></i><pre><i></i>\nThe previous DIL example is the DIL used in restoring corpses to the game in\ncase of a crash.  For more information you can see how the death DIL'S work\nby reading through the file death.zon in the vme2.0/zone.\ndirectory.\n</pre>\n<p><br />\n</p>\n<pre>---~---~---~---~---~---~---~---~---\n</pre>\n<p><br />\n<span id=\"bpunsec\"></span>\n</p>\n<pre>unsecure ( u&#160;: unitptr )\n   u&#160;: Secured unit.\n   result: Drop secure on a given unit.\n</pre>\n<pre>---~---~---~---~---~---~---~---~---\n</pre>\n<p><br />\n<span id=\"bpblock\"></span>\n</p>\n<pre>block\n   result: Blocks any command issued by a player or mobile. Blocking a\n           command prevents the command from being parsed by the\n           interpreter. This is ideal if you need to make a routine\n           which intercepts a command, reacts on it in a special way,\n           and does not need the standard way of reacting.\n</pre>\n<pre>---~---~---~---~---~---~---~---~---\n</pre>\n<p><br />\n<span id=\"bppri\"></span>\n</p>\n<pre>priority\n   result: Set until nopriority command. When set, no special routines\n           \"below\" the current DIL program will be executed. This is used\n           to make other special routines idle. See haon-dor.zon for an\n           example.\n</pre>\n<pre>---~---~---~---~---~---~---~---~---\n</pre>\n<p><br />\n<span id=\"bpnopri\"></span>\n</p>\n<pre>nopriority\n   result: Cancels the priority procedure.\n</pre>\n<pre>---~---~---~---~---~---~---~---~---\n</pre>\n<p><br />\n<span id=\"bpaddeq\"></span>\n</p>\n<pre>addequip ( u&#160;: unitptr , i&#160;: integer )\n   u&#160;: Unit to equip.\n   i&#160;: Where to equip unit.\n   result: Equips unit, presumed to be in inventory PC/NPC at\n           given position. See WEAR_* in values.h and/or vme.h\n</pre>\n<pre>---~---~---~---~---~---~---~---~---\n</pre>\n<p><br />\n<span id=\"bpuneq\"></span>\n</p>\n<pre>unequip ( u&#160;: unitptr )\n   u&#160;: Unit to unequip.\n   result: Unequipes unit presumed to be in equipment of PC/NPC.\n</pre>\n<p><br />\n<span id=\"bpdp\"></span>\n</p>\n<pre><b>Function:</b>  <i>delete_player( s&#160;: string )&#160;;</i>\n</pre>\n<pre>  <b>s</b>\n         the player name you want to delete\n</pre>\n<pre>This function deletes a player but it doesn't check to see if it\nwas deleted or if it even existed you will have to do that with 'isplayer'.\n<b>Example:</b>\n<i>\n---~---~---~---~---~---~---~---~---\n</i></pre><i><pre>dilbegin aware do_delete (arg:string);\nvar\n        temp:string;\n        err:integer;\ncode\n{\n</pre></i><i><pre>if(self.type&#160;!= UNIT_ST_PC) quit;\n</pre></i><i><pre>if (self.level&gt;200)\n        goto admin_delete;\n</pre></i><i><pre>:char_delete:\n        if (arg!=\"self forever\")\n                {\n                sendtext (\"To delete your char type:  'delete self forever'&amp;n\",self);\n                quit;\n                }\n</pre></i><i><pre>err:=loadstr(\"delete.txt\",temp);\n</pre></i><i><pre>if (err&lt;1)\n        goto no_insure;\n</pre></i><i><pre>sendtext (temp,self);\n</pre></i><i><pre>sendtext (\"If your sure you still want to delete your character, 'say delete me'&amp;n\",self);\nsendtext (\"Doing anything else will abort the deletion.&amp;n\",self);\n</pre></i><i><pre>wait (SFB_CMD, self==activator);\nif (command (\"say\"))\n</pre></i><i><pre>        if (argument==\"delete me\")\n        if (self.extra.[CLAN_RANK]!=null)\n                exec (\"cdefect\",self);\n                delete_player(self.name);\n</pre></i><i><pre>sendtext(\"Deletion aborted&amp;n\",self);\n</pre></i><i><pre>quit;\n</pre></i><i><pre>        :no_insure:\n                if (self.extra.[CLAN_RANK]!=null)\n                exec (\"cdefect\",self);\n                        delete_player(self.name);\n</pre></i><i><pre>quit;\n        :admin_delete:\n        if (arg==\"self forever\")\n                goto char_delete;\nif (arg==\"\"){\nsendtext(\"You must supply a characters name to delete one.&amp;n\",self);\nquit;\n}\n</pre></i><i><pre>if (arg==self.name){\nsendtext (\"To delete self you need to type 'delete self forever'&amp;n\",self);\nquit;\n}\n</pre></i><i><pre>if (not isplayer(arg))\n        {\n        sendtext (arg+\" is not a character.&amp;n\",self);\n        quit;\n        }\ndilcopy (\"god_delete@clans(\"+arg+\")\",self);\n</pre></i><i><pre>        sendtext (arg+\" has been deleted.&amp;n\",self);\nquit;\n}\ndilend\n</pre></i><i><p><br />\n</p></i><i><pre>---~---~---~---~---~---~---~---~---\n</pre></i><i></i><pre><i></i>\n</pre>\n<p><br />\n</p>\n<pre>---~---~---~---~---~---~---~---~---\n</pre>\n<p><br />\n<span id=\"bpdc\"></span>\n</p>\n<pre>dilcopy( s&#160;: string, u&#160;: unitptr )\n   s&#160;: Name template to attach to unit.\n   u&#160;: Unit to attach a dil program to.\n   result: Attaches a DIL program to a unit 'u', which uses a template\n           named by 's'.\n</pre>\n<pre>---~---~---~---~---~---~---~---~---\n</pre>\n<p><br />\n<span id=\"bpsendt\"></span>\n</p>\n<pre>sendtext( s&#160;: string, u&#160;: unitptr )\n   s&#160;: text to send\n   u&#160;: Unit to send the text to\n   result: Sends the string 's' to 'u'. Useful only for nanny stuff,\n           because no new line appended.\n</pre>\n<pre>---~---~---~---~---~---~---~---~---\n</pre>\n<p><br />\n<span id=\"bpchngs\"></span>\n</p>\n<pre>change_speed( u&#160;: unitptr, i&#160;: integer )\n  u&#160;: the unit on which you wish to alter the current combat speed.\n  i&#160;: the amount to add to the speed.\n</pre>\n<pre>  Beware, this is not the 'speed' as in the speed field, rather this is\n  the speed which is calculated during combat. It is used for spells like\n  'stun' which effectively puts the character out of combat for one\n  round. Such a spell would be implemented like:\n</pre>\n<pre>   change_speed(u, 12)\n</pre>\n<pre>  and would only cause any effect if 'u' was fighting already (if not,\n  use setfighting).\n</pre>\n<pre>---~---~---~---~---~---~---~---~---\n</pre>\n<p><br />\n<span id=\"bftranmon\"></span>\n</p>\n<pre>integer transfermoney( f&#160;: unitptr, t&#160;: unitptr, amount&#160;: integer)\n   f&#160;: The char the money is taken from\n   t&#160;: The char the money is given to\n   amount&#160;: How much money.\n   Returns: TRUE is money was transferred, FALSE if could not afford.\n</pre>\n<pre>   If 'f' is null and 't' isn't, then money is created and given to 't'.\n   If 'f' isn't null but 't' is, then money is removed from 'f'.\n</pre>\n<pre>---~---~---~---~---~---~---~---~---\n</pre>\n<p><br />\n<span id=\"bpsetfight\"></span>\n</p>\n<pre>set_fighting( u&#160;: unitptr, t&#160;: unitptr )\n   u&#160;: the unit on which attacks.\n   t&#160;: the unit being attacked.\n</pre>\n<pre>   This is used to set two characters fighting. If the attacker is\n   fighting already, the target will simply be inserted into the\n   opponent list and perhaps killed a little later.\n</pre>\n<pre>---~---~---~---~---~---~---~---~---\n</pre>\n<p><br />\n<span id=\"bpsetweight\"></span>\n</p>\n<pre>setweight( u&#160;: unitptr, i&#160;: integer )\n   u&#160;: the unit on which you wish to alter the weight.\n   i&#160;: the new weight\n</pre>\n<pre>   This is needed on for example drink-containers. I.e. if you wish to\n   remove or add some liquid, you must also adjust the weight of the\n   container, or you will mess up things.\n</pre>\n<pre>---~---~---~---~---~---~---~---~---\n</pre>\n<p><br />\n<span id=\"bpsetbright\"></span>\n</p>\n<pre>setbright( u&#160;: unitptr, i&#160;: integer )\n   u&#160;: the unit on which you want to change the brightness.\n   i&#160;: the new brightness\n</pre>\n<pre>   When you want to increase / decrease the amount of light shed by a\n   unit, use this function. Units with \"bright\" light up rooms so that\n   people can see.\n</pre>\n<pre>---~---~---~---~---~---~---~---~---\n</pre>\n<p><br />\n<span id=\"bplog\"></span>\n</p>\n<pre>log( s&#160;: string )\n   s&#160;: Text to put in the log.\n   result: Puts text in the log for debugging purposes.\n</pre>\n<pre>---~---~---~---~---~---~---~---~---\n</pre>\n<p><br />\n<span id=\"bpsend\"></span>\n</p>\n<pre>send ( s&#160;: string )\n   s&#160;: Message to send.\n   result: Send a message to all DIL programs in current local environment,\n           matching the message class SFB_MSG. The message is not received\n           by those DIL programs in the local environment that is not set up\n           to wait for that message class.\n</pre>\n<pre>---~---~---~---~---~---~---~---~---\n</pre>\n<p><br />\n<span id=\"bpsendto\"></span>\n</p>\n<pre>sendto ( s&#160;: string , u&#160;: unitptr )\n   s&#160;: Message to send.\n   u&#160;: Unit to send it to.\n   result: The message is passed to all DIL programs in unit, matching the\n           message class SFB_MSG. The message is not\n           received by those DIL programs in the local environment that is\n           not set up to wait for that message class.\n</pre>\n<pre>---~---~---~---~---~---~---~---~---\n</pre>\n<p><br />\n<span id=\"bpsendall\"></span>\n</p>\n<pre>sendtoall( m&#160;: string, s&#160;: string )\n   m&#160;: Message to send.\n   s&#160;: Name idx to send message to.\n   result: Send a message to all units matching a given database name.\n</pre>\n<pre><b>Example:</b>\n</pre>\n<pre>   sendtoall ( \"some message\", \"rabbit@haon-dor\");\n</pre>\n<pre>   The message \"some message\" is sent to all units in the world matching the\n   data base name \"rabbit@haon-dor\". Like 'send()' and 'sendto()', the\n   message received matches the SFB_MSG message class.\n</pre>\n<pre>---~---~---~---~---~---~---~---~---\n</pre>\n<p><br />\n<span id=\"bpsendalld\"></span>\n</p>\n<pre>sendtoalldil( m&#160;: string, s&#160;: string )\n   m&#160;: Message to send.\n   s&#160;: Name idx to a DIL program to send message to.\n   result: Send a message to all DIL programs matching a given database name.\n</pre>\n<pre><b>Example:</b>\n</pre>\n<pre>   sendtoalldil ( \"some message\", \"intercomm@cemetery\");\n</pre>\n<pre>   The message \"some message\" is sent to all DIL program in the world\n   matching the data base name \"intercomm@cemetery\".\n   Like 'send()' and 'sendto()', the\n   message received matches the SFB_MSG message class.\n</pre>\n<pre>---~---~---~---~---~---~---~---~---\n</pre>\n<p><br />\n<span id=\"bpcast_s\"></span>\n</p>\n<pre>cast_spell( i&#160;: integer, caster&#160;: unitptr, medium&#160;: unitptr, target&#160;: unitptr )\n</pre>\n<pre>   WILL EVENTUALLY BE OBSOLETE AND REPLACED BY THE CAST_SPELL BELOW.\n</pre>\n<pre>   i&#160;: Spell index to cast. See SPL_* in values.h and/or vme.h.\n   caster&#160;: The caster of the spell.\n   medium&#160;: The medium, with which the spell is cast, might be caster.\n   target&#160;: The target of the spell.\n</pre>\n<pre>   Use this to cast spells without performing all the usual mana stuff, etc.\n   Very useful with for example rings / items possessing magical abilities.\n</pre>\n<pre>integer cast_spell( i&#160;: integer, caster&#160;: unitptr, medium&#160;: unitptr, target&#160;: unitptr, effect&#160;: string )\n   i&#160;: Spell index to cast. See SPL_* in values.h and/or vme.h.\n   caster&#160;: The caster of the spell.\n   medium&#160;: The medium, with which the spell is cast, might be caster.\n   target&#160;: The target of the spell.\n   effect&#160;: A symbolic DIL program which takes no arguments. This will\n            cause all effects to be suppressed and leave this to the program\n            specified. A string of \"\" will cause the ordinary messages to\n            appear.\n   returns: The result of the spell.\n</pre>\n<pre>   Use this to cast spells without performing all the usual mana stuff, etc.\n   Very useful with for example rings / items possessing magical abilities.\n   Please note that in the two programs below the variable 'hm' represents\n   the number of hitpoints that will be deducted from the target.\n</pre>\n<pre>   <b>Example:</b>\n</pre>\n<pre>   %dil\n</pre>\n<pre>\n\n    dilbegin myeffect(medi : unitptr, targ : unitptr, hm : integer);\n    code\n    {\n       act(\"The caster is $1N medium is $2N and target is $3N\",\n           A_ALWAYS, self, medi, targ, TO_ALL);\n       act(\"The spell result is $2d\", A_ALWAYS, self, hm, null, TO_ALL);\n       quit;\n    }\n    dilend\n</pre>\n<pre>   .....\n</pre>\n<pre>   %...\n</pre>\n<pre>\n\n    dilbegin test();\n    var\n      n : integer;\n    code\n    {\n       wait(SFB_DONE, command(\"beg\"));\n\n       n := cast_spell(SPL_FIREBALL_1, self, self, activator, \"myeffect@wiz\");\n\n       exec(\"say Result of spell was \"+itoa(n), self);\n    }\n    dilend\n</pre>\n<pre>---~---~---~---~---~---~---~---~---\n</pre>\n<p><br />\n<span id=\"bpatt_s\"></span>\n</p>\n<pre>integer attack_spell( n&#160;: integer, caster&#160;: unitptr, medium&#160;: unitptr,\n                      target&#160;: unitptr, bonus&#160;: integer)\n   Returns&#160;: The amount of damage given.\n   n&#160;: The spell index of the offensive spell (SPL_XXX)\n   caster&#160;: The caster of the spell.\n   medium&#160;: The medium, with which the spell is cast, might be caster.\n   target&#160;: The target of the spell.\n   bonus  : Possible (+) advantage or (-) penalty.\n</pre>\n<pre>   This is low-level internal spell stuff used to develop new spells. Do not\n   use unless you know what you are doing and have been allowed to do so by\n   your Admin.\n</pre>\n<p><br />\n<span id=\"bpinsert\"></span>\n</p>\n<pre><b>Function:  </b><i>insert( sl&#160;: &lt;stringlist or intlist&gt;, i&#160;: integer, s&#160;: string )&#160;;</i>\n</pre>\n<pre>  <b>sl</b>\n         the stringlist or intlist you are inserting to\n  <b>i</b>\n         the index where you want to insert the string\n  <b>s</b>\n         the string you want to insert\n</pre>\n<pre>This function allows you to insert a string in a stringlist or intlist\nwith out re-writing the entire stringlist or intlist to do it.  The\nfollowing Dil will add a string in order to a stringlist.\n<b>Example:</b>\n<i>\n---~---~---~---~---~---~---~---~---\n</i></pre><i><pre>dilbegin stringlist add_in_order (sl:stringlist,s:string);\nvar\n i:integer;\n ln:integer;\ncode\n{\nif (length(sl)==0)\n {\n addstring (sl,s);\n return (sl);\n }\n</pre></i><i><pre>ln:=length(s);\ni:=0;\nwhile (i&lt;ln)\n {\n if (length(sl.[i]) &lt;=ln)\n  {\n  insert (sl,i,s);\n return(sl);\n }\n i:=i+1;\n }\n</pre></i><i><pre>addstring (sl,s);\nreturn (sl);\n}\ndilend\n</pre></i><i><pre>---~---~---~---~---~---~---~---~---\n</pre></i><i></i><pre><i></i>\n</pre>\n<p><br />\n</p>\n<pre>---~---~---~---~---~---~---~---~---\n</pre>\n<p><br />\n<span id=\"bpinterr\"></span>\n</p>\n<pre>integer interrupt( flags&#160;: integer, dilexp, label )\n</pre>\n<pre>   Set up interrupt matching message classes matching \"flags\",\n   for example \"SFB_COM\" or \"SFB_COM | SFB_MSG\".\n</pre>\n<pre>   When the program is activated on either of the specified conditions\n   the 'dilexp' is evaluated. If true, then execution continues at 'label',\n   otherwise the next interrupt is checked (if any).\n</pre>\n<pre>   Interrupts are saved (restored), when 'recall' is set.\n   Returns an integer which is used for clear() to clear an interrupt.\n</pre>\n<pre><b>Example:</b>\n</pre>\n<pre>The following program shows, that the owner (self) of the program keeps\nsnoring while sleeping. The on_activation ensures that the program\nis only activated when the owner is sleeping. However, since the interrupt\nprecede the on_activation, these may still be intercepted before the\non_activation. The on_activation is just another type of interrupt that\nreacts on all flags (without actually setting them so that the program\nis activated).\n</pre>\n<pre>When the program receives the message \"relief\" the snoring stops briefly.\nAs used, \"relief\" may only be set once.\n</pre>\n<pre>When the program receives the message \"cured\", the snoring stops completely\n(i.e. the program quits itself).\n</pre>\n<pre>\n\n dilbegin\n\n var\n    i : integer;\n\n code\n {\n   /* Notice that the sequence in which the interrupts (and the on_activation)\n     are executed, is quite important: You can be cured at *any* time. The\n     program will skip if you are not sleeping. If you are sleeping you can\n     be relieved. */\n\n    interrupt(SFB_MSG, argument == \"cured\", the_end);\n\n    on_activation(self.position != POSITION_SLEEPING, skip);\n\n    i1 := interrupt(SFB_MSG, argument == \"relief\", relief);\n\n    :loop:\n    exec(\"snore\", self);\n    pause;\n    goto loop;\n\n    :relief:\n    /* Suppose you can only be relieved once, then we must clear interrupt */\n    clear(i1);\n    pause;\n    pause;\n    goto loop;\n\n    :the_end:\n    /* Person is cured... */\n    quit;\n }\n dilend\n</pre>\n<pre>---~---~---~---~---~---~---~---~---\n</pre>\n<p><br />\n<span id=\"bpclear\"></span>\n</p>\n<pre>clear( i&#160;: integer )\n</pre>\n<pre>   Clears the interrupt number \"i\". If i is invalid, this will either\n   clear an wrong interrupt or do nothing.\n</pre>\n<pre>---~---~---~---~---~---~---~---~---\n</pre>\n<p><br />\n<span id=\"bpona\"></span>\n</p>\n<pre>integer on_activation ( dilexp , label )\n   dilexp  : A boolean DIL expression.\n   label   : Label to jump to - OR the reserved keyword SKIP.\n   returns&#160;: The index to the interrupt handing the on_activation.\n</pre>\n<pre>   result: Sets up an interrupt that is executed before every activation\n           of the DIL program. This is for example useful to catch\n           situations where your NPC has fallen asleep or is injured.\n           If 'dilexp' evaluates to TRUE then the program jumps to 'label'.\n           If 'label' is 'skip' then the program is simply not activated.\n           When the on_activation evaluates to true, and jumps to a label\n           other than skip, the condition is automatically cleared. If the\n           dilexp evaluates to false, or if the label is skip, the activation\n           remains active. Use the clear() to remove the on_activation.\n</pre>\n<pre>   <b>Example:</b>\n           on_activation(self.position &lt;= POSITION_SLEEPING, skip);\n             or\n           on_activation(self.position &gt; POSITION_SLEEPING, let_me_sleep);\n</pre>\n<pre>---~---~---~---~---~---~---~---~---\n</pre>\n<p><br />\n<span id=\"note\"></span>\n</p>\n<pre>How 'Done' messages (SFB_DONE) are treated. Note that not all commands are\nimplemented, if you are missing one, let Papi know and it will be created.\nSee <a href=\"#docs.2Fcommand.txt\">commands.txt</a> for details.\n</pre>\n<p>This page last updated 03-27-2001, Ken Perry \"Whistler\"\n</p><p>&lt;/Pages&gt;\n</p>\n<!-- \nNewPP limit report\nCached time: 20200623123948\nCache expiry: 86400\nDynamic content: false\nComplications: []\nCPU time usage: 0.409 seconds\nReal time usage: 0.518 seconds\nPreprocessor visited node count: 630/1000000\nPreprocessor generated node count: 0/1000000\nPost‐expand include size: 153631/2097152 bytes\nTemplate argument size: 0/2097152 bytes\nHighest expansion depth: 3/40\nExpensive parser function count: 0/100\nUnstrip recursion depth: 0/20\nUnstrip post‐expand size: 6451/5000000 bytes\n-->\n<!--\nTransclusion expansion time report (%,ms,calls,template)\n100.00%  324.963      1 -total\n  0.71%    2.305      1 Manual:DIL_Manual/Making_a_Program\n  0.67%    2.167      1 Manual:DIL_Manual/act()\n  0.61%    1.983      1 Manual:DIL_Manual/left()\n  0.59%    1.930      1 Manual:DIL_Manual/zoneptr\n  0.59%    1.929      1 Manual:DIL_Manual/restore()\n  0.58%    1.896      1 Manual:DIL_Manual/send_done()\n  0.58%    1.876      1 Manual:DIL_Manual/meleedamage()\n  0.58%    1.871      1 Manual:DIL_Manual/strdir()\n  0.57%    1.868      1 Manual:DIL_Manual/store()\n-->\n\n<!-- Saved in parser cache with key dikumudwiki-dkw:pcache:idhash:248-0!canonical and timestamp 20200623123948 and revision id 581\n -->\n</div>
+<div class="mw-parser-output"><p><br />
+<span id="making"></span>
+</p>
+ <div id="toc" class="toc"><input type="checkbox" role="button" id="toctogglecheckbox" class="toctogglecheckbox" style="display:none" /><div class="toctitle" lang="en" dir="ltr"><h2>Contents</h2><span class="toctogglespan"><label class="toctogglelabel" for="toctogglecheckbox"></label></span></div>
+<ul>
+<li class="toclevel-1"><a href="#Making_a_program:"><span class="tocnumber">1</span> <span class="toctext"><b>Making a program:</b></span></a></li>
+<li class="toclevel-1"><a href="#Data_Types:"><span class="tocnumber">2</span> <span class="toctext"><b>Data Types:</b></span></a></li>
+<li class="toclevel-1"><a href="#Messages:"><span class="tocnumber">3</span> <span class="toctext"><b>Messages:</b></span></a></li>
+<li class="toclevel-1"><a href="#Built-in_Variables:"><span class="tocnumber">4</span> <span class="toctext"><b>Built-in Variables:</b></span></a></li>
+<li class="toclevel-1"><a href="#DIL_constructs:"><span class="tocnumber">5</span> <span class="toctext"><b>DIL constructs:</b></span></a></li>
+<li class="toclevel-1"><a href="#Assignment:"><span class="tocnumber">6</span> <span class="toctext"><b>Assignment:</b></span></a></li>
+<li class="toclevel-1"><a href="#Expressions:"><span class="tocnumber">7</span> <span class="toctext"><b>Expressions:</b></span></a></li>
+<li class="toclevel-1"><a href="#Operators:"><span class="tocnumber">8</span> <span class="toctext"><b>Operators:</b></span></a></li>
+<li class="toclevel-1"><a href="#Functions:"><span class="tocnumber">9</span> <span class="toctext">Functions:</span></a></li>
+<li class="toclevel-1"><a href="#Fields:"><span class="tocnumber">10</span> <span class="toctext"><b>Fields:</b></span></a></li>
+<li class="toclevel-1"><a href="#Built-In_Functions:"><span class="tocnumber">11</span> <span class="toctext">Built-In Functions:</span></a></li>
+<li class="toclevel-1"><a href="#Built-In_Procedures:"><span class="tocnumber">12</span> <span class="toctext">Built-In Procedures:</span></a></li>
+</ul>
+</div>
+
+<h3><span class="mw-headline" id="Making_a_program:"><b>Making a program:</b></span></h3>
+<pre>  You define your DIL programs within your zone file. Each program you make is a
+*template*. Such a template must be equipped with a unique name (for that zone).
+Templates can either be defined in a new %dil section, just below the %zone
+section in the zone file, or directly attached to units defined in your zonefile.
+</pre>
+<pre>  If you define your DIL templates inside a unit definition, that unit is
+automatically assigned a program using that template. If you want to use an
+already designed template, either in your own, or another zone, you use a
+special function named "dilcopy", that takes the name of a template, and any
+optional parameters in parenthesis. The parameters of a template called with
+'dilcopy' may only be of types integer, strings and stringlists.
+</pre>
+<pre><b>Example:</b>
+</pre>
+<pre>dilcopy myfunc@myzone("say Hello, my friend!", 1, CMD_SAY, {"name1", "name2"});
+</pre>
+<pre>  DIL templates can always be reused. In fact, with version 2.0 of DIL, programs
+are no longer saved with equipment, but only a symbolic reference is used. That
+way, if you make a change in your zone, ALL units using that program are changed.
+This however requires you keep the name. Upon loading, if a template is not
+found, the program is halted and rendered useless until such a reference can be
+found during loading.
+</pre>
+<pre>Technical note:
+</pre>
+<pre>  When you use several 'dilcopy' in your zonefile, only one instance is present
+game-time, thus saving tremendous amounts of memory.  It is similar to a shared
+library, in which code is shared  but variables are not.
+</pre>
+<pre>You may use your templates to define both procedure and functions for your other
+templates to call.
+</pre>
+<pre>A template is defined by beginning with 'dilbegin' and ending with 'dilend'.
+Inside the template your program section is defined, marked by the keyword 'code',
+followed by the program itself;
+</pre>
+<pre>
+
+ dilbegin myprogram();
+ var
+   i : integer;
+   j : integer;
+
+ code
+ {
+   heartbeat:=PULSE_SEC*5;
+   :start:
+   exec("say Hello world", self);
+   pause;
+   goto start;
+ }
+ dilend
+</pre>
+<pre>  This simple template does nothing but making its owner say 'Hello world' once
+every 5 seconds. The template is called 'myprogram' and takes no arguments. The
+'pause' command waits for the program to receive a timer message, whose interval
+is set by the 'inline' variable 'heartbeat'. The 'self' variable is a unitptr
+referring to the unit owning the DIL program. Other inline variables will be
+explained later.
+</pre>
+<pre>  For a DIL program to work, it must be part of a *unit*: a room, player, non-player
+or object. The program uses *messages* to operate.  Your program gets activated
+when it receives a message that some command is being executed, or a certain amount
+of time has passed. You decide yourself in the program, what to wait for, before
+the program continues executing.
+</pre>
+<pre>  Supposing you want your program to contain variables, you have to put them in a
+section before the 'code' section marked 'var'. The variables are declared by
+their type and their name, separated by a ':' and ended by a ';'
+</pre>
+<pre>  For an example, see the program above. Variables of type 'string', 'stringlist'
+and 'integer' are saved, if the unit the program is attached to is saved with
+player inventory. Variables of type 'unitpr' and 'extraptr' are 'volatile'. This
+means that they are cleared whenever there is a chance that their contents may
+have been rendered non usable.  This ensures that you do not have any 'loose'
+pointers. However it is possible to 'secure' the contents of a 'unitptr' type
+variable of a unit located in your local environment (the units directly 'visible'
+to the unit who owns the DIL program) (see the secure / unsecure functions).
+</pre>
+<p><br />
+<span id="types"></span>
+</p>
+ <h3><span class="mw-headline" id="Data_Types:"><b>Data Types:</b></span></h3>
+<pre>DIL supports a fixed set of types you can use and manipulate. Through these, you
+can get and manipulate information about almost anything in the game. The types
+are listed below:
+</pre>
+<pre>---~---~---~---~---~---~---~---~---
+</pre>
+<p><br />
+<span id="str"></span>
+</p>
+<pre><b>String:</b>
+</pre>
+<pre>   A string is some text. They are used for a lot of things such as command
+arguments, room descriptions etc. String variables are automatically resized and
+allocated when you assign them, so you do not have to worry about the string
+length nor allocation in your DIL programs. Strings may be compared either with
+'==' (equal to),
+'!=' (not equal),
+'&lt;=' (less than or equal to),
+'&gt;=' (greater than or equal to)
+'&lt;' (less than),
+ '&gt;' (greater than.
+</pre>
+<pre>  Static strings are defined just as in the rest of the zone, within double
+quotations.  Strings may be searched easily with the 'in' operator.  Variables
+of type string are saved with DIL programs, if attached to a saved unit.
+</pre>
+<pre><b>Example:</b>
+</pre>
+<pre>  "This is a static string"
+</pre>
+<pre>Strings may also be added to each other, in an expression.
+</pre>
+<pre><b>Example:</b>
+</pre>
+<pre>  "say "+itoa(42)+" is the answer!"
+</pre>
+<pre><b>Example:</b>
+</pre>
+<pre>  if (self.name == self.names.[1]) ...
+</pre>
+<pre>  Elements of the string can also be accessed by referencing them by their position.
+</pre>
+<pre>  <b>Example</b>
+  if (str.[3]==f])
+  {
+  exec ("say The 4th element is a F.",self);
+  }
+</pre>
+<pre>  <b>Note</b>
+  Currently you can only access the single elements of a string you can not set
+them.  In the future this will be possible.  You can still accomplish this by
+copying one string to the other one element at a time and changing any that you
+want something like this.
+</pre>
+<pre><b>Example</b>
+i:=0;
+ln:=length (str);
+while (str.[i]&lt;ln)
+	{
+	if (str.[i]=="f")
+	newstr.[i]:="b";
+	else
+	newstr:=str.[i];
+	i:=i+1;
+	}
+	str:=newstr;
+</pre>
+<pre>  This snip of Dil would replace any 'f' in a string with a 'b' remember dil is
+not case sensitive so it will also replace an 'F'.
+</pre>
+<pre>---~---~---~---~---~---~---~---~---
+</pre>
+<p><br />
+<span id="strl"></span>
+</p>
+<pre><b>Stringlist:</b>
+</pre>
+<pre>  A stringlist is a list of separate strings. This is used for things such as
+(multiple) names or keywords. You may request a specified word in a stringlist
+by its number.
+<b>Example:</b>
+</pre>
+<pre>  mystring&#160;:= self.names.[2];
+</pre>
+<pre>  Returning null if out of bounds of the stringlist (see 'length()'). Static
+stringlists are defined just as in the rest of the zonefile, as a comma separated
+list of static strings within curly brackets.
+</pre>
+<pre><b>Example:</b>
+</pre>
+<pre>  mysrtringlist&#160;:= {"Some string","another string","the last string"}
+</pre>
+<pre>  Stringlists are modified through the 'addstring()' and 'substring()' procedures.
+Stringlists are searched easily by the 'in' operator. See documentation below.
+They can also be set directly (see example above).  Variables of type string are
+saved with DIL programs, if attached to a saved unit.
+</pre>
+<pre>  Elements of each separate string in a stringlist can be accessed by appending
+a separate position at the end of the request for a string as follows:
+</pre>
+<pre><b>Example</b>
+if (strlist.[5].[3]=="b"){
+do something
+}
+</pre>
+<pre><b>Note</b>
+  See the strings for more information on accessing a single element.
+</pre>
+<pre>---~---~---~---~---~---~---~---~---
+</pre>
+<p><br />
+<span id="int"></span>
+</p>
+<pre><b>Integer:</b>
+</pre>
+<pre>  Non-fraction numbers can be used throughout your DIL programs.  They are given
+normally, or in normal C style hexadecimal, preceded with '0x'. Integers are
+signed 32-bit integers.  Variables of type string are saved with DIL programs,
+if attached to a saved unit.
+</pre>
+<pre><b>Example:</b>
+</pre>
+<pre>  0x10
+</pre>
+<pre><b>Example:</b>
+</pre>
+<pre>  2
+</pre>
+<pre>  Integers are used within expressions as both number value and boolean(true/false)
+values. You may use comparison between integers through the comparison operators:
+'==' (equality),
+'&lt;' (less than),
+'&gt;' (greater than),
+'&lt;=' (less or equal),
+'&gt;=' (greater or equal)
+'!=' (not equal).
+</pre>
+<p><br />
+</p>
+<pre><b>Example:</b>
+</pre>
+<pre>  if (42&lt;12) ...
+</pre>
+<pre>  Returning the boolean value (true/false) depending on the comparison between
+integers. The result may be stored in an integer variable, and tested later, or
+used directly in an 'if' or 'while', etc.  You may also operate on boolean
+expression themselves, using LOGICAL operators 'and','not','or', which allows
+you to combine the expressions.
+</pre>
+<pre><b>Example:</b>
+</pre>
+<pre>  if ( not ( (self.hp&lt;42) or (self.level&gt;10) ) ) ..
+</pre>
+<pre>Integer expressions may also use a number of other operators:
+'+' (addition)
+'-' (subtraction/negation),
+'*' (multiplication),
+'/' (division),
+'|' (bitwise or, for flags),
+'&amp;' (bitwise and, for flags)
+</pre>
+<pre>Precedence rules for using these operators are still somewhat messed up.  You'd
+better use parenthesis where ever possible.
+</pre>
+<pre>---~---~---~---~---~---~---~---~---
+</pre>
+<p><br />
+<span id="intlist"></span>
+</p>
+<pre><b>Intlist:</b>
+</pre>
+<pre>  Intlists are an array of integer types.  They can be set directly as follows:
+</pre>
+<pre><b>Example</b>
+</pre>
+<pre>wpn:={5,3,6,9,3,9};
+</pre>
+<pre>The intlists can be accessed in the same way stringlist are accessed as follows.
+</pre>
+<pre><b>Example</b>
+</pre>
+<pre>if (wpn.[5]==5)
+{
+do something
+}
+</pre>
+<pre>The intlists are saved on savable units.
+</pre>
+<pre><b>Type:  </b><i>intlist</i>
+</pre>
+<pre>  This variable type allows you to keep an ordered list of integers with out
+having to create a variable for each integer.
+<b>Example:</b>  <i>Setting an intlist</i>
+<i>
+---~---~---~---~---~---~---~---~---
+</i></pre><i><pre>myintlist:={1,5,9,2,8,5};
+myintlist.[10]:=50;
+</pre></i><i><pre>---~---~---~---~---~---~---~---~---
+</pre></i><i></i><pre><i></i>
+</pre>
+<pre>  If you set a index that is higher then the highest index, every index in
+between will be set to zero.  For example if you only have two values in the
+intlist and you set index value 10 to 50 all indexes between 2 and 10 will be
+set to 0.
+<b>Example:</b>  <i>Using intlists</i>
+<i>
+---~---~---~---~---~---~---~---~---
+</i></pre><i><pre>if (myintlist.[5]==5){
+stuff
+}
+</pre></i><i><pre>if (myintlist&lt;myint){
+stuff
+}
+</pre></i><i><pre>i:=0;
+ln:=length(myintlist);
+while (i&lt;ln){
+myintlist.[i]:=i;
+i:=i+1;
+}
+</pre></i><i><pre>---~---~---~---~---~---~---~---~---
+</pre></i><i></i><pre><i></i>
+<b>See Also:</b>
+<a href="#bpinsert">Insert</a>
+<a href="#bpremove">Remove</a>
+<a href="#eptr">Extraptr</a>
+</pre>
+<p><br />
+<span id="eptr"></span>
+</p>
+<pre><b>Extraptr:</b>
+</pre>
+<pre>  Extra descriptions, quests structures, etc can be searched and manipulated
+using variables of this type. There is no way to declare static structures of
+this type in DIL programs. Lists of extra descriptions are easily searched with
+the 'in' operator (See below).  Extraptr variables are 'volatile', and thus
+cleared whenever there is a possibility that they are rendered unusable.
+</pre>
+<p>Members:
+</p>
+<table class="wikitable">
+
+<tbody><tr>
+<th>member</th>
+<th>type</th>
+<th>description
+</th></tr>
+<tr>
+<td>next</td>
+<td>extraptr</td>
+<td>Points to the next linked extra description. NULL if none
+</td></tr>
+<tr>
+<td>names</td>
+<td><a href="/wiki/Manual:DIL_Manual/stringlist" title="Manual:DIL Manual/stringlist">stringlist</a></td>
+<td>Array of names on the extra description. NULL if none
+</td></tr>
+<tr>
+<td>vals</td>
+<td><a href="/wiki/Manual:DIL_Manual/integerlist" title="Manual:DIL Manual/integerlist">intlist</a></td>
+<td>Array of integers on the extra description. NULL if none
+</td></tr>
+<tr>
+<td>descr</td>
+<td><a href="/wiki/Manual:DIL_Manual/string" title="Manual:DIL Manual/string">string</a></td>
+<td>string of text
+</td></tr></tbody></table>
+<p><br />
+<span id="cptr"></span>
+</p>
+<pre><b>Type:  </b><i>cmdptr</i>
+<b>cmdptr fields</b>
+</pre>
+<p><br />
+</p>
+<pre><b>name</b>
+            string - command name
+<b>type</b>
+            integer - command type like social or skill or just command
+<b>level</b>
+            integer - minimum level to use command
+<b>loglevel</b>
+            integer - level of character that can see the log 0 for no logs
+<b>position</b>
+            integer - minimum position to use command
+<b>next</b>
+            cmdptr - pointer to the next cmdptr
+<b>previous</b>
+            cmdptr - pointer to the previous cmdptr
+</pre>
+<p><br />
+</p>
+<pre>  The cmdptr can be used to search the command list or display all the commands.
+I0t is also now possible to sort the commands by type by defining your own command
+types and using the type field to sort on.
+</pre>
+<pre>  In order to get the first command in the list you use the following function:
+<b>Function:  </b><i>chead();</i>
+If you want to get a specific command then you use the following function:
+<b>Function:  </b><i>cmdptr&#160;:= getcommand (s&#160;: string );</i>
+<b>Example:</b>
+<i>
+---~---~---~---~---~---~---~---~---
+</i></pre><i><pre>dilbegin cmdtst(arg&#160;: string);
+var
+  cmd&#160;: cmdptr;
+  st&#160;: string;
+</pre></i><i><pre>code
+{
+   cmd&#160;:= chead();
+</pre></i><i><pre>	  while (cmd)
+        {
+        st&#160;:= cmd.name + " " + itoa(cmd.level) + " " + itoa(cmd.type) + " " +
+        itoa(cmd.loglevel) + " " + itoa(cmd.position);
+        act("CMD: $2t", A_ALWAYS, self, st, null, TO_CHAR);
+        cmd&#160;:= cmd.next;
+        }
+</pre></i><i><pre>        cmd:=getcommand("kick");
+        sendtext ("You must be "+itoa(cmd.level+" to use kick&amp;n",self);
+</pre></i><i><pre>           quit;
+}
+dilend
+</pre></i><i><pre>---~---~---~---~---~---~---~---~---
+</pre></i><i></i><pre><i></i>
+</pre>
+<p><br />
+</p>
+<pre>---~---~---~---~---~---~---~---~---
+</pre>
+<p><br />
+<span id="unit"></span>
+</p>
+<pre><b>The unitptr has the following fields:</b>
+</pre>
+<pre>   unitptr:
+      'names'        :stringlist (RW)
+         A list of names that matches the unit.
+      'name'         :string (RW)
+         The first name in the namelist in 'names'
+      'outside_descr' :string (RW)
+         The description of the unit from the 'outside'. f.inst.
+         the description of a boat, seen from the outside.
+      'inside_descr' :string (RW)
+         The description of the unit from the 'inside'. f.inst.
+         the description of a boat, seen from the inside.
+      'next'         :unitptr (RO)
+         The next unit in the local list of units. For instance, the
+         units in the inventory of a PC, is linked with this field.
+      'title'        :string (RW)
+         The title of the unit.
+      'extra'        :extraptr (RW)
+         Extra descriptions of the unit (identify, look at, read etc.).
+      'outside'      :unitptr (RO)
+         The outside of the unit hierarchy (carried by, contained by).
+         For instance, the contents of a bag have their 'outside'
+         field pointing to the bag.
+      'inside'       :unitptr (RO)
+         The inside of the unit hierarchy (carry, contains).
+         For instance the first unit in a PC's inventory is referenced
+         by the 'inside' field.
+      'key'       :string (RO)
+         The key that will open this unitptr
+         For instance "big_key@blackzon"
+		          by the 'inside' field.
+      'gnext'        :unitptr (RO)
+         Next unit in the global list of units.
+      'gprevious'    :unitptr (RO)
+         Previous unit in the global list of units.
+      'hasfunc'      :integer (RO)
+         Returns TRUE if unit has special functions attached to it.
+      'max_hp'       :integer (RO/RW)
+         The maximum hitpoints of unit, RO for players, RW for mobiles.
+      'max_mana'       :integer (RO)
+         The maximum mana of the character (player or mobile).
+      'max_endurance'  :integer (RO)
+         The maximum endurance of the character (player or mobile).
+      'lifespan'       :integer (RW)
+         The lifespan of a character, write permission only on root access.
+      'hp'           :integer (RW)
+         The current hitpoints of unit. For objects, this can render
+         it 'broken' by being set low. If an unit has -1 hitpoints
+         its considered unbreakable.
+      'manipulate'   :integer (RW)
+         Bits that specify how unit can be handled, see MANIPULATE_*
+         flags in values.h and/or vme.h
+      'flags'        :integer (RW)
+         Bits that specify different properties of a unit, see
+         UNIT_FL_* in values.h and/or vme.h
+      'baseweight'   :integer (RO)
+         The empty weight of the unit. This can be set with the
+         procedure 'setweight()'
+      'weight'       :integer (RO)
+         The current weight of the unit (and its contents).
+      'capacity'     :integer (RW)
+         The amount of weight the unit can contain.
+      'height'       :integer (RW)
+         The height of a PC/NPC, the length of a rope, the size of weapons,
+         armours, and shields.
+      'alignment'    :integer (RW)
+         The alignment of the unit. [1000..-1000],
+         1000 is good, 0 is neutral, -1000 is evil.
+      'openflags'    :integer (RW)
+         Bits thats specify how a unit may be opened, locked, etc,
+         see EX_* in values.
+      'light'        :integer (RO)
+         How much light is inside the unit.
+      'bright'       :integer (RO)
+         How much the unit lights up. This can be set with the
+         procedure 'setbright()'
+      'illum'        :integer (RO)
+         How much light units inside a transparent unit create
+      'minv'         :integer (RW)
+         The 'wizard invisibility' level.
+      'spells'[]     :integer (RO)
+         The defence/skill of the different spell spheres/spells
+         The index should be one of the SPL_* in values.h and/or vme.h
+      'zoneidx'      :string (RO)
+         The unique database name (in the zone) for this unit.
+      'nameidx'      :string (RO)
+         The unique database zone name for this unit.
+      'idx'      :integer (RO)
+         The unique database index (in the zone) for this unit.
+         This provides a smart alternative to check for zoneidx
+         and nameidx. Thus if (u1.idx == u2.idx) then
+         (u1.nameidx == u2.nameidx) and (u1.zoneidx == u2.zoneidx).
+         Be warned, this value change between each reboot, so do not
+         count on it for purposes of saving.
+      'zone'         :string (RO)
+         The name of the zone the unit is in.
+      'type'         :integer (RO)
+         The type of the unit, see UNIT_ST_* in values.h and/or vme.h
+      'loadcount'    :integer (RO)
+         Returns the number of units loaded in the game
+         of this definition (zoneidx,nameidx / idx)
+</pre>
+<p><br />
+<span id="zptr"></span>
+</p>
+<pre><b>Type:  </b><i>zoneptr</i>
+<b>Zone Pointer Fields</b>
+</pre>
+<p><br />
+</p>
+<pre>  <b>next</b>
+         unitptr - pointer to next zoneptr
+  <b>previous</b>
+         unitptr - pointer to previous zone
+  <b>creators</b>
+         stringlist - list of creators
+  <b>name</b>
+         string - zone name (%zone)
+  <b>title</b>
+         string - zone title (title "")
+  <b>rooms</b>
+         unitptr - pointer to the base room
+  <b>objs</b>
+         unitptr - pointer to the base objects of the zone
+  <b>npcs</b>
+         unitptr - pointer to base NPCs of the zone
+  <b>resetmode</b>
+         integer- reset mode of zone in 'values.h'
+  <b>resettime</b>
+         integer - the reset time of the zone
+  <b>access</b>
+         integer - the access level of the zone
+  <b>loadlevel</b>
+         integer - the loadlevel of the zone
+  <b>payonly</b>
+         integer - the paystatus of the zone
+  <b>roomcount</b>
+         integer - the number of rooms in a zone
+  <b>objcount</b>
+         integer - the numbner of objects in a zone
+  <b>npccount</b>
+         integer - the number of npcs/mobiles in a zone
+  <b>fname</b>
+         string - the filename of a zone
+  <b>notes</b>
+         string - the Zone Notes
+  <b>help</b>
+         string - the Zone Help
+</pre>
+<p><br />
+</p>
+<pre>  The 'zoneptr' works like a unitptr.  To get the first zoneptr in the global
+list of zones you use 'zhead'.
+<b>Example: </b><i>zoneptr&#160;:= zhead();</i>
+<b>Zone list command</b>
+<i>
+---~---~---~---~---~---~---~---~---
+</i></pre><i><pre>dilbegin zonelist (arg:string);
+var
+ z:zoneptr;
+ buf:string;
+code
+{
+          z:=zhead();
+          while (z)
+          {
+          buf:="Name:  "+z.name+"&amp;n";
+          buf:=buf+"Filename:  "+z.fname+"&amp;n";
+          buf:=buf+"Creator:  "+z.creators.[0]+"&amp;n";
+          buf:=buf+"Notes:  &amp;n"+z.notes+"&amp;n&amp;n";
+          z:=z.next;
+          }
+</pre></i><i><pre>          pagestring (buf,self);
+          quit;
+}
+dilend
+</pre></i><i><p><br />
+</p></i><i><pre>---~---~---~---~---~---~---~---~---
+</pre></i><i></i><pre><i></i>
+</pre>
+<p><br />
+<span id="messies"></span>
+</p>
+ <h3><span class="mw-headline" id="Messages:"><b>Messages:</b></span></h3>
+<pre>  In DIL, a program attached to a unit gets activated when the program receives
+a message. In order to save CPU usage, there are a number of different message
+categories which can cause activation of a program.  The 'wait()' commands first
+parameter is an integer, telling what message categories the program should
+reactivate on.  The second parameter is an expression, which also must evaluate
+to TRUE. 'pause' is just special instances of the 'wait()' command.
+</pre>
+<p><br />
+</p>
+<pre><strong>Caveat Builder: </strong>
+</pre>
+<pre>  Whenever you construct the arguments for the wait command, bear in mind that
+ALL your tests will be executed EVERYTIME a message of the relevant kind comes
+through.  Thus you should keep the length of the activation expression to a
+reasonable minimum, and you should NEVER use the time-consuming findxxx-functions.
+</pre>
+<pre>Valid example (That prohibits a player from removing an object):
+</pre>
+<pre>:glue:
+</pre>
+<p><br />
+</p>
+<pre>	wait(SFB_CMD,command(CMD_REMOVE));
+	u&#160;:= findunit(activator,argument,FIND_UNIT_IN_ME,null );
+	if (u&#160;!= self)
+	 {
+		goto glue;
+	 }
+	act("You can't remove $2n, it's sticky.",
+	   A_SOMEONE,activator,self,null,TO_CHAR););
+	block;
+	goto glue;
+</pre>
+<pre><b>See Also:</b>
+<a href="#findunit.html">Dil and Findunit()</a>
+</pre>
+<pre>The message categories are as follows:
+---~---~---~---~---~---~---~---~---
+</pre>
+<p><br />
+<span id="sfbcmd"></span>
+</p>
+<pre>SFB_CMD            Command message
+</pre>
+<pre>  When this flag is set, the program gets activated by all commands (legal
+  or illegal) issued by PC's or NPC's. Moving around is also considered a
+  command.
+</pre>
+<pre>  Assume a janitor executes the command '
+  Ge all from corpse',
+  And Ge interprets to 'get'
+</pre>
+<pre>  then this will occur in the DIL program:
+</pre>
+<pre>     'activator'... is a unitptr to the janitor.
+     'cmdstr'...... is a string which contains 'get'
+     'excmdstr'...... is a string which contains 'ge'
+     'excmdstr_case'...... is a string which contains 'Ge'
+     'argument'.... will contain 'all from corpse'
+</pre>
+<pre>     command(CMD_GET) will evaluate to TRUE.
+</pre>
+<p><br />
+</p>
+<pre>---~---~---~---~---~---~---~---~---
+</pre>
+<p><br />
+<span id="sfbdone"></span>
+</p>
+<pre>SFB_DONE           'Command has now been executed' message
+</pre>
+<pre>  When this flag is set, the program gets activated by all successful commands
+  issued by PC's or NPC's. The 'activator', 'medium' and 'target' special
+  values are used as follows:
+</pre>
+<pre>     'activator'... The PC / NPC which executed the command
+     'medium'...... The unit which is operated upon.
+     'target'...... The target of the operation.
+</pre>
+<pre>  For example, assume the player John gives a garlic to Mary the Lumberjack
+  wife. The following values are set:
+</pre>
+<pre>     activator == John (unitptr)
+     medium    == Mushroom (unitptr)
+     target    == Mary (unitptr)
+</pre>
+<pre>  command(CMD_GIVE) will evaluate to true.
+</pre>
+<pre>  You thus know that Mary has in fact received the mushroom. It is NOT possible
+  to block (using the 'block' command) these commands since they have already
+  been executed at the time of notification.  In a 'get' command, medium would
+  be a unitptr to where the unit was taken from, and target would be the object
+  which was taken.
+</pre>
+<pre>  See the file commands.txt for a description of how the arguments are set for
+  each command. If you can not find a command in there, just ask to get it
+  implemented. Especially you should pay attention to the non-obvious SFB_DONE
+  command(CMD_AUTO_ENTER).
+</pre>
+<pre>---~---~---~---~---~---~---~---~---
+</pre>
+<p><br />
+<span id="sfbtick"></span>
+</p>
+<pre>SFB_TICK           Timer message
+</pre>
+<pre>  When this flag is set, the routine gets activated by a "clock". The clock
+  ticks (in 1/4th of a second) are determined by the 'heartbeat' variable.
+</pre>
+<pre>     'activator'... is null.
+     'argument'.... will be empty.
+</pre>
+<pre>      command(CMD_AUTO_TICK) will evaluate to TRUE.
+---~---~---~---~---~---~---~---~---
+</pre>
+<p><br />
+<span id="sfbcom"></span>
+</p>
+<pre>SFB_COM            Combat message
+</pre>
+<pre>  When this flag is set, the routine gets activated whenever a combat is in
+  progress. The unit containing the DIL program needs not be involved in the
+  combat itself:
+</pre>
+<pre>     'activator'... is a unitptr to the PC/NPC about to hit someone else.
+     'argument'.... is empty.
+</pre>
+<pre>      command(CMD_AUTO_COMBAT) will evaluate to TRUE.
+---~---~---~---~---~---~---~---~---
+</pre>
+<p><br />
+<span id="sfbdead"></span>
+</p>
+<pre>SFB_DEAD           Death message
+</pre>
+<pre>  When this flag is set, the routine gets activated when a PC or NPC dies:
+</pre>
+<pre>     'activator'... will point to the PC/NPC that is about to die.
+     'argument'.... is empty.
+</pre>
+<pre>      command(CMD_AUTO_DEATH) will evaluate to TRUE
+</pre>
+<pre>  The SFB_DEAD message is sent, just as the character dies, while his items are
+  still equipped, just before the corpse is created.  The character's '.fighting'
+  field points to his primary opponent, although this person does not necessarily
+  have to be the one that killed him.
+</pre>
+<pre>  This can be exploited by making items wiz invisible (the .minv field) just as
+  the message is received, causing them to stay inside the player rather than
+  being transferred to the corpse. This does both give the ultimate crash
+  protection, as well as a means of letting items, such as bribe items, forever
+  be a part of the player (remember to make it un-wizinvis when the player
+  returns from heaven - players should not have access to items while in heaven).
+</pre>
+<pre>---~---~---~---~---~---~---~---~---
+</pre>
+<p><br />
+<span id="sfbmsg"></span>
+</p>
+<pre>SFB_MSG            User message
+</pre>
+<pre>  When this flag is set, the routine gets activated when a message is passed
+  to it. Messages can be passed with the DIL commands 'sendto' and 'send':
+</pre>
+<pre>     'activator'... is a unitptr to the unit sending the message.
+     'argument'.... is a string containing possible data from the sender.
+</pre>
+<pre>      command(CMD_AUTO_MSG) will evaluate to true.
+</pre>
+<p><br />
+</p>
+<pre>  Messages are normally not generated by actions performed by the owner of the
+  program. For a program to be able to be aware of messages from the owner, a
+  keyword 'aware' should be listed just after 'dilbegin'.
+</pre>
+<pre>  When a unit is saved, normally, the DIL programs in it would restart when the
+  program is loaded. However it is possible to let DIL programs recall their
+  execution from where they left off when they where saved.  This is done by
+  listing the keyword 'recall' after the 'dilbegin'.  This is however a bit
+  limited.  Only the status of the original template are saved. Not the state
+  inside a template called as a function or procedure from inside the original
+  template. 'secure' and interrupts are not recalled upon loading the template.
+</pre>
+<p><br />
+</p>
+<pre><b>Example:</b>
+</pre>
+<pre>
+
+ dilbegin recall aware mute();
+ var
+    i : integer;
+
+ code
+ {
+    i:=10;
+    while (i&gt;0)
+    {
+       wait(SFB_CMD,command(CMD_SAY) or command(CMD_SHOUT));
+       exec("emote tries to make a sound, but only blood spurts through"+
+            "the lips",self);
+       block;
+       i := i - 1;
+    }
+
+    i:=10;
+    while (i&gt;0)
+    {
+       wait(SFB_CMD,command(CMD_SAY) or command(CMD_SHOUT));
+       exec("emote tries to make a sound, but can't",self);
+       block;
+       i := i - 1;
+    }
+
+    i:=10;
+    while (i&gt;0)
+    {
+       wait(SFB_CMD,command(CMD_SAY) or command(CMD_SHOUT));
+       exec("emote tries to make a loud sound, but can't",self);
+       block;
+       i := i - 1;
+    }
+    quit;
+ }
+ dilend
+</pre>
+<pre>/* When attached to a PC, the pc will be unable to utter a sound the first 10
+   sound command, and blood will spurt out.
+   The next 10 sound commands, the victim just can't shout.
+   The last 10 sound commands only say will work.
+   In the end, 'quit' removes the program all together.
+   The smart thing is that the 'aware' keyword lets the program receive messages
+   from the owner (player) commands. Secondly, the keyword 'recall' makes sure
+   that the program does not start over, if the victim quits in the middle, but
+   restart at the position it had attained.
+   Do not put in the 'aware' if it is not needed. It saves some interpretation
+   time not having to pass the extra messages.
+*/
+</pre>
+<pre>---~---~---~---~---~---~---~---~---
+</pre>
+<p><br />
+<span id="sfbpre"></span>
+</p>
+<pre>SFB_PRE            Command preprocessing
+</pre>
+<pre>  When this flag is set, the program is activated by a few special events
+  which can then be blocked or changed. Currently, this event is triggered
+  just prior to a spell being cast, and just prior to any sort of damage
+  being given to a target.
+</pre>
+<pre>  PRE "command(CMD_CAST)"
+</pre>
+<pre>  Assume a a spell is cast from player A on player B with a scroll C.
+</pre>
+<pre>     'activator'... is a unitptr to A.
+     'medium'   ... is a unitptr to C.
+     'target'   ... is a unitptr to B.
+</pre>
+<pre>     command(CMD_CAST) will evaluate to TRUE.
+</pre>
+<pre>     'argument'.... will contain a number followed by any
+                    argument to the spell itself. You should
+                    parse this number, it equals the spell number SPL_XXX.
+     'power' ....   is set to 'HM', i.e. how powerful the spell cast
+                    is going to be. YOu can change this number at will.
+                    If you decide to block the spell, you ought to set it
+                    to -1.
+</pre>
+<pre>Example:
+   wait(SFB_PRE, command(CMD_CAST));
+</pre>
+<pre>   s&#160;:= getword(argument);
+   splno&#160;:= atoi(s);
+</pre>
+<pre>   if (splno == SPL_FIREBALL_3)
+     power&#160;:= 0; /* No damage */
+   ...
+</pre>
+<p><br />
+</p>
+<pre>  PRE "command(CMD_AUTO_DAMAGE)"
+</pre>
+<pre>  Assume that damage is given from player A to player B with a sword C.
+</pre>
+<pre>     'activator'... is a unitptr to A.
+     'medium'   ... is a unitptr to C.
+     'target'   ... is a unitptr to B.
+</pre>
+<pre>     command(CMD_AUTO_DAMAGE) will evaluate to TRUE.
+</pre>
+<pre>     'power' ....   is set to how much damage will be given. You can change
+                    this number at will, but you should not set it to less
+                    than zero.
+</pre>
+<pre>     'argument'.... will contain three numbers that you must parse to
+                    determine what kind of damage we're talking about.
+</pre>
+<pre>                    First number is the attack group, this can be one of
+                    MSG_TYPE_XXX from values.h and/or vme.h.
+</pre>
+<pre>                    Second number is dependant on the attack group and
+                    identifies what damage compared to the group. For
+                    example WPN_XXX for weapon group.
+</pre>
+<pre>                    Third number is the body hit location, one of WEAR_XXX,
+                    (but not all of them, just hands, feet, legs, body, head,
+                     arms, i.e. the armour positions, not positions like finger
+                     or ear).
+</pre>
+<p><br />
+</p>
+<pre>Example:
+   wait(SFB_PRE, command(CMD_AUTO_DAMAGE));
+</pre>
+<pre>   s1&#160;:= getword(argument);
+   grpno&#160;:= atoi(s1);
+</pre>
+<pre>   s2&#160;:= getword(argument);
+   atkno&#160;:= atoi(s2);
+</pre>
+<pre>   s3&#160;:= getword(argument);
+   hitloc&#160;:= atoi(s3);
+</pre>
+<pre>   if (grpno == MSG_TYPE_SPELL)
+   {
+      if ((s2 == SPL_FINGER_DEATH))
+      {
+          act("Your scarabaeus lights up as it protects your life force.");
+          power&#160;:= -1;
+          block;
+      }
+   }
+   ...
+</pre>
+<p><br />
+</p>
+<pre>---~---~---~---~---~---~---~---~---
+</pre>
+<pre><b><i>A note upon activating a DIL program</i></b>
+</pre>
+<pre>This is what you can't do:
+</pre>
+<pre>  If a DIL program is already active, e.g. it is sending a message or
+  perhaps using "exec" to perform an action, then it can not be activated.
+  Thus, any active DIL program is unable to catch further messages.
+  Imagine this setting:
+</pre>
+<pre>  You have five program P1..P5. P1 sends a message, which is intercepted
+  by P2. P2 now sends a message, but since P1 is busy it can not process
+  the message. P3..P5 are however possible candidates.
+  Assume P3 sends a message, and P4 acts upon it. P4 now sends a message
+  and the ONLY program which can catch it is P5, since all the other programs
+  are "busy". If P5 sends a message no-one can act upon it. When P5
+  returns, so does P4, P3, P2 and finally P1.
+</pre>
+<p><br />
+<span id="built_in"></span>
+</p>
+ <h3><span class="mw-headline" id="Built-in_Variables:"><b>Built-in Variables:</b></span></h3>
+<p><br />
+<span id="cmdstr"></span>
+</p>
+<pre>'cmdstr'
+   This variable is a string which contains the "command" which was entered
+   by a player. The result of adding:
+</pre>
+<pre>      cmdstr + " " + argument
+</pre>
+<pre>   is the entire string as entered by the player.
+   The 'cmdstr' is EXPANDED by the interpreter, so assume a player
+   types 's' then the string is expanded to 'south'.
+</pre>
+<p><br />
+<span id="excmdstr"></span>
+</p>
+<pre>'excmdstr'
+   This variable is a string which contains the "first string" which was entered
+   by a player. The result of adding:
+</pre>
+<pre>      excmdstr + " " + argument
+</pre>
+<pre>   is the entire string as entered by the player. The 'excmdstr' is not
+   EXPANDED by the interpreter, but it is converted to lower case. So
+   assume a player types 'S' then the string is returned as 's'.  The
+   'excmdstr' is however changed to all lower case if you don't want
+   this see 'excmdstr_case'.
+</pre>
+<p><br />
+<span id="excmdstr_case"></span>
+</p>
+<pre>'excmdstr_case'
+   This variable is a string which contains the "first string" which was entered
+   by a player. The result of adding:
+</pre>
+<pre>      excmdstr_case + " " + argument
+</pre>
+<pre>   is the entire string as entered by the player.
+   The 'excmdstr' is not changed in anyway from how a player types it.
+   If a player types 'S' then the 'excmdstr_case' will have 'S' in it.
+</pre>
+<p><br />
+</p>
+<pre>---~---~---~---~---~---~---~---~---
+</pre>
+<p><br />
+<span id="self"></span>
+</p>
+<pre>'self'
+   This variable is a unitptr to the unit owning the DIL program.
+   For C++ people, this is like the 'this' pointer.
+   For example, if Mary has a program, then self.title equals
+   "Mary the Lumberjack wife"
+</pre>
+<pre>---~---~---~---~---~---~---~---~---
+</pre>
+<p><br />
+<span id="activator"></span>
+</p>
+<pre>'activator'
+   This variable is a unit pointer to the unit which activated the DIL
+   program. It is set if 'activator' issued a command or unknown command
+   and the program was setup to catch it, with&#160;: wait (SFB_CMD...).
+   See description of messages for more information.
+</pre>
+<pre>---~---~---~---~---~---~---~---~---
+</pre>
+<p><br />
+<span id="targ"></span>
+</p>
+<pre>'target'
+   This variable is a unit pointer to the unit which is the target of the
+   current operation. For 'done' messages this could for example be the
+   destination in a give command.
+   See description of messages for more information.
+</pre>
+<pre>---~---~---~---~---~---~---~---~---
+</pre>
+<p><br />
+<span id="medium"></span>
+</p>
+<pre>'medium'
+   This variable is a unit pointer to the unit which was used during an
+   operation. For 'done' messages this could for example be a bag which
+   was the medium in a get operation.
+   See description of messages for more information.
+</pre>
+<pre>---~---~---~---~---~---~---~---~---
+</pre>
+<p><br />
+<span id="power"></span>
+</p>
+<pre>'power'
+   This variable is an integer which can be reassigned. It is used in
+   permission messages and in a few done messages. For example a permission
+   request to damage a person with 100 damage would have power equal 100.
+   This could then be reduced to 50 by assigning a new number.
+   See description of messages for more information.
+</pre>
+<pre>---~---~---~---~---~---~---~---~---
+</pre>
+<p><br />
+<span id="argu"></span>
+</p>
+<pre>'argument'
+   This variable is a string, showing the argument of a command resulting
+   in the activation of the DIL program. See SFB_CMD for example.
+</pre>
+<pre>---~---~---~---~---~---~---~---~---
+</pre>
+<p><br />
+<span id="hb"></span>
+</p>
+<pre>'heartbeat'
+   This is the DIL programs heartbeat. It can be assigned runtime to
+   change the rate with which SFB_TICK is activated. Do not set it
+   too low, and remember that it is specified in 1/4th of a second.
+   use the constant PULSE_SEC to multiply your wanted delay, for
+   Example:
+      heartbeat&#160;:= PULSE_SEC*25; /* Tick every 25 seconds */
+</pre>
+<pre>---~---~---~---~---~---~---~---~---
+</pre>
+<p><br />
+<span id="null"></span>
+</p>
+<pre>'null'
+   This is a null pointer.
+</pre>
+<pre>---~---~---~---~---~---~---~---~---
+</pre>
+<p><br />
+<span id="weather"></span>
+</p>
+<pre>'weather'
+   This is the state of the mud-weather. It will equal one of the
+   SKY_XXX values in values.h and/or vme.h.
+</pre>
+<pre>---~---~---~---~---~---~---~---~---
+</pre>
+<p><br />
+<span id="bvrealtime"></span>
+</p>
+<pre>'realtime'
+   This variable returns the number of seconds passed since 1970 something.
+   For C buffs this is equivalent to time(NULL).
+</pre>
+<pre>---~---~---~---~---~---~---~---~---
+</pre>
+<p><br />
+<span id="mmmm"></span>
+</p>
+<pre>'mudday'
+'mudhour'
+'mudmonth'
+'mudyear'
+   These variables lets your program keep track of the time in the mud.
+   They all have integer types.
+</pre>
+<p><br />
+<span id="const"></span>
+</p>
+ <h3><span class="mw-headline" id="DIL_constructs:"><b>DIL constructs:</b></span></h3>
+<pre>DIL offers a set of construct for you to program with.
+</pre>
+<pre>---~---~---~---~---~---~---~---~---
+</pre>
+<p><br />
+<span id="dcif"></span>
+</p>
+<pre><b>if:</b>
+    The if statement is much like C. It takes any type as
+    argument. Non integers are considered 'TRUE' if they are
+    not null.
+</pre>
+<pre><b>Example:</b>
+</pre>
+<pre>
+
+   dilbegin foo();
+   code
+   {
+     if (self.hp&gt;10)
+     {
+       exec("say Hehe!",self);
+     }
+     else
+     {
+       exec("say ouch!", self);
+     }
+   }
+   dilend
+</pre>
+<pre><b>Example:</b>
+</pre>
+<pre>
+
+   dilbegin foo();
+   code
+   {
+     if (self.loaded&gt;10)
+     {
+       exec("say its getting crowded!",self);
+     }
+   }
+   dilend
+</pre>
+<pre><b>Example:</b>
+</pre>
+<pre>
+
+   dilbegin foo();
+   code
+   {
+     if (self.loaded&lt;10)
+       exec("say plenty of room!",self);
+   }
+   dilend
+</pre>
+<pre>---~---~---~---~---~---~---~---~---
+</pre>
+<p><br />
+<span id="dcgoto"></span>
+</p>
+<pre><b>goto:</b>
+    The goto statement lets you jump about in the code.
+    Labels in your DIL programs, for 'goto' or interrupts
+    are defined within ':'. For an example, see the program below.
+</pre>
+<pre><b>Example:</b>
+</pre>
+<pre>
+
+ dilbegin foo();
+   code
+   {
+     :mylabel:
+     exec("say Hello world",self);
+     pause;
+     goto mylabel;
+   }
+   dilend
+</pre>
+<pre>---~---~---~---~---~---~---~---~---
+</pre>
+<p><br />
+<span id="dcwhile"></span>
+</p>
+<pre><b>while:</b>
+    The while statement lets you execute a series of
+    statements while an expression evaluates to TRUE.
+</pre>
+<pre><b>Example:</b>
+</pre>
+<pre>
+
+ dilbegin foo();
+   code
+   {
+     while (not self.inside) {
+       exec("say I own nothing", self);
+       pause;
+     }
+     exec("say ahh.. now i own something", self);
+   }
+   dilend
+</pre>
+<pre>---~---~---~---~---~---~---~---~---
+</pre>
+<p><br />
+<span id="dcbreak"></span>
+</p>
+<pre><b>break:</b>
+    The break statement makes you break out of any
+    loop you're currently in.
+</pre>
+<pre><b>Example:</b>
+</pre>
+<pre>
+
+ dilbegin foo();
+   code
+   {
+     while (self.inside) {
+       if (self.position &amp;lt POSITION_SLEEPING)
+         break;
+       exec("say I own something", self);
+       pause;
+     }
+   }
+   dilend
+</pre>
+<pre>---~---~---~---~---~---~---~---~---
+</pre>
+<p><br />
+<span id="dccont"></span>
+</p>
+<pre><b>continue:</b>
+    The continue statement makes you jump to the top
+    of any loop you're currently in.
+</pre>
+<pre><b>Example:</b>
+</pre>
+<pre>
+
+   dilbegin foo();
+   code
+   {
+     while (self.inside) {
+       if (self.position &amp;lt POSITION_SLEEPING)
+         break;
+       pause;
+       if (self.hp&lt;0) continue;
+       exec("say I own something", self);
+       pause;
+     }
+   }
+   dilend
+</pre>
+<pre>---~---~---~---~---~---~---~---~---
+</pre>
+<p><br />
+<span id="ongoto"></span>
+</p>
+<pre><b>on <i>n</i> goto <i>la</i>, <i>lb</i>, ..., <i>ln</i>:</b>
+</pre>
+<pre>    This construct is an easy way of performing a goto operation
+    based on the result of an integer. The integer value 'n' must
+    be zero or positive and less than the number of labels specified
+    in the label-list. If n is outside this range, the on-goto operation
+    is skipped and execution continues at the next instruction.
+</pre>
+<pre>    Based on the value of 'n' execution continues at the label
+    corresponding to number 'n' in the list. I.e. if n is 0, then
+    execution continues at the first specified label, if n is 1
+    then at the second, etc. etc.
+</pre>
+<p><br />
+</p>
+<pre><b>Example:</b>
+</pre>
+<pre>  Assume you have an integer 'i' larger than zero, which takes
+  on 0, 1, 2, 3, 4 or 5. Based on each value you need to take a
+  different action, this is how you can do it:
+</pre>
+<pre>
+
+     on i goto grin, laugh, grin, nada, poke, laugh;
+     log("Value was not in the range 0..5");
+     quit;
+
+       :laugh:
+       exec("grin", self);
+       goto ...;
+
+       :grin:
+       exec("cackle", self);
+       goto ...;
+
+       :blank:
+       exec("cry", self);
+       goto ...;
+
+       :poke:
+       exec("smirk", self);
+       goto ...;
+ 
+It is often used in this context
+</pre>
+<pre>
+
+     on rnd(0,4) goto l1, l2, l3, l4, l5;
+
+     :l1:
+     bla;
+
+     :l2:
+     bla;
+
+     ....
+
+ 
+</pre>
+<pre>---~---~---~---~---~---~---~---~---
+</pre>
+<p><br />
+<span id="forea"></span>
+</p>
+<pre><b>foreach:</b>
+  Foreach is an easy way to process all the units in the
+  local environment relative to the 'self' executing the
+  foreach. Foreach takes care of creating a list of local
+  units, and of securing them. You can use both break and
+  continue in a foreach statement. The unit executing the
+  foreach ('self') is always a part of the foreach.
+</pre>
+<pre>      It is important to understand that the units in the local
+      environment are relative to the 'self' executing the foreach.
+</pre>
+<pre><b>Example:</b>
+    This foreach is copied onto the spell caster, and hence all units
+    relative to the spell caster (i.e. self) are processed in the foreach.
+    Assume that it was executed on the spell caster's staff, then all units
+    found would be relative to the staff, i.e. the spell caster's inventory.
+</pre>
+<pre>
+
+ ...
+    foreach (UNIT_ST_PC|UNIT_ST_NPC, u)
+    {
+       if (u.hp &lt; u.max_hp)
+       {
+          act("Warm raindrops fall upon you, cleaning your wounds.",
+              A_ALWAYS, u, null, null, TO_CHAR);
+          u.hp := u.hp + 6;
+          if (u.hp &gt; u.max_hp)
+            u.hp := u.max_hp;
+       }
+       else
+         act("Warm raindrops fall upon you.",
+             A_ALWAYS, u, null, null, TO_CHAR);
+       pause;
+    }
+ ...
+</pre>
+<p><br />
+<span id="assgn"></span>
+</p>
+ <h3><span class="mw-headline" id="Assignment:"><b>Assignment:</b></span></h3>
+<pre>    You can assign values to the variables you declare
+    in your 'var' section, and some of the built-in
+    variables. This is  done by the ':=' operator.
+    Note that you can also assign a variable the result
+    of an expression
+    (the addition of strings below as an example)
+</pre>
+<pre><b>Example:</b>
+</pre>
+<pre>
+
+   dilbegin foo();
+   var
+     myvarsl : stringlist;
+     myvars : string;
+   code
+   {
+     :start:
+     myvarsl := {"a string","another","the first"};
+     myvars := self.name+" XX ";
+     myvarsl.[2] := "the last";
+     myvarsl.[3] := "illegal";  /* Will not work since [3] is not defined */
+     pause;
+     goto start:
+   }
+   dilend
+</pre>
+<p><br />
+<span id="express"></span>
+</p>
+ <h3><span class="mw-headline" id="Expressions:"><b>Expressions:</b></span></h3>
+<pre>  The expressions used in assignment can return any
+  of the types you can declare variables. Also they might return
+  fail or null. An expression returning fail will not result
+  in any action being taken. Fail is returned when you
+  request a field from a null pointer, or the like.
+</pre>
+<pre><b>Example:</b>
+</pre>
+<pre>
+
+   dilbegin foo();
+   var
+     myvarsl : stringlist;
+     myvars : string;
+     myvarint : integer;
+     myvaredp : extraptr;
+     myvarunit : unitptr;
+   code
+   {
+     :start:
+     myvarunit := self.inside.next;
+     myvarsl := {"a string","another","the last"};
+     myvars := self.name+" XX "+itoa(self.hp);
+     myvarint := activator.hp;
+     myvaredp := "Rabbit Stew Complete" in activator.quests;
+     pause;
+     goto start:
+   }
+   dilend
+</pre>
+<pre>---~---~---~---~---~---~---~---~---
+</pre>
+<p><br />
+<span id="ops"></span>
+</p>
+ <h3><span class="mw-headline" id="Operators:"><b>Operators:</b></span></h3>
+<pre>  DIL features many other operators. For integers,
+  '&lt;', '&gt;', '&lt;=', '&gt;=', '!=' '==' signify less than,
+  greater than, less or equal, greater or equal, not equal,
+  and equality operators. Furthermore, you can compare
+  strings with '==' or '$=' for equality test, and '!='
+  for non equality. Pointers may also use '==' and '!='
+  and you may force DIL to compare pointers, even for
+  strings with the '#=' pointer-equality operator.
+  The '$=' and '#=' is considered obsolete, and only
+  used for backward compatibility.
+</pre>
+<pre>---~---~---~---~---~---~---~---~---
+</pre>
+<p><br />
+<span id="ein"></span>
+</p>
+<pre><b>in:</b>
+	The special operator 'in' is a multipurpose operator for
+	a lot of things. It allows you to search through
+	quests and extra descriptions, stringlists and search
+	for words in strings.
+</pre>
+<pre>---~---~---~---~---~---~---~---~---
+</pre>
+<p><br />
+<span id="esins"></span>
+</p>
+<pre>string 'in' string
+   Argument 1: A string to find.
+   Argument 2: A string to search.
+   Return: TRUE, if first string is found in second string.
+</pre>
+<pre><b>Example:</b>
+</pre>
+<pre>
+
+   dilbegin foo();
+   code
+   {
+     if ("guard" in activator.title)
+       exec("say hello guard",self);
+     pause;
+   }
+   dilend
+</pre>
+<pre>---~---~---~---~---~---~---~---~---
+</pre>
+<p><br />
+<span id="esinsl"></span>
+</p>
+<pre>string 'in' stringlist
+   Argument 1: A string to find.
+   Argument 2: A stringlist to search.
+   Returns: 1.. if first string is found in stringlist, or 0 if it is
+            non existent. If found the number equals the index of the
+            string found plus one.
+</pre>
+<pre>Example 1:
+  s&#160;:= "c";
+  sl&#160;:= {"a","b","c","d"};
+  i&#160;:= s in sl;
+</pre>
+<pre>  The result of 'i' is 3, and sl.[i-1] equals "c" (s).
+</pre>
+<pre>Example 2:
+</pre>
+<pre>
+
+   dilbegin foo();
+   code
+   {
+     if ("james" in activator.names)
+       exec("say hello james.",self);
+     pause;
+   }
+   dilend
+</pre>
+<pre>---~---~---~---~---~---~---~---~---
+</pre>
+<p><br />
+<span id="esine"></span>
+</p>
+<pre>string in extraptr
+   Argument 1: A string to find.
+   Argument 2: An extra description list to search.
+   Return: Extraptr to first entry with string matching .names or
+           null if none. (names must be exact letter by letter
+           match, although case is ignored).
+</pre>
+<pre><b>Example:</b>
+</pre>
+<pre>
+
+   dilbegin foo();
+   code
+   {
+     if ("Rabbit Stew Complete" in activator.quests) {
+       exec("say wow!, you helped Mary get her stew!", self);
+       exec("app ", self);
+     }
+     pause;
+   }
+   dilend
+</pre>
+<p><br />
+<span id="funcs"></span>
+</p>
+ <h3><span class="mw-headline" id="Functions:">Functions:</span></h3>
+<pre>  DIL features an extended set of built-in functions
+  for extended program control. Built-in functions can be part of
+  any expression in DIL. The built-in functions are
+  listed later.
+</pre>
+<pre><b>Example:</b>
+</pre>
+<pre>
+
+   dilbegin foo();
+   code
+   {
+     exec("say I exist in "+itoa(self.loaded)+"copies", self);
+     pause;
+   }
+   dilend
+</pre>
+<pre>  DIL also lets you use templates as functions, but in a
+  limited way. Using templates as functions, you may only
+  use the return value to assign it to one of the variables
+  declared in the 'var' section. No fields.
+</pre>
+<pre><b>Example:</b>
+</pre>
+<pre>
+
+   dilbegin integer bar(s:string);
+   code
+   {
+     exec("say "+s,self);
+     return rnd(1,10);
+   }
+   dilend
+</pre>
+<pre>
+
+   dilbegin foo();
+   external
+     integer bar(s:string);
+   var
+     myint:integer;
+   code
+   {
+     myint := bar("rolling the dice.");
+     exec("say I rolled a "+itoa(myint));
+     pause;
+   }
+   dilend
+</pre>
+<pre>---~---~---~---~---~---~---~---~---
+</pre>
+<p><br />
+<span id="fquit"></span>
+</p>
+<pre>quit:
+  This simple command quits the entire DIL program, even if
+  called while inside a procedure or function.
+</pre>
+<pre>---~---~---~---~---~---~---~---~---
+</pre>
+<p><br />
+<span id="fret"></span>
+</p>
+<pre>return:
+  Return from a call to a procedure template (no return type
+  declared). The execution continues from where the procedure
+  was called.
+</pre>
+<pre>---~---~---~---~---~---~---~---~---
+</pre>
+<p><br />
+<span id="fret2"></span>
+</p>
+<pre>return():
+  Return from a call to a function (return type declared).
+  The expression inside the parenthesis evaluates to the value
+  returned.
+</pre>
+<pre>---~---~---~---~---~---~---~---~---
+</pre>
+<pre>  DIL also allows for game-time *symbolic* resolving of
+  function/procedure names. This allows you to pass template names
+  as string arguments and call them in your program. This kind of
+  function call requires taxing look ups and type check runtime, so
+  use the normal kind of procedures if possible.
+</pre>
+<pre>  In effect, the syntax of a symbolic call is similar to that of
+  a normal, except you use a string variable as function name
+  instead of the real function name. If the string variable contains
+  a valid reference to a procedure/function, and all the argument
+  types matches the found templates argument types, the call
+  is made. Otherwise, the call is skipped. Note that you will get no
+  type check by the compiler when using symbolic references.
+</pre>
+<p><br />
+<span id="fields"></span>
+</p>
+ <h3><span class="mw-headline" id="Fields:"><b>Fields:</b></span></h3>
+<pre>The 'extraptr' and 'unitptr' types contain information which is available to
+you by using fields. For example (self is a unitptr), self.inside is a
+unitptr to what is inside the 'self' unit. (Hence '.inside' is the field).
+And self.inside.outside is a unitptr to self (assuming that something is
+actually inside self, otherwise self.inside would evaluate to null).
+Some fields may not be changed by DIL programs directly but must be modified
+indirectly using certain procedure calls in DIL. Others may not be changed
+at all. All are readable for DIL programs.
+</pre>
+<pre>The extraptr structure is used for several things. The primary is
+extra descriptions for units, and quest data. Keywords in the 'names'
+field and the actual description/data in the 'descr' field.
+</pre>
+<pre>In the following (RW) means the value may be assigned new values by DIL,
+while (RO) means the the value only can be read. A (RO) value might be
+possible to change through built-in functions/procedures
+---~---~---~---~---~---~---~---~---
+</pre>
+<p><br />
+<span id="eptr"></span>
+</p>
+<pre><b>Extraptr:</b>
+</pre>
+<pre>  Extra descriptions, quests structures, etc can be searched and manipulated
+using variables of this type. There is no way to declare static structures of
+this type in DIL programs. Lists of extra descriptions are easily searched with
+the 'in' operator (See below).  Extraptr variables are 'volatile', and thus
+cleared whenever there is a possibility that they are rendered unusable.
+</pre>
+<p>Members:
+</p>
+<table class="wikitable">
+
+<tbody><tr>
+<th>member</th>
+<th>type</th>
+<th>description
+</th></tr>
+<tr>
+<td>next</td>
+<td>extraptr</td>
+<td>Points to the next linked extra description. NULL if none
+</td></tr>
+<tr>
+<td>names</td>
+<td><a href="/wiki/Manual:DIL_Manual/stringlist" title="Manual:DIL Manual/stringlist">stringlist</a></td>
+<td>Array of names on the extra description. NULL if none
+</td></tr>
+<tr>
+<td>vals</td>
+<td><a href="/wiki/Manual:DIL_Manual/integerlist" title="Manual:DIL Manual/integerlist">intlist</a></td>
+<td>Array of integers on the extra description. NULL if none
+</td></tr>
+<tr>
+<td>descr</td>
+<td><a href="/wiki/Manual:DIL_Manual/string" title="Manual:DIL Manual/string">string</a></td>
+<td>string of text
+</td></tr></tbody></table>
+<p><br />
+<span id="unit"></span>
+</p>
+<pre><b>The unitptr has the following fields:</b>
+</pre>
+<pre>   unitptr:
+      'names'        :stringlist (RW)
+         A list of names that matches the unit.
+      'name'         :string (RW)
+         The first name in the namelist in 'names'
+      'outside_descr' :string (RW)
+         The description of the unit from the 'outside'. f.inst.
+         the description of a boat, seen from the outside.
+      'inside_descr' :string (RW)
+         The description of the unit from the 'inside'. f.inst.
+         the description of a boat, seen from the inside.
+      'next'         :unitptr (RO)
+         The next unit in the local list of units. For instance, the
+         units in the inventory of a PC, is linked with this field.
+      'title'        :string (RW)
+         The title of the unit.
+      'extra'        :extraptr (RW)
+         Extra descriptions of the unit (identify, look at, read etc.).
+      'outside'      :unitptr (RO)
+         The outside of the unit hierarchy (carried by, contained by).
+         For instance, the contents of a bag have their 'outside'
+         field pointing to the bag.
+      'inside'       :unitptr (RO)
+         The inside of the unit hierarchy (carry, contains).
+         For instance the first unit in a PC's inventory is referenced
+         by the 'inside' field.
+      'key'       :string (RO)
+         The key that will open this unitptr
+         For instance "big_key@blackzon"
+		          by the 'inside' field.
+      'gnext'        :unitptr (RO)
+         Next unit in the global list of units.
+      'gprevious'    :unitptr (RO)
+         Previous unit in the global list of units.
+      'hasfunc'      :integer (RO)
+         Returns TRUE if unit has special functions attached to it.
+      'max_hp'       :integer (RO/RW)
+         The maximum hitpoints of unit, RO for players, RW for mobiles.
+      'max_mana'       :integer (RO)
+         The maximum mana of the character (player or mobile).
+      'max_endurance'  :integer (RO)
+         The maximum endurance of the character (player or mobile).
+      'lifespan'       :integer (RW)
+         The lifespan of a character, write permission only on root access.
+      'hp'           :integer (RW)
+         The current hitpoints of unit. For objects, this can render
+         it 'broken' by being set low. If an unit has -1 hitpoints
+         its considered unbreakable.
+      'manipulate'   :integer (RW)
+         Bits that specify how unit can be handled, see MANIPULATE_*
+         flags in values.h and/or vme.h
+      'flags'        :integer (RW)
+         Bits that specify different properties of a unit, see
+         UNIT_FL_* in values.h and/or vme.h
+      'baseweight'   :integer (RO)
+         The empty weight of the unit. This can be set with the
+         procedure 'setweight()'
+      'weight'       :integer (RO)
+         The current weight of the unit (and its contents).
+      'capacity'     :integer (RW)
+         The amount of weight the unit can contain.
+      'height'       :integer (RW)
+         The height of a PC/NPC, the length of a rope, the size of weapons,
+         armours, and shields.
+      'alignment'    :integer (RW)
+         The alignment of the unit. [1000..-1000],
+         1000 is good, 0 is neutral, -1000 is evil.
+      'openflags'    :integer (RW)
+         Bits thats specify how a unit may be opened, locked, etc,
+         see EX_* in values.
+      'light'        :integer (RO)
+         How much light is inside the unit.
+      'bright'       :integer (RO)
+         How much the unit lights up. This can be set with the
+         procedure 'setbright()'
+      'illum'        :integer (RO)
+         How much light units inside a transparent unit create
+      'minv'         :integer (RW)
+         The 'wizard invisibility' level.
+      'spells'[]     :integer (RO)
+         The defence/skill of the different spell spheres/spells
+         The index should be one of the SPL_* in values.h and/or vme.h
+      'zoneidx'      :string (RO)
+         The unique database name (in the zone) for this unit.
+      'nameidx'      :string (RO)
+         The unique database zone name for this unit.
+      'idx'      :integer (RO)
+         The unique database index (in the zone) for this unit.
+         This provides a smart alternative to check for zoneidx
+         and nameidx. Thus if (u1.idx == u2.idx) then
+         (u1.nameidx == u2.nameidx) and (u1.zoneidx == u2.zoneidx).
+         Be warned, this value change between each reboot, so do not
+         count on it for purposes of saving.
+      'zone'         :string (RO)
+         The name of the zone the unit is in.
+      'type'         :integer (RO)
+         The type of the unit, see UNIT_ST_* in values.h and/or vme.h
+      'loadcount'    :integer (RO)
+         Returns the number of units loaded in the game
+         of this definition (zoneidx,nameidx / idx)
+</pre>
+<p><br />
+<span id="uobj"></span>
+</p>
+<pre><b>if the type is UNIT_ST_OBJ</b>
+</pre>
+<pre>      'objecttype'   :integer (RW)
+         The type of an object, see ITEM_* in values.h and/or vme.h for types.
+      'value'[]      :integer (RW)
+         Values for an object. The meaning of the values differ
+         from object type to object type. Index should be [0..4].
+         These values are used differently for each object type.
+      'objectflags'  :integer (RW)
+         Bits specifying special properties for an object. Some
+         combinations may not be logical, see OBJ_* in values.h and/or vme.h
+      'cost'         :integer (RW)
+         The basic cost of an object. (old gold value)
+      'rent'         :integer (RW)
+         The basic cost of renting an object. Mostly used on very
+         special objects. (old gold value)
+      'equip'        :integer (RO)
+         The position in equipment. This is used by units in a PC/NPC's
+         inventory to tell if they are equipped by that PC/NPC.
+         use the 'addequip()' and 'unequip()' procedures.
+</pre>
+<p><br />
+<span id="uroom"></span>
+</p>
+<pre><b>if the type is UNIT_ST_ROOM</b>
+</pre>
+<pre>      Note: the descr fields of exits are available as standard extra
+         keywords, ie. 'north' ,'east',...,'down'.
+         Example:
+           ex&#160;:= 'north' in self.extra;
+</pre>
+<pre>      'exit_names'[]  :stringlist (RW)
+         The names matching the exit name 'open grate' The index should
+         be one of NORTH EAST SOUTH WEST UP DOWN in values.h and/or vme.h
+         Example:
+           sl&#160;:= self.exit_names[SOUTH];
+           act("The $2t slides open as you press the button.",
+                A_ALWAYS, activator, sl.[0], null, TO_CHAR);
+      'exit_info'[]  :integer (RW)
+         Bits specifying the conditions of the exits, see EX_* in
+         values.h and/or vme.h The index should be one of NORTH EAST SOUTH WEST
+         UP DOWN in values.h and/or vme.h
+      'exit_to'[]    :unitptr (RO)
+         The unit, the direction exits to. The index should
+         be one of NORTH EAST SOUTH WEST UP DOWN in values.h and/or vme.h
+         You may not change the directions through DIL programs.
+      'roomflags'    :integer (RW)
+         Bits specifying properties of the room, see ROOM_FL_* in
+         values.h and/or vme.h
+      'movement'     :integer (RW)
+         The type of movement in the room, see SECT_* in values.h and/or vme.h
+</pre>
+<p><br />
+<span id="upcnpc"></span>
+</p>
+<pre><b>if the type is UNIT_ST_PC or UNIT_ST_NPC </b>
+</pre>
+<pre>      'speed'        :integer (RO)
+         The current default combat-speed (as seen by wstat)
+      'fighting'     :unitptr (RO)
+         The unit the PC/NPC is fighting.
+      'master'       :unitptr (RO)
+         The unit the PC/NPC is following.
+      'follower'     :unitptr (RO)
+         The first follower of a PC/NPC. There is currently no way
+         of finding other followers, except using a foreach loop in
+         the local environment.
+      'exp'          :integer (RO)
+         The number of experience points for PC, or experience
+         quality of monster. The exp can be set by the function
+         'experience()'
+      'charflags'     :integer (RW)
+         Bits specifying by spells affects and other PC/NPC affects,
+         and many other things, see CHAR_* in values.h and/or vme.h
+      'lastroom'     :unitptr (RO)
+         The room the player just left.
+      'mana'         :integer (RW)
+         The amount of mana a PC/CHAR has left.
+      'dex_red'      :integer (RO)
+         The amount of DEX reduction the PC/NPC suffers due to
+         encumbrance or otherwise.
+      'endurance'    :integer (RW)
+         The amount of endurance a PC/NPC has left.
+      'attack_type'  :integer (RW)
+         The non-weapon attack type of a PC/NPC.
+      'race'         :integer (RW)
+         The race of a PC/NPC, see RACE_* in values.h and/or vme.h
+      'sex'          :integer (RW)
+         The sex of a PC/NPC, see SEX_* in values.h and/or vme.h
+      'level'        :integer (RO)
+         The level of a PC/NPC.
+      'position'     :integer (RW)
+         The position of a PC/NPC, see POSITION_* in values.h and/or vme.h
+         affected by the 'position_update()' procedure
+      'abilities'[]  :integer (RO)
+         The abilities of a PC/NPC. Index should be ABIL_* in values.h and/or vme.h
+      'weapons'[]    :integer (RO)
+         The weapon skills of a PC/NPC. Index should be WPN_* in values.h and/or vme.h
+      'opponentcount' :integer (RO)
+         The number of opponents the player is fighting.
+</pre>
+<p><br />
+<span id="unpc"></span>
+</p>
+<pre><b>if the type is UNIT_ST_NPC </b>
+</pre>
+<pre>      'defaultpos'   :integer (RW)
+         The default position of an NPC, see POSITION_* in values.h and/or vme.h
+	  'natural_armour'   :integer (RW)
+	     The natural armour of the NPC when naked.
+      'npcflags'     :integer (RW)
+         Some small options for NPC's see NPC_* in values.h and/or vme.h
+		       'switched'   :unitptr (RW)
+			      Character that is switched into this NPC.
+</pre>
+<p><br />
+<span id="upc"></span>
+</p>
+<pre><b>if the type is UNIT_ST_PC</b>
+</pre>
+<pre>      'birth'         :integer (RO)
+         The time a PC was created.
+	  'editing'         :integer (RO)
+	     Is the PC editing?  TRUE for yes FALSE for no.
+      'hometown'      :integer (RO)
+         The hometown of a PC.
+      'pcflags'       :integer (RW)
+         The setup of player options. See PC_* in values.h and/or vme.h
+      'playtime'      :integer (RO)
+         The time a PC has played.
+      'skill_points'   :integer (RW)
+         The amount of unused skill points the PC has.
+      'ability_points' :integer (RW)
+         The amount of unused ability points the PC has.
+	        'exptol' :integer (RW)
+         The amount of experience player needs to level
+      'skills'[]     :integer (RO)
+         The skills of a PC. Index should be SKI_* in values.h and/or vme.h
+      'guild'        :string (RW)
+         The guild the PC belongs to.
+      'prompt'        :string (RW)
+         The players prompt string..
+      'crimes'       :integer (RW)
+         The number of crimes the PC has.
+      'full'         :integer (RW)
+         How hungry the PC is.
+      'thirst'       :integer (RW)
+         How thirsty the PC is.
+      'drunk'        :integer (RW)
+         How drunk the PC is.
+      'quests'       :extraptr (RW)
+         The quests a PC is finishing/has finished.
+      'info'         :extraptr (RW)
+         The info structure of a PC.
+      'acc_balance'  : integer (RO)
+         If the game is in accounting mode, then this returns the balance
+         of the player, what would be shown on balance in wstat &lt;player&gt; acc.
+      'acc_total'  : integer (RO)
+         If the game is in accounting mode, then this returns the total
+         credit of the player, what would be shown on total in wstat
+         &amp;ltplayer&amp;gt acc.
+</pre>
+<p><br />
+<span id="built_func"></span>
+</p>
+ <h3><span class="mw-headline" id="Built-In_Functions:">Built-In Functions:</span></h3>
+<pre>    The following are definitions and documentation for the
+  built-in functions in DIL. The definitions are not
+  definitions 'as such', but serve to distinguish arguments
+  in the documentation below.
+</pre>
+<p><br />
+</p>
+<pre>---~---~---~---~---~---~---~---~---
+</pre>
+<p><br />
+<span id="bfasctime"></span>
+</p>
+<pre>string asctime(i&#160;: integer)
+   i&#160;: the time to convert in seconds (<a href="#bvrealtime">realtime</a> variable)
+</pre>
+<pre>   Returns: The seconds converted into an ascii format date of the following
+            form  "Mon Nov 18 18:49:08 1996"
+</pre>
+<pre>   Example:
+      log(asctime(realtime));
+</pre>
+<pre>&lt;/PRE
+</pre>
+<p><br />
+<span id="bfstrcmp"></span>
+</p>
+<pre><b>Function:</b>  <i>integer strcmp( s1:string, s2:string)&#160;;</i>
+</pre>
+<pre>  <b>s1</b>
+         first string
+  <b>s2</b>
+         second string
+</pre>
+<pre> <b>returns</b>
+  <b>-1</b>
+         if s1 &lt; s2
+  <b>0</b>
+         if s1 = s2
+  <b>1</b>
+         if s1 &gt; s2
+</pre>
+<p><br />
+</p>
+<pre>This allows you to compare strings with case sensitivity in place.  If
+you don't care about the case of the string use the normal '==' '&gt;',
+'&lt;', '&lt;=', '&gt;=', symbols.
+<b>example:</b>
+<i>
+---~---~---~---~---~---~---~---~---
+</i></pre><i><pre>if (strcmp("I Care about Capitals",s2)==0))
+        {
+        sendtext ("You care I can see.&amp;n",self);
+        quit;
+        }
+</pre></i><i><p><br />
+</p></i><i><pre>---~---~---~---~---~---~---~---~---
+</pre></i><i></i><pre><i></i>
+</pre>
+<p><br />
+<span id="bfstrncmp"></span>
+</p>
+<pre><b>Function:</b>  <i>integer strcmp( s1:string, s2:string l :integer)&#160;;</i>
+</pre>
+<pre>  <b>s1</b>
+         first string
+  <b>s2</b>
+         second string
+  <b>l</b>
+         amount of significant digits to compare
+</pre>
+<pre> <b>returns</b>
+  <b>-1</b>
+         if s1 &lt; s2
+  <b>0</b>
+         if s1 = s2
+  <b>1</b>
+         if s1 &gt; s2
+</pre>
+<p><br />
+</p>
+<pre>This allows you to compare strings with case sensitivity in place and it
+allows you to choose how much of the strings are compared.
+<b>example:</b>
+<i>
+---~---~---~---~---~---~---~---~---
+</i></pre><i><pre>if (strcmp("Mark Carper",s2,4)==0))
+        {
+        sendtext ("Hi Mark how is it going?&amp;n",self);
+                quit;
+        }
+</pre></i><i><p><br />
+</p></i><i><pre>---~---~---~---~---~---~---~---~---
+</pre></i><i></i><pre><i></i>
+</pre>
+<p><br />
+</p>
+<pre>---~---~---~---~---~---~---~---~---
+</pre>
+<p><br />
+<span id="bftextformat"></span>
+</p>
+<pre>string textformat(s&#160;: string)
+   s&#160;: The text string to format. The string is formatted according to
+       the escape format codes as defined in one of the other documents.
+</pre>
+<pre>   Returns: The formatted string which will automatically adapt to each
+            individual player's settings.
+</pre>
+<pre>   Example:
+      ts&#160;:= note.extra.descr;
+      rs&#160;:= textformat(ts);
+</pre>
+<p><br />
+</p>
+<pre>---~---~---~---~---~---~---~---~---
+</pre>
+<p><br />
+<span id="bfsplind"></span>
+</p>
+<pre>integer spellindex(s&#160;: string)
+   s  : The abbreviated or full spell name
+</pre>
+<pre>   Returns: -1 if no such spell, otherwise it returns the spell index
+            for that spell.
+</pre>
+<pre>   Example:
+      s&#160;:= "cu li wo"; /* cure light wounds */
+      i&#160;:= spellindex(s);
+</pre>
+<pre>---~---~---~---~---~---~---~---~---
+</pre>
+<p><br />
+<span id="bfsplinf"></span>
+</p>
+<pre>string spellinfo(idx&#160;: integer, i1&#160;: integer, i2&#160;: integer, i3&#160;: integer,
+                 i4&#160;: integer, i5&#160;: integer, i6&#160;: integer, i7&#160;: integer, )
+</pre>
+<pre>    idx&#160;: The spell index (SPL_XXX). You might want to use spellindex
+          to find this value.
+</pre>
+<pre>    Returns:
+      The full name of the spell, or the empty string if no such spell.
+</pre>
+<pre>    All the integer parameters are set to the following values:
+      i1  : Spell realm (MAG / DIC)
+      i2  : Spell sphere (SPL_XXX)
+      i3  : Mana usage
+      i4  : 0 if a non-offensive spell, non-zero otherwise
+      i5  : Resistance required (SPLCST_XXX)
+      i6  : Mediums (MEDIA_XXX)
+      i7  : Targets (FIND_UNIT_XXX &amp; TAR_XXX)
+</pre>
+<pre>  Example:
+    s&#160;:= "cu li wo"; /* cure light wounds */
+    i&#160;:= spellindex(s);
+    s&#160;:= spellinfo(i, i1, i2, i3, i4, i5, i6, i7);
+    /* s &amp; i1 - i7 now set */
+</pre>
+<p><br />
+<span id="bpbeginedit"></span>
+</p>
+<pre><b>Function:</b>  <i>beginedit ( u&#160;: unitptr);</i>
+</pre>
+<pre>  <b>u</b>
+         the PC unit doing the editing
+  <b>return</b>
+         When done  editing it returns SFB_EDIT and activator is set to PC
+</pre>
+<pre>The 'BEGINEDIT' function sets a PC into editing mode.  while in edit mode
+the PC field 'editing is set to true.  Once the PC is done editing a 'SFB_EDIT'
+message is sent to the unit editing to continue on with the DIL.
+If for some reason the PC needs to break
+out of the editor before it is done editing then the Dil needs to call
+the 'killedit' function
+<a href="#sect-beginedit">interrupt editing before done</a>
+</pre>
+<pre><b>example:</b>
+<i>
+---~---~---~---~---~---~---~---~---
+</i></pre><i><pre>dilbegin edextra ();
+var
+        temp:string;
+code
+{
+        beginedit (self);
+        wait(SFB_EDIT,self==activator)&#160;;
+        temp:=textformat(argument);
+        addextra (self.extra,"general",temp);
+        quit;
+}
+dilend
+</pre></i><i><pre>---~---~---~---~---~---~---~---~---
+</pre></i><i></i><pre><i></i>
+The previous DIL is an example of how you could make a command to set the
+general extra which is the characters description when you do 'look player'
+</pre>
+<p><br />
+</p>
+<pre>---~---~---~---~---~---~---~---~---
+</pre>
+<p><br />
+<span id="bfcancarry"></span>
+</p>
+<pre>integer can_carry(ch&#160;: unitptr, u&#160;: unitptr, n&#160;: integer)
+   ch&#160;: The character to check
+   u  : The unit to check if he can carry.
+   n  : How many copies of that unit.
+</pre>
+<pre>   Returns: 0 if 'ch' can carry 'n' times 'u'.
+            1 if 'n' items are too many (his hands are full)
+            2 if 'n' times 'u' are too heavy
+</pre>
+<pre>   Example:
+</pre>
+<pre>      i&#160;:= can_carry(activator, item, 1);
+</pre>
+<pre>      if (i == 1)
+        exec("say Your hands are full!", self);
+      else if (i == 2)
+        exec("say You cant carry that much weight.", self);
+      else
+        exec("give "+item.name+" to "+activator.name, self);
+</pre>
+<pre>---~---~---~---~---~---~---~---~---
+</pre>
+<p><br />
+<span id="bffits"></span>
+</p>
+<pre>string fits( char&#160;: unitptr, obj&#160;: unitptr, pos&#160;: integer );
+   char: Character which we want to test if obj can be fitted upon
+   obj:  The object we want to see if fits char.
+   pos:  -1 or WEAR_XXX
+   Returns: Empty string if ok, or a textual description of the size problem.
+</pre>
+<pre>   Fits tests if "obj" can be worn by "char" in position "pos". If
+   pos is -1, then fits automatically figures out the default worn
+   position for "obj".
+</pre>
+<pre>   Example:
+</pre>
+<pre>      s&#160;:= fits(self, obj, -1);
+      if (s&#160;!= "")
+        exec("say Don't buy it, its "+s, self);
+</pre>
+<p><br />
+<span id="bfreplace"></span>
+</p>
+<pre><b>Function:</b>  <i>string replace( t :string, n&#160;: string, o&#160;: string);</i>
+</pre>
+<pre>  <b>t</b>
+         the target string you want to replace
+  <b>n</b>
+         what you want to replace the target with
+  <b>o</b>
+         the original string
+  <b>return</b>
+         the string with the old string replaced by the new string
+</pre>
+<pre>This function replaces all occurences of a string in another string with a
+new string.
+<b>Example:</b>
+<i>"Jafar %t% %l%"&#160;:= replace(%n%,pc.name,"%n% %t% %l%");</i>
+<i>"Jafar the human %l%"&#160;:= replace(%t%,pc.title,"Jafar %t% %l%");</i>
+<i>"Jafar the human 1"&#160;:= replace(%l%,itoa(pc.vlevel),"Jafar the human %l%");</i>
+</pre>
+<p><br />
+<span id="bfrestore"></span>
+</p>
+<pre><b>Function:</b>  <i>unitptr restore( filename&#160;: string , u&#160;: unitptr );</i>
+</pre>
+<pre>  <b>filename</b>
+         The name of the Unit file
+  <b>u</b>
+         The Unit you want to restore into or null if none
+  <b>Return</b>
+         if 'u' null returns a pointer to the Unit loaded, if 'u' not null returns null and loads Units from the specified file into the unit 'u'
+</pre>
+<pre>restore loads a copy of a unit or units which were previously saved with the
+'store' command. Just as with "load", the unit is put inside the unit which
+executes the restore command unless the 'u' argument is not null.  If the 'u'
+argument is an unitptr like room, object, npc, or pc the items restored will be
+placed inside the 'u' Unit..
+<b>Note</b>, It is only possible to restore items as long as the main-database
+contains a reference for the unit 'name@zone'.  Use 'Store' and 'Restore'
+sparingly, remember that items saved in player's inventories are automatically
+saved in this instance.
+The 'store' and 'restore' are perfect for operations such as mud mailing
+objects from player to player, storage devices for players that will keep
+inventory through a reboot.  Even the ability to save a players inventory while
+they fight in an arena and restore it to them undamaged when finished.  Finally
+it could be used to save a donation room through reboots since it can be used on
+a room to store the contents of a room any NPC or objects in the room would be
+saved through reboot.
+<b>Disk access is always slow</b>.
+If you use 'Restore' on a continuous basis always attempt to keep file sizes to
+a minimum for quick loading.  Otherwise you might cause serious delays on the
+server.  If the Dil that uses Restore saves at certain times try to make it so
+the saves are spread out over as large amounts of time as possible.
+</pre>
+<pre><b>Example 1:</b>
+<i>
+---~---~---~---~---~---~---~---~---
+</i></pre><i><pre>dilbegin chest_load ();
+var
+        waist:unitptr;/*to hold the null returned in this example*/
+        chest:unitptr;/*pointer to the storage chest*/
+code
+{
+chest:=load ("chest@myzone");/*get the container*/
+if (chest==null)
+        {
+        log ("Error");/*log an error*/
+        quit;
+        }
+</pre></i><i><pre>waist:=restore("chest."+self.zoneidx,chest);
+/*
+restore given filename into chest
+waist can be ignored in this dil since it is not used.
+*/
+link (chest, self);/*link chest into room*/
+quit;/*dil load routine done destroy self.*/
+}
+dilend
+</pre></i><i><pre>---~---~---~---~---~---~---~---~---
+</pre></i><i></i><pre><i></i>
+<b>Example 2:</b>
+<i>
+---~---~---~---~---~---~---~---~---
+</i></pre><i><pre>dilbegin chest_load ();
+var
+        chest:unitptr;/*item to be loaded*/
+code
+{
+chest:=restore("chest."+self.zoneidx,null);/*restore into chest*/
+if (chest== null)/*see if something was restored*/
+        chest:=load("donate_chest@"+self.zoneidx);
+        /*load a new one if there is nothing restored*/
+</pre></i><i><pre>link (chest, self);/*link item into room*/
+quit;/*destroy the load dil.*/
+}
+dilend
+</pre></i><i><pre>---~---~---~---~---~---~---~---~---
+</pre></i><i></i><pre><i></i>
+<b>Note:</b>  Example 1 is to be used if 'storall' was used not storing a container.
+Example 2 is for items stored with 'store' with the container saved as
+well.
+<b>See Also</b>
+<a href="#bpstore">Store a Unit to a Unit file</a> and
+<a href="#bfdelunit">Delete a Unit file</a>.
+</pre>
+<p><br />
+</p>
+<pre>---~---~---~---~---~---~---~---~---
+</pre>
+<p><br />
+<span id="bfmelee"></span>
+</p>
+<pre>integer meleeattack ( ch&#160;: unitptr, vict&#160;: unitptr,
+                     bonus&#160;: integer, wtype&#160;: integer )
+   ch    : The character which should make an additional attack.
+   vict  : The victim of the attack.
+   bonus&#160;: Any penalty or bonus added to the attack.
+   wtype&#160;: The weapon type of the attack, if a valid type then that is
+           used for the attack purpose, otherwise the default weapon/hand
+           attack is used.
+</pre>
+<pre>   result: 'ch' performs a melee attack (using whatever weapon is wielded
+           or his bare hands) against 'vict'. Returns the amount of damage
+           given (-1 is failed).
+</pre>
+<pre>   If wtype is within a valid weapon range (WPN_XXX) any weapon will
+   be bypassed, and the value will be used as the attacktype. Good
+   for things like "meleeattack(ch, vict, bonus, WPN_CIRCLE_KICK)"
+   if you want person to be able to perform an extra attack even
+   though wielding a weapon or something. Note that this will require
+   BOTH a weapon type WPN_CIRCLE_KICK and a skill "kick" in order for
+   it to work.
+</pre>
+<p><br />
+<span id="bfmeleedamage"></span>
+</p>
+<pre><b>Function:  </b>
+<i>meleedamage ( c&#160;: unitptr, v&#160;: unitptr, b&#160;: integer, wt&#160;: integer );</i>
+</pre>
+<pre>  <b>c</b>
+         the character that should make an additional attack
+  <b>v</b>
+         the character being attacked
+  <b>b</b>
+         any penalty or bonus added to the attack.
+  <b>wt</b>
+         the weapon type of the attack, if a valid type then that is used for the attack purpose, otherwise the default weapon/hand attack is used.
+  <b>returns</b>
+         The amount of damage done or -1 for failed
+</pre>
+<pre>ch' performs an attack (using whatever weapon is wielded or his bare hands) against 'vict'.
+If wtype is within a valid weapon range (WPN_XXX) any weapon will be bypassed,
+and the value will be used as the attacktype.  Good for things like "meleeattack
+(ch, vict, bonus, WPN_CIRCLE_KICK)"  If you want person to be able to perform an
+extra attack even though wielding a weapon or something.  Note that this will
+require BOTH a weapon type WPN_CIRCLE_KICK and a skill "kick" in order for it to
+work.
+<b>Example:</b>
+<i>
+---~---~---~---~---~---~---~---~---
+</i></pre><i><pre>dilbegin kick(arg&#160;: string);
+external
+   provoked_attack (victim&#160;: unitptr, ch&#160;: unitptr);
+</pre></i><i><pre>var
+   bonus&#160;: integer;
+   targ  : unitptr;
+</pre></i><i><pre>code
+{
+   if ((self.type == UNIT_ST_PC) and (self.weapons[WPN_KICK] &lt;= 0))
+   {
+      act("You must practice first.", A_ALWAYS, self, null, null, TO_CHAR);
+      quit;
+   }
+</pre></i><i><pre>   if (arg == "")
+   {
+      if (self.fighting)
+      {
+         targ&#160;:= self.fighting;
+         goto kick;
+      }
+</pre></i><i><pre>      act("Kick who?", A_SOMEONE, self, null, null, TO_CHAR);
+      quit;
+   }
+</pre></i><i><pre>   targ&#160;:= findunit(self, arg, FIND_UNIT_SURRO, null);
+</pre></i><i><pre>   if ((targ == null) or not visible(self, targ))
+   {
+      act("That person is not here!", A_SOMEONE, self, null, null, TO_CHAR);
+      quit;
+   }
+</pre></i><i><pre>   if (not (targ.type &amp; (UNIT_ST_PC | UNIT_ST_NPC)))
+   {
+      act("You can't kick that, silly!", A_SOMEONE, self, null, null,
+          TO_CHAR);
+      quit;
+   }
+</pre></i><i><pre>   if (targ == self)
+   {
+      act("You kick yourself.", A_HIDEINV, self, null, null,
+          TO_CHAR);
+      act("$1n kicks $1mself.", A_HIDEINV, self, null, null,
+          TO_ROOM);
+      quit;
+   }
+</pre></i><i><pre>   if ((targ.type==UNIT_ST_PC) and
+   (self.type==UNIT_ST_PC))
+  {
+if (not(isset (self.pcflags, PC_PK_RELAXED)))
+  {
+  act ("You are not allowed to do this unless you sign the book of blood.",
+  A_ALWAYS,self,null,null,TO_CHAR);
+  quit;
+  }
+</pre></i><i><pre>if (not(isset (targ.pcflags, PC_PK_RELAXED)))
+  {
+  act ("You are not allowed to do this unless $2e signs the book of blood.",
+  A_ALWAYS,self,targ,null,TO_CHAR);
+  quit;
+  }
+  }
+</pre></i><i><p><br />
+</p></i><i><pre>   :kick:
+   /* Penalty for wielding a weapon while kicking! */
+   if (equipment(self, WEAR_WIELD))
+     bonus&#160;:= -25;
+   else
+     bonus&#160;:= +25;
+   if (self.endurance &lt; 2)
+     act("You are too exhausted to attempt that.", A_ALWAYS, self, null,
+         null, TO_CHAR);
+   else self.endurance&#160;:= self.endurance - 2;
+   provoked_attack (targ, self);
+   bonus&#160;:= meleeattack(self, targ, (bonus+self.level), WPN_KICK);
+   quit;
+}
+dilend
+</pre></i><i><pre>---~---~---~---~---~---~---~---~---
+</pre></i><i></i><pre><i></i>
+</pre>
+<p><br />
+<span id="bfmid"></span>
+</p>
+<pre><b>Function:</b>  <i>string mid ( o&#160;: string, s&#160;: integer, e&#160;: integer );</i>
+</pre>
+<pre>  <b>o</b>
+         the original string to be parsed
+  <b>s</b>
+         The starting point of the string to be parsed out
+  <b>e</b>
+         the ending point of the string to be parsed out
+  <b>return</b>
+         the portion of the string defined by the 's' and 'e' values
+</pre>
+<pre>This function parses the string passed to it and returns the portion of the string
+ defined by the start value and the end value that is also passed to the function.
+<b>Example:</b>  <i>"rock"&#160;:= mid ("sprocket",3,6);</i>
+</pre>
+<pre>---~---~---~---~---~---~---~---~---
+</pre>
+<p><br />
+<span id="bfmonstr"></span>
+</p>
+<pre>string moneystring(amt&#160;: integer, verbose&#160;: integer)
+   amt    : The amount of money
+   verbose: True if an expanded string (copper pieces) or false
+            if abbreviated money types (cp).
+   result&#160;: The moneystring for the given currency.
+</pre>
+<pre>---~---~---~---~---~---~---~---~---
+</pre>
+<p><br />
+<span id="bfeq"></span>
+</p>
+<pre>unitptr equipment ( u&#160;: unitptr , i&#160;: integer )
+   u&#160;: The character to search.
+   i&#160;: What equipment to find, any of the WEAR_XXX macros.
+   result: Returns the unit on 'u' which is equipped on position 'i'.
+           See WEAR_* in values.h and/or vme.h
+</pre>
+<p><br />
+<span id="bftolower"></span>
+</p><p><br />
+</p>
+<pre><b>Function:</b> <i>string tolower ( s&#160;: string );</i>
+   <b>s</b>
+         String to lower case
+  <b>return</b>
+         the string passed in lower cased
+</pre>
+<pre>This function returns a copy of the string passed in but with out capitals.
+ <b>Example:</b> <i>"hello!"&#160;:=  tolower("HELLO!");</i>
+</pre>
+<p><br />
+<span id="bftoupper"></span>
+</p>
+<pre><b>Function:</b>  <i>string toupper ( s&#160;: string );</i>
+</pre>
+<pre>  <b>s</b>
+         String to lower case
+  <b>return</b>
+         the string passed in lower cased
+</pre>
+<pre>This function returns a copy of the string passed in with all characters changed
+to be capitalized.
+<b>Example:</b>  <i>"HELLO!"&#160;:= toupper ("hello!");</i>
+</pre>
+<p><br />
+</p>
+<pre>---~---~---~---~---~---~---~---~---
+</pre>
+<p><br />
+<span id="bfvis"></span>
+</p>
+<pre>integer visible(u1&#160;: unitptr, u2&#160;: unitptr)
+   u1: The character who is looking at u2
+   u2: The unit which the character u1 is trying to see.
+   return: TRUE if u1 can see u2, FALSE otherwise.
+   Example: if (visible(self, victim)) ...
+</pre>
+<pre>---~---~---~---~---~---~---~---~---
+</pre>
+<p><br />
+<span id="bfop"></span>
+</p>
+<pre>integer opponent(u1&#160;: unitptr, u2&#160;: unitptr)
+   u1, u2: Two characters
+   return: TRUE if u1 is in combat with u2, FALSE otherwise.
+   Example: if (opponent(self, victim)) ...
+</pre>
+<pre>   When in a combat, you are usually only melee-attacking one opponent,
+   although you may have many other opponents. This function lets you
+   check if you are directly / indirectly an opponent to another unit.
+</pre>
+<pre>---~---~---~---~---~---~---~---~---
+</pre>
+<p><br />
+<span id="bfpurse"></span>
+</p>
+<pre>integer purse(u&#160;: unitptr, coinage&#160;: integer)
+   u&#160;: The unit to check
+   coinage: The money type (e.g. gold, silver), one of IRON_PIECE, etc.
+   Returns: The number of such units found.
+   Example: if (purse(self, PLATINUM_PIECE) &gt; 10)
+              exec("say I am loaded with platinum!", self);
+</pre>
+<pre>---~---~---~---~---~---~---~---~---
+</pre>
+<p><br />
+<span id="bfatoi"></span>
+</p>
+<pre>integer atoi ( s&#160;: string )
+   s&#160;: A string with a number.
+   return: The number in the string.
+   Example: i&#160;:= atoi("42");
+</pre>
+<p><br />
+<span id="bfcheckpassword"></span>
+</p>
+<pre><b>Function:</b>  <i>integer check_password( u&#160;: unitptr, s&#160;: string )&#160;;</i>
+</pre>
+<pre>  <b>u</b>
+         the unit that you want to check the password of
+  <b>s</b>
+         the password you are using to check
+  <b>Return</b>
+         Returns an integer TRUE if pcname is the units password FALSE if not
+</pre>
+<pre>This function checks the string against the units password and returns TRUE
+if they match.
+<b>Example:</b>
+<i>
+---~---~---~---~---~---~---~---~---
+</i></pre><i><pre>if (not check_password(pc,arg))
+        {
+        sendtext (arg+" is not "+pc.name"'s password.",self);
+                quit;
+        }
+</pre></i><i><p><br />
+</p></i><i><pre>---~---~---~---~---~---~---~---~---
+</pre></i><i></i><pre><i></i>
+</pre>
+<p><br />
+</p>
+<pre>---~---~---~---~---~---~---~---~---
+</pre>
+<p><br />
+<span id="bfcomm"></span>
+</p>
+<pre>integer command ( cmd&#160;: string or integer )
+   cmd&#160;: A string of the full typed command, e.g. "push" or "say".
+         Alternatively you can specify one of the macros defined in
+         values.h and/or vme.h, e.g. CMD_SAY
+ return: Whether the command specified by the activator is the one of
+         the argument.
+</pre>
+<pre>It is noteworthy, that unlike simple compares like this;
+</pre>
+<pre>	if ("spook" in cmdstr) {
+	...
+	...
+	}
+or
+	if (cmdstr == "spook") {
+	...
+	...
+	}
+</pre>
+<pre>where the first will activate even if the cmdstr is "nospook", and the
+second only if cmdstr equals the word "spook" to the letter, the
+following construct will activate as long as the contents
+of cmdstr doesn't conflict with cmd;
+</pre>
+<pre>	if (command("spook")) {
+	...
+	...
+	}
+</pre>
+<pre>ie, it will receive the same kind of treatment as a 'regular' command.
+That means that you provide ease of use to the user (allowing shorthand
+notation), while securing that you're doing what the user wants.
+<strong>CAVEAT</strong> Builder:
+If you use a string argument as cmd, be sure that
+there are no white-space in it, ie, that the argument does only
+consist of letters.
+</pre>
+<pre>Example:
+    command("spook");
+</pre>
+<pre>    is a valid string, while this construct;
+</pre>
+<pre>    command("spook him");
+</pre>
+<pre>    is NOT valid. The reason of that is that cmdstr only contains the
+    FIRST word of the input from the player, and thus the latter
+    construct could never evaluate to true. This should be evident
+    taking the above information into account, as "spook him" could
+    never equal "spook" (which would indeed be the text in cmdstr
+    if the player entered the string "spook him".)
+</pre>
+<p><br />
+<span id="bfdelstr"></span>
+</p>
+<pre><b>Function:</b>  <i>integer delstr( filename&#160;: string )&#160;;</i>
+</pre>
+<pre>  <b>filename</b>
+         The name of the String file to be deleted
+  <b>Return</b>
+         Returns an integer TRUE if deleted FALSE if not
+</pre>
+<pre>The delstr is used to delete files that are used with the 'loadstr' and
+'savestr'       functions.  The delstr function will only delete files that
+each individual Zone has access to which is set up in the Zonelist file in the
+VME etc directory.
+<b>Example:</b>
+<i>
+---~---~---~---~---~---~---~---~---
+</i></pre><i><pre>dilbegin news|del ("arg&#160;: string /*filename to be deleted);
+var
+        ret:integer;/*to hold the return value if deleted or not*/
+code
+{
+ret:= delstr("news.txt");
+if (!ret)
+        {
+        log ("File not deleted.");
+        quit;
+        }
+</pre></i><i><pre>sendtext ("News file deleted[&amp;]n",self);
+quit;/*dil delete routine done
+}
+dilend
+</pre></i><i><p><br />
+</p></i><i><pre>---~---~---~---~---~---~---~---~---
+</pre></i><i></i><pre><i></i>
+<b>See Also</b> <i>
+<a href="#bfloadstr">Load String file</a> and
+<a href="#bfsavestr">Save String file</a></i>
+</pre>
+<p><br />
+<span id="bfdelunit"></span>
+</p>
+<pre><b>Function:</b>  <i>integer delunit( filename&#160;: string )&#160;;</i>
+</pre>
+<pre>  <b>filename</b>
+         The name of the Unit file to be deleted.
+  <b>Return</b>
+         Returns an integer TRUE if deleted FALSE if not delunit is used to delete files that are used with the 'Restore' and 'store' functions.
+</pre>
+<pre><b>Example:</b>
+<i>
+---~---~---~---~---~---~---~---~---
+</i></pre><i><pre>dilbegin chest_del ("arg&#160;: string /*filename to be deleted*/);
+var
+        ret:integer;/*to hold the return value if deleted or not*/
+code
+{
+ret:= delstr("chest.file");
+if (!ret)
+        {
+        log ("File not deleted.");
+        quit;
+        }
+</pre></i><i><pre>sendtext("Chest file deleted[&amp;]n",self);
+quit;/*dil delete routine done
+}
+dilend
+</pre></i><i><pre>---~---~---~---~---~---~---~---~---
+</pre></i><i></i><pre><i></i>
+<b>See Also</b>
+<a href="#bfrestore">Restore a Unit from a Unit file</a> and
+<a href="#bpstore">Store Units to a Unit file</a>.
+</pre>
+<p><br />
+</p>
+<pre>---~---~---~---~---~---~---~---~---
+</pre>
+<p><br />
+<span id="bfdd"></span>
+</p>
+<pre>integer dildestroy( s&#160;: string, u&#160;: unitptr )
+   s&#160;: name of dil template to delete.
+   u&#160;: unit to remove program from.
+   return: Whether a program using a template with same name as in 's'
+           attached to unit 'u' was deleted.
+</pre>
+<pre>---~---~---~---~---~---~---~---~---
+</pre>
+<p><br />
+<span id="bfdf"></span>
+</p>
+<pre>integer dilfind( s&#160;: string, u&#160;: unitptr )
+   s&#160;: name of dil template to find.
+   u&#160;: unit to find program in.
+   return: Whether a program using a template with same name as in 's'
+           attached to unit 'u' was found.
+</pre>
+<pre>---~---~---~---~---~---~---~---~---
+</pre>
+<p><br />
+<span id="bfitoa"></span>
+</p>
+<pre>string itoa ( i&#160;: integer )
+   i&#160;: A number.
+   return: A string with the number.
+   Example: s&#160;:= itoa(42);
+</pre>
+<pre>---~---~---~---~---~---~---~---~---
+</pre>
+<p><br />
+<span id="bfisaff"></span>
+</p>
+<pre>integer isaff ( u&#160;: unitptr , i&#160;: integer )
+   u&#160;: A unit to be examined.
+   i&#160;: An id of an affect, see ID_* in values.h and/or vme.h
+   return: TRUE, if unit 'u' is affected by affect id 'i'
+</pre>
+<p><br />
+<span id="bfislight"></span>
+</p>
+<pre><b>Function:  </b><i>integer islight ( u&#160;: unitptr )</i>
+</pre>
+<pre>  <b>u</b>
+         Unit that you are checking
+  <b>returns</b>
+         <i>TRUE' if item is a light, 'FALSE' if it is notway to small', 'to small', 'way to large', 'to large', or null if fits</i>
+</pre>
+<pre>Simply checks the item to see if it is a light.
+</pre>
+<p><br />
+<span id="bfisplayer"></span>
+</p>
+<pre><b>Function:</b>  <i>integer isplayer( pcname&#160;: string )&#160;;</i>
+</pre>
+<pre>  <b>pcname</b>
+         the name of the player being checked
+  <b>Return</b>
+         Returns an integer TRUE if pcname is a player FALSE if not
+</pre>
+<pre>This function is used to find out if a string you pass to it is a player or not.
+This can be used and is used to find out if a player is truly a player that an
+Administrator is deleting with out having that player on line.
+<b>Example:</b>
+<i>
+---~---~---~---~---~---~---~---~---
+</i></pre><i><pre>if (not isplayer(arg))
+        {
+        sendtext (arg+" is not a character.&amp;n",self);
+        quit;
+        }
+</pre></i><i><p><br />
+</p></i><i><pre>---~---~---~---~---~---~---~---~---
+</pre></i><i></i><pre><i></i>
+</pre>
+<p><br />
+</p>
+<pre>---~---~---~---~---~---~---~---~---
+</pre>
+<p><br />
+<span id="bfisset"></span>
+</p>
+<pre>integer isset ( i&#160;: integer , bit&#160;: integer )
+   i&#160;: An integer to examine.
+   bit&#160;: A set of bits to match.
+   return: TRUE, if bits in 'bit' is set in 'i'.
+   Example: if (isset(self.manipulate, MANIPULATE_TAKE)) ...
+</pre>
+<pre>---~---~---~---~---~---~---~---~---
+</pre>
+<p><br />
+<span id="bfpaychk"></span>
+</p>
+<pre>integer paycheck( u1&#160;: unitptr, u2:unitptr)
+   u1&#160;: unit to check against
+   u2&#160;: player to check access for
+   return: TRUE if the player u2 has pay access to the location
+	in which the unit u1 is located. FALSE if the player does not
+	have access. Using non-players as u2 will return TRUE. The
+	function checks if the player has pay-access (if needed) to
+	the zone in which u1 is located.
+</pre>
+<pre>---~---~---~---~---~---~---~---~---
+</pre>
+<p><br />
+<span id="bffindu"></span>
+</p>
+<pre>unitptr findunit ( u&#160;: unitptr , s&#160;: string , i&#160;: integer , l&#160;: unitptr )
+     u&#160;: The unit the local environment is relative to.
+     s&#160;: A string with name of the unit to find.
+     i&#160;: The environment, where to look for it, see FIND_UNIT_*
+         in values.h and/or vme.h.
+     l&#160;: An optional list of units to search.
+ return: If the unit is found, the function returns that unit.
+          Returns null if nothing found.
+</pre>
+<pre>  The first argument is typically the char that's looking for something,
+  i.e. if Mary needs a spoon to stir the pot, she'll be the first argument.
+</pre>
+<pre>  The second argument is what you're looking for, represented by a string.
+  In the above mentioned example, that'd be "spoon".
+</pre>
+<pre>  For the second or third argument, you have a choice, as you'll only need to
+  use one of them, and let the other be 0 or null.  For instance, if you have
+  a pointer to Mary's kitchen utensil pot, you can use the line:
+</pre>
+<pre>     findunit(mary, "spoon", 0, pot);
+</pre>
+<pre>  Or you can just let her look around for it with:
+</pre>
+<pre>     findunit(mary, "spoon", FIND_UNIT_INVEN or FIND_UNIT_SURRO, null);
+</pre>
+<pre>  You can use all the FIND_UNIT_ values defined in values.h and/or vme.h, if you
+  want to look for something for example within the zone (FIND_UNIT_ZONE), the
+  entire world (FIND_UNIT_WORLD) (you rarely need to do that, it's mainly for
+  tell etc.), or just the inventory or equipment of the char in question
+  (FIND_UNIT_INVEN and FIND_UNIT_EQUIP).  Finally, as in the example above,
+  you can look in the room of the char (FIND_UNIT_SURRO).
+</pre>
+<pre>  Using FIND_UNIT_PAY or FIND_UNIT_NOPAY in this function will be ignored.
+</pre>
+<pre>The flags for findunit, intuitively:
+</pre>
+<p><br />
+</p>
+<pre>FIND_UNIT_EQUIP:
+  The objects you will see with `equipment'
+  Assumes first argument to findunit is a char.
+</pre>
+<p><br />
+</p>
+<pre>FIND_UNIT_INVEN:
+  The objects you will see with `inventory' or `look in bag'
+</pre>
+<p><br />
+</p>
+<pre>FIND_UNIT_SURRO:
+  The objects you can see, and get with `get',
+  or the characters you can `poke'&#160;:-)
+</pre>
+<p><br />
+</p>
+<pre>FIND_UNIT_ZONE:
+  As FIND_UNIT_WORLD, only more local.
+</pre>
+<p><br />
+</p>
+<pre>FIND_UNIT_WORLD:
+  Any object in the entire world.  Does NOT start looking close to the
+  object of findunit's first argument, but rather somewhat randomly.
+</pre>
+<p><br />
+</p>
+<pre>On top of these, the following (new) values are defined:
+</pre>
+<p><br />
+</p>
+<pre>FIND_UNIT_IN_ME:
+  Anything inside of the object of the first argument.
+</pre>
+<p><br />
+</p>
+<pre>FIND_UNIT_HERE:
+  Anything `here', i.e. in object or around it (same as IN_ME + SURRO)
+</pre>
+<p><br />
+</p>
+<pre>FIND_UNIT_GLOBAL:
+  ANYTHING, starting close to object and working out.
+</pre>
+<p><br />
+</p><p><br />
+</p>
+<pre>---~---~---~---~---~---~---~---~---
+</pre>
+<p><br />
+<span id="bffindru"></span>
+</p>
+<pre>unitptr findrndunit( u&#160;: unitptr, sv&#160;: integer, uf&#160;: integer)
+   Returns: A pointer to a random unit, or null
+   u  : The unit pointer which the search is relative to.
+   sv&#160;: The search-location, a value (not bit vector) of FIND_UNIT_XXX
+   uf&#160;: Bit vector. The unit flags which can match of UNIT_ST_XXX
+</pre>
+<pre>   Example: u&#160;:= findrndunit(self, FIND_UNIT_ZONE, UNIT_ST_PC|UNIT_ST_NPC);
+</pre>
+<pre>   This routine returns a random unit. Notice how the 'uf' lets you
+   specify exactly what unit types to look for. The 'sv' is not a
+   bit vector, although FIND_UNIT_XXX is usually used as such. If
+   you need to search multiple environments, then call the routine
+   once for each.
+</pre>
+<pre>   Using FIND_UNIT_PAY or FIND_UNIT_NOPAY in this function will
+   pick a random player which in addition to being in the search
+   environment also is registered as valid payer (or not). Asking
+   for a room would yield a random room registered to be accessible
+   for paying players only (or not). Asking for objects would
+   return no unit (null).
+</pre>
+<p><br />
+<span id="bffilesize"></span>
+</p>
+<pre><b>Function:</b>  <i>integer filesize ( filename :string);</i>
+</pre>
+<pre>  <b>file</b>
+         The file name you want to check
+  <b>return</b>
+         a file size in bites 0 if no file
+</pre>
+<p><br />
+</p><p><br />
+</p>
+<pre>This function does exactly what it says it does it checks a files size.
+</pre>
+<pre><b>Example DIL:</b>
+<i>
+---~---~---~---~---~---~---~---~---
+</i></pre><i><pre>dilbegin notebook ();
+code
+{
+        ns&#160;:= filesize (self.name+"notebook");
+        if ( ns &gt;500000)
+        {
+                sendtext ("Your notebook is full.&amp;n",self);
+                quit;
+        }
+        else if ( ns &gt; 250000)
+        {
+                sendtext ("Your notebook is more than half full.&amp;n",self);
+                quit;
+        }
+        else if (ns &gt;125000)
+        {
+                sendtext ("Your Notebook is only 1/4 full.&amp;n",self);
+                quit;
+        }
+        else if (ns &gt;0)
+        {
+                sendtext ("Your notebook is less than 1/4 full.&amp;n",self);
+                quit;
+        }
+        else
+        {
+                sendtext ("You don't have anything in your Notebook.&amp;n",self);
+                quit;
+        }
+</pre></i><i><pre>}
+dilend
+</pre></i><i><pre>---~---~---~---~---~---~---~---~---
+</pre></i><i></i><pre><i></i>
+The previous DIL example shows how you could use the 'filesize' instruction to
+check the size of a player stored notebook.
+</pre>
+<p><br />
+</p>
+<pre>---~---~---~---~---~---~---~---~---
+</pre>
+<p><br />
+<span id="bffindr"></span>
+</p>
+<pre>unitptr findroom ( s&#160;: string )
+   s&#160;: Symbolic name of room.
+   return: A pointer to the room, or null
+   Example: findroom("inn@udgaard")
+</pre>
+<pre>---~---~---~---~---~---~---~---~---
+</pre>
+<p><br />
+<span id="bffinds"></span>
+</p>
+<pre>unitptr findsymbolic ( s&#160;: string )
+   s&#160;: Symbolic name of the NPC or Object to find.
+   return: A pointer to an instance of the unit, or null.
+   Example: findsymbolic("bread@midgaard")
+</pre>
+<pre>   This routine supplements findroom and findunit. It comes in handy,if it is
+   important to get a correct reference to a NPC in the world.  If for example,
+   Mary needs to send a message to John the Lumberjack,  then she should NOT
+   use the findunit() since it may locate a different John - even a player!
+   If she instead locates him using findsymbolic("john@haon_dor") she will be
+   certain that it is in fact her husband, and not the player John Dow from
+   Norway.  It will NOT locate rooms, for the only reason that findroom is a
+   lot more efficient.
+</pre>
+<p><br />
+</p>
+<pre>unitptr findsymbolic ( u&#160;: unitptr, s&#160;: string, i&#160;: integer )
+   u&#160;: Search is relative to this unit.
+   s&#160;: Symbolic name of the NPC or Object to find.
+   i&#160;: FIND_UNIT_XXX bit vector of places to search.
+   return: A pointer to an instance of the unit, or null.
+   Example: findsymbolic(self, "bread@midgaard", FIND_UNIT_INVEN)
+</pre>
+<pre>   This routine supplements findroom, findunit and findsymbolic(#).  It comes in
+   handy, if it is important to get a correct reference to a unit somewhere
+   relative to 'u'.  If for example, Mary needs to check if she has her own
+   cooking pot, then she should NOT use the findunit since it may locate a
+   different pot, not belonging to Haon-Dor but to some other zone.  If she
+   instead locates it using findsymbolic(self, "pot@haon_dor", FIND_UNIT_IN_ME)
+   she would be certain that it is in fact her own cooking pot that she is
+   carrying around, and not some other pot from a Joe Blow's zone.
+</pre>
+<p><br />
+</p>
+<pre>---~---~---~---~---~---~---~---~---
+</pre>
+<pre>dilbegin zonelog (s:string);
+code
+{
+flog (self.zonidx+".log",s,"a");
+return;
+}
+dilend
+</pre>
+<pre>---~---~---~---~---~---~---~---~---
+</pre>
+<pre>
+
+The previous DIL function will work in any zone to log to a file with that zones
+ name each zone could use it to keep zone logs separate.
+</pre>
+<p><br />
+</p>
+<pre>---~---~---~---~---~---~---~---~---
+</pre>
+<p><br />
+<span id="bfgword"></span>
+</p>
+<pre>string getword ( var s&#160;: string )
+   s&#160;: A string with zero or more words separated by space.
+   return: The first word of the string.
+</pre>
+<pre>   NB: The argument string has the returned word removed.
+</pre>
+<pre>---~---~---~---~---~---~---~---~---
+</pre>
+<p><br />
+<span id="bfgwords"></span>
+</p>
+<pre>stringlist getwords ( var s&#160;: string )
+       s&#160;: A string with zero or more words separated by space.
+   return: A stringlist where each string was a word in 's'.
+</pre>
+<pre>---~---~---~---~---~---~---~---~---
+</pre>
+<p><br />
+<span id="bfghead"></span>
+</p>
+<pre>unitptr ghead ( )
+</pre>
+<pre>return the first unit in the global list which will be the last
+char to have logged on.
+</pre>
+<pre>---~---~---~---~---~---~---~---~---
+</pre>
+<p><br />
+<span id="bfsplit"></span>
+</p>
+<pre>stringlist split ( var s&#160;: string, var t&#160;: string)
+       s&#160;: A string with zero or more words separated by var t.
+   return: A stringlist where each string was a word in 's'
+           separated by string 't'.
+</pre>
+<pre>		   You can use '&amp;x' to split a string by line.  This is very usefull when reading in files with 'loadstr'.
+</pre>
+<p><br />
+<span id="bfleft"></span>
+</p>
+<pre><b>Function:</b>  <i>string left ( o&#160;: string, l&#160;: integer );</i>
+</pre>
+<pre>  <b>o</b>
+         the original string to be parsed
+  <b>l</b>
+         The amount of characters to parse out
+  <b>return</b>
+         the left portion of the string with length l
+</pre>
+<pre>This function parses the string passed to it and returns the number
+of characters defined in its second argument.
+</pre>
+<pre><b>Example:</b>  <i>"short"&#160;:= left ("shorten me",5);</i>
+<b>Example:</b>
+<i>
+---~---~---~---~---~---~---~---~---
+</i></pre><i><pre>dilbegin aware describe (arg:string);
+var
+        side:string;
+        oneword:stringlist;
+        location:string;
+        ln:integer;
+        args:stringlist;
+        temp:string;
+        i:integer;
+        x:extraptr;
+code
+{
+        if (self.type!=UNIT_ST_PC)
+                quit;
+        if (self.position &lt;POSITION_SLEEPING)
+        {
+        act ("Recover first and then you can describe your body parts.",
+        A_ALWAYS,self,null,null,TO_CHAR);
+                quit;
+        }
+</pre></i><i><pre>        args:=getwords(arg);
+        ln:=length(args);
+        if ((ln&lt;1) or (ln&gt;2))
+        {
+        sendtext ("No such location to describe.",self);
+        quit;
+        }
+        else if (ln&gt;1)
+        goto two_word;
+</pre></i><i><pre>        :one_word:
+</pre></i><i><pre>        if ((arg==left("help",length(arg))) or
+                (arg==""))
+                goto hlp_dscr;
+</pre></i><i><pre>        oneword&#160;:= {"arms","butt","ears","eyes","face","feet",
+		            "general","hair","hands","head","legs",
+					"mouth","neck","nose","nostrils","teeth",
+					"toes","tongue"};
+</pre></i><i><pre>        i&#160;:= 0;
+        ln&#160;:= length(args.[0]);
+        temp:="ERROR";
+        while (i&lt;18)
+        {
+                if (args.[0]==left(oneword.[i],ln))
+                {
+                        temp&#160;:= oneword.[i];
+                        break;
+                }
+                i&#160;:= i+1;
+        }
+</pre></i><i><pre>        if (temp=="ERROR")
+        {
+                sendtext ("No such location to describe.",self);
+                quit;
+        }
+</pre></i><i><pre>        goto describe;
+</pre></i><i><pre>        :two_word:
+</pre></i><i><pre>        oneword&#160;:= {"arm","leg","foot","hand","eye","ear"};
+        temp&#160;:= "ERROR";
+        ln&#160;:= length(args.[0]);
+        if (args.[0] == left("left",ln))
+                side:="left";
+        else if (args.[0] == left("right",ln))
+                side:="right";
+        else
+        {
+                sendtext ("No such location to describe.",self);
+                quit;
+        }
+</pre></i><i><pre>        i&#160;:= 0;
+        while (i&lt;6)
+        {
+                if (args.[1]==left(oneword.[i],ln))
+                {
+                        temp&#160;:= oneword.[i];
+                        break;
+                }
+                i&#160;:= i+1;
+        }
+</pre></i><i><pre>        if (temp=="ERROR")
+        {
+                sendtext ("No such location to describe.",self);
+                quit;
+        }
+</pre></i><i><pre>        temp&#160;:= side+" "+temp;
+</pre></i><i><pre>        :describe:
+        if (temp=="General")
+                location&#160;:= "";
+        else
+                location&#160;:= temp;
+</pre></i><i><pre>        x&#160;:= location in self.extra;
+        if (x!=null)
+          if (location=="")
+sendtext("your Current description for your body is:  &amp;n"+x.descr+"&amp;n",self);
+        else
+sendtext("your Current description for your "+location+"is:  &amp;n"+x.descr+"&amp;n",self);
+        if (location=="")
+sendtext ("Enter a text you would like others to see when they look at your body.&amp;n",self);
+        else
+sendtext ("Enter a text you would like others to see when they look at your "+location+".&amp;n",self);
+</pre></i><i><pre>        beginedit (self);
+        wait(SFB_EDIT,self==activator)&#160;;
+        temp&#160;:= textformat(argument);
+        oneword:={""};
+        subextra(self.extra,location);
+        addstring (oneword, location);
+        addextra (self.extra,oneword,temp);
+        sendtext ("Description added.&amp;n",self);
+        quit;
+</pre></i><i><pre>        :hlp_dscr:
+</pre></i><i><pre>        sendtext ("&amp;nCorrect usage of 'describe':&amp;n&amp;n",self);
+        sendtext ("describe &lt;position&gt;&amp;n&amp;n",self);
+        sendtext("&lt;position&gt; being one of the following:&amp;n&amp;n",self);
+        sendtext( "arms        butt        ears        eyes&amp;n"+
+                  "face        feet        General     hair&amp;n"+
+                  "hands       head        left arm    left leg&amp;n"+
+                  "left foot   left hand   left eye    left ear&amp;n"+
+                  "legs        mouth       neck        nose&amp;n"+
+                  "nostrils    right arm   right leg   right foot&amp;n"+
+                  "right hand  right eye   right ear   teeth&amp;n"+
+                  "toes        tongue&amp;n&amp;n",self);
+        sendtext ("Example:  &amp;n&amp;n",self);
+        sendtext ("describe left leg&amp;n",self);
+        quit;
+}
+dilend
+</pre></i><i><pre>---~---~---~---~---~---~---~---~---
+</pre></i><i></i><pre><i></i>
+</pre>
+<pre>---~---~---~---~---~---~---~---~---
+</pre>
+<p><br />
+<span id="bflen"></span>
+</p>
+<pre>integer length ( a&#160;: string or stringlist )
+       a&#160;: a string or stringlist to examine.
+   return: The length of the string in characters, or the number
+           of strings in a list.
+</pre>
+<pre>---~---~---~---~---~---~---~---~---
+</pre>
+<p><br />
+<span id="bfload"></span>
+</p>
+<pre>unitptr load ( s&#160;: string )
+   s&#160;: Symbolic name of unit.
+   return: A pointer to the unit, or null
+   Example: load("garlic@midgaard")
+   The loaded unit is automatically placed inside the object
+   which loaded it.  Use for example the link command to move
+   it into other units.
+</pre>
+<p><br />
+<span id="bfloadstr"></span>
+</p>
+<pre><b>Function:</b>
+<i>integer loadstr( filename&#160;: string , buff&#160;: string );</i>
+</pre>
+<pre>  <b>filename</b>
+         The name of the string file to be loaded
+  <b>buff</b>
+         The string that you wish to read the file contents into
+  <b>Return</b>
+         <i>FILE_LOADED, FILE_NOT_FOUND, FILE_OUT_OF_MEMORY,or FILE_TO_LARGE</i>
+</pre>
+<pre>Loadstr is used to load strings from disk that were saved either by savestr
+or any text editor.
+The 'loadstr' is perfect for operations such as
+on-line edited newspaper, a lottery where the tickets are sold to players,
+creating smarter NPC's that can remember through reboots who they are hunting,
+Dil based teachers, message boards, mail system, news command., zone or
+room based help,  competition boards, and much much more.
+<b>Disk access is always slow</b>.
+attempt to keep file sizes to a minimum for quick loading.  Otherwise you
+might cause serious delays on the server.
+<b>Example:</b>
+<i>
+---~---~---~---~---~---~---~---~---
+</i></pre><i><pre>dilbegin news_load ();
+var
+        ret:integer;/*to hold the return value if loaded or not*/
+        buff:string;/*to hold the loaded string*/
+code
+{
+ret:= loadstr("news.txt",buff);
+if (!ret)
+        {
+        log ("File not read.");
+        quit;
+        }
+</pre></i><i><pre>sendtext(buff+"[&amp;]n",self);
+quit;/*dil load routine done destroy self.*/
+}
+dilend
+</pre></i><i><pre>---~---~---~---~---~---~---~---~---
+</pre></i><i></i><pre><i></i>
+<b>See Also</b> <i>
+<a href="#bfdelstr">Delete a String file</a> and
+<a href="#bfsavestr">Save String file</a></i>
+</pre>
+<pre>---~---~---~---~---~---~---~---~---
+</pre>
+<p><br />
+<span id="bforoll"></span>
+</p>
+<pre>integer openroll( dice&#160;: integer , end&#160;: integer )
+   dice&#160;: The size of the dice being rolled.
+   end  : The margin for the open-ended roll.
+   return: A random integer in approximately +/- 2^31 in worst case.
+   Example: i&#160;:= openroll(100,5); The "100" roll continues on values
+            96 - 100 and on values 1 - 5.
+</pre>
+<pre>---~---~---~---~---~---~---~---~---
+</pre>
+<p><br />
+<span id="bfpathto"></span>
+</p>
+<pre>integer pathto( from&#160;: unitptr, to&#160;: unitptr )
+   from   : The unit which the path is taken from
+   to     : The unit which the path is taken to
+   returns: DIR_XXX from values.h and/or vme.h.
+   Example: i&#160;:= pathto(self, findroom("inn@midgaard"));
+</pre>
+<pre>---~---~---~---~---~---~---~---~---
+</pre>
+<p><br />
+<span id="bppagestring"></span>
+</p>
+<pre>pathto(buff&#160;: string, u&#160;: unitptr )
+   buff   : The string that is to be paged to the player.
+	 u			: The unitptr the buff is to be paged for.
+   returns: nothing
+	 example:
+	 pagestring (buff,self);
+	 would format the buff string to the player so the buff text doesn't scroll
+	 off the screen until after the player presses enter.
+</pre>
+<p><br />
+<span id="bfright"></span>
+</p>
+<pre><b>Function:</b>  <i>string right ( o&#160;: string, r&#160;: integer );</i>
+</pre>
+<pre>  <b>o</b>
+         the original string to be parsed
+  <b>r</b>
+         The amount of characters to parse out
+  <b>return</b>
+         the right portion of the string with length r
+</pre>
+<pre>This function parses the string passed to it and returns the number of characters
+from the right defined in its second argument.
+<b>Example:</b>  <i>"Easy"&#160;:= right ("This is Easy",4);</i>
+</pre>
+<pre>---~---~---~---~---~---~---~---~---
+</pre>
+<p><br />
+<span id="bfrnd"></span>
+</p>
+<pre>integer rnd ( i1&#160;: integer , i2&#160;: integer )
+   i1&#160;: Start of range.
+   i2&#160;: End of range.
+   return: A random integer in an interval from 'i1' to 'i2'.
+   Example: i&#160;:= rnd(1,10);
+</pre>
+<p><br />
+<span id="biproc"></span>
+</p>
+ <h3><span class="mw-headline" id="Built-In_Procedures:">Built-In Procedures:</span></h3>
+<pre>    DIL features some built-in procedures that allows you increased control over
+  in-game data structures and event handling. Once such procedure (used above)is
+  'exec()'. The inline procedures are used as any other procedure by typing its
+  name, followed by a list of argument expression enclosed in parentheses. The
+  return types of the expressions used for built-in procedure calls are checked
+  by the compiler.
+</pre>
+<pre>    DIL also lets you call templates defined in the current or other zones.  The
+  naming of templates follows the normal naming convention for zone, using the
+  'name@zone' as a symbolic name for a procedure.  Before being able to use
+  external procedures, you must define their name and type in a separate
+  'external' section in the template.  The declaration in the 'external' section
+  should match the original declaration of the referenced program. You can define
+  the number and type of arguments the template take, by listing them inside the
+  declaration parenthesis (as well as in the original declaration of that template)
+  (see example below)
+</pre>
+<pre><b>Example:</b>
+</pre>
+<pre>
+
+   dilbegin bar(s:string);
+   code
+   {
+     exec("say "+s,self);
+     return;
+   }
+   dilend
+</pre>
+<pre>
+
+   dilbegin foo();
+   external
+     someproc@hades1();
+     bar(s:string);
+   code
+   {
+     someproc@hades1();
+     bar("Hello "+activator.name);
+     pause;
+   }
+   dilend
+</pre>
+<pre>    When the procedure is called, the argument expressions are calculated, and
+   passed to the template.  Built-in procedures, their arguments and function
+   are listed later.
+</pre>
+<pre>    The following are definitions and documentation for the built-in procedures
+   in DIL. The definitions are not definitions 'as such', but serve to distinguish
+   arguments in the documentation below.
+</pre>
+<p><br />
+</p>
+<pre>---~---~---~---~---~---~---~---~---
+</pre>
+<p><br />
+<span id="bpfol"></span>
+</p>
+<pre>follow( f&#160;: unitptr, m&#160;: unitptr )
+   f&#160;: The character to follow
+   m&#160;: The character to be followed
+</pre>
+<pre>   Unconditionally makes 'f' follow 'm', even if 'f' is mortally
+   wounded, sleeping, fighting or whatever.
+</pre>
+<p><br />
+<span id="bpflog"></span>
+</p>
+<pre><b>Function:</b>  <i>flog (filename&#160;: string,  s&#160;: string, wa&#160;: string );</i>
+</pre>
+<pre>  <b>filename</b>
+         The Filename of the file to appear in the log directory.
+  <b>s</b>
+         The string to be logged.
+  <b>wa</b>
+         Write or Append
+</pre>
+<pre>The 'flog' function allows you to split up your logs in the log directory
+so that you don't end up with everything in the main vme.log.
+<b>Note:</b>The append/write argument must be in lower case and can only be a
+'w' or a 'a' surrounded by '"'.  If the argument is a 'w' it will over write
+any log file by that name.  If the argument is 'a' it will append to the
+file by that name.
+<b>Example:</b>
+<i>
+</i></pre><i><pre>---~---~---~---~---~---~---~---~---
+</pre></i><i><pre>dilbegin zonelog (s:string);
+code
+{
+flog (self.zonidx+".log",s,"a");
+return;
+}
+dilend
+</pre></i><i><pre>---~---~---~---~---~---~---~---~---
+</pre></i><i></i><pre><i></i>
+The previous DIL function will work in any zone to log to a file with that
+zones name each zone could use it to keep zone logs separate.
+</pre>
+<p><br />
+</p>
+<pre>---~---~---~---~---~---~---~---~---
+</pre>
+<p><br />
+<span id="bplogcrime"></span>
+</p>
+<pre>logcrime( c&#160;: unitptr, v&#160;: unitptr, t&#160;: integer )
+   c&#160;: The criminal (main suspect)
+   v&#160;: The victim
+   t&#160;: The crime type (CRIME_XXX)
+</pre>
+<pre>      Registers a crime committed against 'v' by 'c'. Use the
+    CRIME_XXX values from values.h and/or vme.h as the 't' argument.
+    The logcrime routine automatically registers group members
+    of the criminal, etc. In stuff like steal, remember to make
+    the criminal visible if he fails his attempts.
+</pre>
+<pre>---~---~---~---~---~---~---~---~---
+</pre>
+<p><br />
+<span id="bpacc_mod"></span>
+</p>
+<pre>acc_modify( u&#160;: unitptr, i&#160;: integer )
+   u&#160;: A player
+   i&#160;: An amount in 1/100s, for example 100 would equal $1.00, and
+       -100 would equal -$1.00.
+</pre>
+<pre>      Access only allowed with 'root' access and all transactions are
+    registered in the specially encrypted account log file. Use with
+    great caution, and always test thoroughly before using.
+    Use without prior permission may cause deletion of god / zone.
+</pre>
+<p><br />
+<span id="bfstrdir"></span>
+</p>
+<pre><b>Function:</b>  <i>stringlist strdir( match&#160;: string )&#160;;</i>
+</pre>
+<pre>  <b>match</b>
+         The wild card file you want to match or '*' for all.
+  <b>return</b>
+         a Stringlist with all the filenames that match the 'match' argument.
+</pre>
+<pre>The 'match' argument uses the same wild cards as the Linux 'ls' command
+so the following will work.
+</pre>
+<pre>  <b>&amp;ast;</b>
+         Match any character or group of characters
+  <b>&amp;quest;</b>
+         Match one of any character
+  <b>[...]</b>
+         Match one of a set of characters
+</pre>
+<pre><b>Example:</b>
+<i>
+---~---~---~---~---~---~---~---~---
+</i></pre><i><pre>"corpse*" matches:  corpse.10938 corpse.whistler corpseofwhistler ...
+"corpse?" matches corpse1 corpses corpse5 ...
+"[abc]*" matches ability about cost back ...
+"[a-z]*" about zoo man father ...
+"start[nm]end" matches startnend startmend
+</pre></i><i><pre>---~---~---~---~---~---~---~---~---
+</pre></i><i></i><pre><i></i>
+<b>Example DIL:</b>
+<i>
+---~---~---~---~---~---~---~---~---
+</i></pre><i><pre>dilbegin wanted ();
+var
+        wantedlist:stringlist;
+        templist:stringlist;
+        i:integer;
+        ln:integer;
+code
+{
+</pre></i><i><pre>        wantedlist&#160;:= strdir ("dead*");
+</pre></i><i><pre>                i&#160;:= 0;
+                ln&#160;:= length (wantedlist);
+</pre></i><i><pre>        while (i &lt; ln )
+                {
+                templist&#160;:= split (wantedlist.[i],".");
+                sendtext (templist.[1]+" wanted dead!&amp;n",self);
+                i:=i+1;
+                }
+</pre></i><i><pre>quit;
+}
+dilend
+</pre></i><i><p><br />
+</p></i><i><pre>---~---~---~---~---~---~---~---~---
+</pre></i><i></i><pre><i></i>
+The previous DIL would be an example of a command to check the wanted dead
+players on the VME if you saved the files with the first word being
+'dead' and separated it with a '.' and the players name. For example if
+'whistler' was wanted dead  the file name would be 'dead.whistler'
+</pre>
+<p><br />
+<span id="bpsetpassword"></span>
+</p>
+<pre><b>Function:</b>  <i>set_password( u&#160;: unitptr, s&#160;: string )&#160;;</i>
+</pre>
+<pre>  <b>u</b>
+         the unit that you want to set the password of
+  <b>s</b>
+         the password you are using to set
+</pre>
+<pre>This function sets a unit password it only works on Players characters of corse.
+<b>Example:</b>
+<i>
+---~---~---~---~---~---~---~---~---
+</i></pre><i><pre>dilbegin aware do_password (arg:string);
+var
+        prmt:string;
+ firstpwd:string;
+</pre></i><i><pre> i:integer;
+ tlist:stringlist;
+</pre></i><i><pre>code
+{
+</pre></i><i><pre>if(self.type&#160;!= UNIT_ST_PC) quit;
+arg:="";
+prmt:=self.prompt;
+self.prompt:="Enter new password:  ";
+wait (SFB_CMD,self==activator);
+block;
+tlist:=getwords (excmdstr);
+if (length(tlist)&gt;1){
+sendtext ("Password must be only one word.  Try again.&amp;n",self);
+self.prompt:=prmt;
+quit;
+}
+if (length(excmdstr)&lt;5){
+        sendtext ("Password to short. Password must be 5 characters or longer.\\
+		Try again.&amp;n",self);
+        self.prompt:=prmt;
+        quit;
+        }
+</pre></i><i><pre>if (length(excmdstr)&gt;16){
+        sendtext ("Password to long. Try again.&amp;n",self);
+        self.prompt:=prmt;
+        quit;
+        }
+</pre></i><i><pre>        firstpwd:=excmdstr;
+        self.prompt:="Enter password again:  ";
+</pre></i><i><pre>wait (SFB_CMD,self==activator);
+block;
+if (excmdstr!=firstpwd){
+sendtext ("Passwords do not match try again.&amp;n",self);
+self.prompt:=prmt;
+quit;
+}
+set_password(self,excmdstr);
+sendtext("Changed your Password to '"+excmdstr+"' Please write it down!&amp;n",self);
+self.prompt:=prmt;
+</pre></i><i><pre>quit;
+}
+dilend
+</pre></i><i><p><br />
+</p><p><br />
+</p></i><i><pre>---~---~---~---~---~---~---~---~---
+</pre></i><i></i><pre><i></i>
+</pre>
+<p><br />
+<span id="bpstore"></span>
+</p>
+<pre><b>Function:</b>  <i>store( u&#160;: unitptr , filename&#160;: string , container&#160;: integer );</i>
+</pre>
+<pre>  <b>u</b>
+         The Unit that has the contents to be stored or is to be stored
+  <b>filename</b>
+         The name of the file you want to store the Units to
+  <b>container</b>
+         Do you want to save the container 'TRUE' for yes, 'False' for no
+</pre>
+<p><br />
+</p>
+<pre>Store saves a copy of a unit or units.  If the container value is 'TRUE'
+everything inside  including the container itself will be saved. If the container
+argument is 'FALSE' only the contents of the object will be saved.  You will want
+to use the 'TRUE' value when saving something like a Clan chest that has items
+inside to store and has extras on the chest that you also wish to keep.  The
+'FALSE' value for container would be good for temporary storage of PC inventory
+or for storing room contents.
+</pre>
+<p><br />
+</p>
+<pre>The 'store' and 'restore' are perfect for operations such as
+mud mailing objects from player to player, storage devices for players that will
+keep inventory through a reboot.  Even the ability to save a players inventory
+while they fight in an arena and restore it to them undamaged when finished.
+Finally it could be used to save a donation room through reboots since it can be
+used on a room to store the contents of a room any NPC or objects in the room
+would be saved through reboot.
+</pre>
+<p><br />
+</p>
+<pre><b>Disk access is always slow</b>.
+If you use store on a continues basis, it is essential that you do so ONLY if it
+is needed and even then, only at amply spaced intervals.  Otherwise you might
+cause serious delays on the server.  Remember that items saved in player's
+inventories are automatically saved in their instance.
+<b>Example 1:</b>
+<i>
+---~---~---~---~---~---~---~---~---
+</i></pre><i><pre>dilbegin save_contents ();
+code
+{
+</pre></i><i><pre>:start:
+wait (SFB_CMD,command ("store")); wait for the store command*/
+block;
+store("chest."+self.zoneidx,self,FALSE);/*store everything inside self.*/
+goto start;
+}
+dilend
+</pre></i><i><pre>---~---~---~---~---~---~---~---~---
+</pre></i><i></i><pre><i></i>
+<b>Example 2:</b>
+<i>
+</i></pre><i><p><br />
+</p></i><i><pre>dilbegin save_container_n_contents ();
+code
+{
+</pre></i><i><pre>:start:
+wait (SFB_CMD,command ("store")); wait for the store command*/
+block;
+store("chest."+self.zoneidx,self,TRUE);/*store everything inside self and self.*/
+goto start;
+}
+dilend
+</pre></i><i><pre>---~---~---~---~---~---~---~---~---
+</pre></i><i></i><pre><i></i>
+<b>See Also</b>
+<a href="#bfrestore">Store a Unit to a Unit file</a> and
+<a href="#bfdelunit">Delete a Unit file</a>.
+</pre>
+<pre>---~---~---~---~---~---~---~---~---
+</pre>
+<p><br />
+<span id="bpp_u"></span>
+</p>
+<pre>position_update ( u&#160;: unitptr )
+   u&#160;: A pointer to a player or a monster. The character will be
+       updated and perhaps killed, incapacitated, mortally
+       wounded, revived, etc. depending on current hitpoints.
+       Useful when tampering with the 'hp' field. Example:
+</pre>
+<pre>       pc.hp&#160;:= pc.hp - 100;
+       position_update(pc);
+</pre>
+<p><br />
+<span id="bpsend_done"></span>
+</p>
+<pre><b>Function:</b>
+send_done( c&#160;: string, a :unitptr, m&#160;: unitptr, t :unitptr, p&#160;: integer, arg&#160;: string, o&#160;: unitptr);
+</pre>
+<pre>  <b>c</b>
+         the command string that is sending the message
+  <b>a</b>
+         the unitptr (activator) that activated the message
+  <b>m</b>
+         the unitptr (medium) that the Dil is acting through
+  <b>t</b>
+         the unitptr (target) the Dil is acting on
+  <b>p</b>
+         the power of the message
+  <b>arg</b>
+         the argument sent with the message
+  <b>o</b>
+         the unitptr (other) you also want the message to go to
+</pre>
+<p><br />
+</p>
+<pre>  This sends the 'SFB_DONE' message to any dils that are waiting for it in the
+  surrounding area and to the other pointer if not null.  The following is just
+  one example you can find many more in <b>commands.zon</b>
+</pre>
+<pre><b>Example:</b>
+<i>
+---~---~---~---~---~---~---~---~---
+</i></pre><i><pre>dilbegin do_read (arg:string);
+var
+brdname:string;
+        i:integer;
+        u:unitptr;
+        x:extraptr;
+        ln:integer;
+        temp:string;
+        templist:stringlist;
+        buff:string;
+        f_name:string;
+        act_str:string;
+code
+{
+i:=atoi (arg);
+if (i&lt;0)
+        {
+        exec ("look "+arg,self);
+        goto read_quit;
+        }
+</pre></i><i><pre>if (itoa (i)!=arg)
+        {
+        exec ("look "+arg,self);
+        goto read_quit;
+        }
+</pre></i><i><pre>u:=self.outside.inside;
+while (u!=null)
+        {
+        if ((u.type==UNIT_ST_OBJ) and (u.objecttype==ITEM_BOARD))
+                break;
+        u:=u.next;
+        }
+</pre></i><i><pre>if (u==null)
+        {
+        act ("You do not see that here.",A_ALWAYS,self,null,null,TO_CHAR);
+        quit;
+        }
+</pre></i><i><pre>                if (u.extra.["$BOARD_L_RES"].descr!="")
+                {
+                act_str:=u.extra.["$BOARD_L_RES"].descr(self,u);
+                if (act_str!="")
+                {
+        act(act_str,
+                        A_ALWAYS,self,null,null,TO_CHAR);
+                quit;
+                }
+                }
+</pre></i><i><pre>brdname:=u.names.[length (u.names)-1];
+i:=loadstr (brdname+".idx",temp);
+if (i&lt;=0)
+        {
+        act ("But the board is empty!",
+                A_ALWAYS,self,null,null,TO_CHAR);
+        goto read_quit;
+        }
+</pre></i><i><pre>templist:=split(temp,"&amp;x");
+ln:=length (templist);
+x:="$BOARD_MAX" in self.extra;
+if ((atoi(arg)&gt;atoi(x.descr)) or
+(atoi(arg)&gt;ln))
+        {
+        act("That message exists only within the boundaries of your mind.",
+                A_ALWAYS,self,null,null,TO_CHAR);
+        goto read_quit;
+        }
+</pre></i><i><pre>i:=atoi(arg);
+temp:=templist.[i-1];
+f_name:=getword(temp);
+i:=loadstr (brdname+"."+f_name,buff);
+if (i==0)
+        {
+        sendtext("You have to let the poster finish the post before reading it.",self);
+        quit;
+        }
+if (i&lt;1)
+        {
+        log("05: Error when loading board info.");
+        act ("This board is not working report to an Administrator",
+                A_ALWAYS,self,null,null,TO_CHAR);
+                quit;
+                }
+</pre></i><i><pre>templist:=split(f_name,".");
+if (length(templist)&lt;2)
+        act ("Message "+arg+":  "+temp,
+                A_ALWAYS,self,null,null,TO_CHAR);
+else
+        act ("Message "+arg+":  Re:  "+temp,
+                A_ALWAYS,self,null,null,TO_CHAR);
+</pre></i><i><pre>pagestring(buff,self);
+</pre></i><i><pre>:read_quit:
+ send_done("read",self,null,u,0,arg,null);
+quit;
+}
+dilend
+</pre></i><i><pre>---~---~---~---~---~---~---~---~---
+</pre></i><i></i><pre><i></i>
+</pre>
+<p><br />
+<span id="bfsend_pre"></span>
+</p>
+<pre><b>Function:</b>send_pre( c&#160;: string, a :unitptr, m&#160;: unitptr, t :unitptr, p&#160;: integer, arg&#160;: string, o&#160;: unitptr);
+</pre>
+<pre>  <b>c</b>
+         the command string that is sending the message
+  <b>a</b>
+         the unitptr (activator) that activated the message
+  <b>m</b>
+         the unitptr (medium) that the Dil is acting through
+  <b>t</b>
+         the unitptr (target) the Dil is acting on
+  <b>p</b>
+         the power of the message
+  <b>arg</b>
+         the argument sent with the message
+  <b>o</b>
+         the unitptr (other) you also want the message to go to
+</pre>
+<p><br />
+</p>
+<pre>New Function send_pre() takes same arguments as send_done but returns either
+ SFR_SHARE or SFR_BLOCK.
+If the command is blocked by another special or dil, then SFB_BLOCK will be returned,
+ and you should quit your dil.
+<b>Example:</b>
+<i>
+---~---~---~---~---~---~---~---~---
+</i></pre><i><pre>dilbegin cmdtst(arg&#160;: string);
+var
+  i&#160;: integer;
+code
+{
+   i:=send_pre("cmdtest",self,null,null,0,argument,null);
+</pre></i><i><pre>if (i == SFR_BLOCK)
+  quit;
+</pre></i><i><pre>          sendtext ("No one blocked me!&amp;n",self);
+          quit;
+          }
+          dilend
+</pre></i><i><p><br />
+</p></i><i><pre>dilbegin pretest();
+code
+{
+   :loop:
+   wait(SFB_PRE, command("cmdtest"));
+   block;
+        act("hahahaha I blocked your cmdtest command",
+       A_SOMEONE, activator, medium, null, TO_ALL);
+        goto loop;
+}
+dilend
+</pre></i><i><pre>---~---~---~---~---~---~---~---~---
+</pre></i><i></i><pre><i></i>
+</pre>
+<p><br />
+</p>
+<pre>---~---~---~---~---~---~---~---~---
+</pre>
+<p><br />
+<span id="bpset"></span>
+</p>
+<pre>set ( var i&#160;: integer , bit&#160;: integer )
+   i&#160;: Integer variable to alter.
+   bit&#160;: Bits to set in integer variable.
+   result: Sets bits in 'i'
+</pre>
+<pre>---~---~---~---~---~---~---~---~---
+</pre>
+<p><br />
+<span id="bpunset"></span>
+</p>
+<pre>unset ( var i&#160;: integer , bit&#160;: integer )
+   i&#160;: Integer variable to alter.
+   bit&#160;: Bits to unset in integer variable.
+   result: unset bits in 'i'.
+</pre>
+<p><br />
+<span id="bpaddcolor"></span>
+</p>
+<pre><b>Function:  </b><i>addcolor (ch&#160;: unitptr, ks&#160;: string, cstr&#160;: string )&#160;;</i>
+</pre>
+<pre>  <b>ch</b>
+         character you are adding the color to
+  <b>ks</b>
+         key string for the color
+  <b>cstr</b>
+         color string
+</pre>
+<pre>This function allows your Dils to create and add their own personal colors to a players
+color list.  That way you can actually make an act in a color that the player chooses or
+you yourself choose.
+<b>Function:  </b><i>addcolor(pc, "clan_who","&amp;c+w&amp;bn");</i>
+</pre>
+<p><br />
+<span id="bpdelcolor"></span>
+</p>
+<pre><b>Function:  </b><i>delcolor (ch&#160;: unitptr, ks&#160;: string)&#160;;</i>
+</pre>
+<pre>  <b>ch</b>
+         character you are deleting the color from
+  <b>ks</b>
+         key string for the color
+</pre>
+<pre>This function is used to delete any colors from a players personal color list.
+<b>Function:  </b><i>delcolor(pc, "clan_who");</i>
+</pre>
+<p><br />
+<span id="bfgcolor"></span>
+</p>
+<pre><b>Function:  </b><i> string getcolor (ch&#160;: unitptr, ks&#160;: string)&#160;;</i>
+</pre>
+<pre>  <b>ch</b>
+         character you are deleting the color from
+  <b>ks</b>
+         key string for the color
+  <b>returns</b>
+         returns the color in a string
+</pre>
+<pre>This function returns what color a player has for a key in the players list.
+<b>Function:  </b><i>string&#160;:= getcolor(pc, "clan_who");</i>
+</pre>
+<p><br />
+<span id="bpchangecolor"></span>
+</p>
+<pre><b>Function:  </b><i>changecolor (ch&#160;: unitptr, ks&#160;: string, cstr&#160;: string )&#160;;</i>
+</pre>
+<pre>  <b>ch</b>
+         character you are changing the color on
+  <b>ks</b>
+         key string for the color
+  <b>cstr</b>
+         color string
+</pre>
+<pre>This will change a color in a players personal list.
+<b>Function:  </b><i>changecolor(pc, "clan_who","&amp;c+w&amp;bn");</i>
+</pre>
+<p><br />
+<span id="bpgamestate"></span>
+</p>
+<pre><b>Function:  </b><i>  gamestate( u&#160;: unitptr, gs&#160;: integer ); </i>
+Change the gamestate of a unitptr, uses the GS_ defines from the
+<b>vme.h</b>. This is used on the log on menu of the VME 2.0 release. Which is
+shown here as an example but it can also be used in a command.  When used it
+removes the char from playing so be aware that players could use this to hide
+if you run a player killing style mud.
+<b>Example:</b>
+<i>
+---~---~---~---~---~---~---~---~---
+</i></pre><i><pre>dilbegin informer();
+var
+tgt&#160;: unitptr;
+code
+{
+heartbeat&#160;:= PULSE_SEC;
+</pre></i><i><pre>tgt&#160;:= ghead();
+</pre></i><i><pre>while(tgt.type == UNIT_ST_PC)
+{
+</pre></i><i><pre> if((isset(tgt.pcflags,PC_INFORM)) and (tgt&#160;!= self))
+ {
+     if(visible(tgt,self))
+        {
+        if(self.outside == tgt.outside)
+        sendtext(self.name+" has arrived.&amp;n", tgt);
+     else
+        sendtext(self.name+" has entered the world.&amp;n", tgt);
+        }
+ }
+</pre></i><i><pre>tgt&#160;:= tgt.gnext;
+}
+</pre></i><i><pre>return;
+}
+dilend
+</pre></i><i><pre>dilbegin aware on_connect();
+external
+        informer();
+        login_modify(tgt&#160;: unitptr);
+</pre></i><i><pre>var
+  wizlvl&#160;: integer;
+        i:integer;
+     err&#160;: integer;
+    motd&#160;: string;
+ welcome&#160;: string;
+ goodbye&#160;: string;
+code
+{
+heartbeat&#160;:= PULSE_SEC;
+</pre></i><i><pre>if(dilfind("do_quit@commands",self))
+        i&#160;:= dildestroy("do_quit@commands", self);
+</pre></i><i><pre>err&#160;:= loadstr("motd",motd);
+</pre></i><i><pre>if(err &gt; 0)
+{
+        motd&#160;:= textformat(motd);
+        sendtext(motd+"&amp;n&amp;n", self);
+</pre></i><i><pre>}
+</pre></i><i><pre>err&#160;:= loadstr("welcome",welcome);
+if(welcome)
+        welcome&#160;:= textformat(welcome);
+</pre></i><i><pre>if (self.level &lt; 200)
+{
+</pre></i><i><pre>login_modify(self);
+dilcopy ("clan_delete@clans",self);
+dilcopy ("clan_clear@clans",self);
+</pre></i><i><p><br />
+</p></i><i><pre>if(err &gt; 0)
+        sendtext("&amp;n"+welcome+"&amp;n&amp;n", self);
+  informer();
+  exec("look", self);
+  quit;
+}
+gamestate(self, GS_MENU);
+</pre></i><i><pre>:wiz_menu:
+sendtext("Welcome to Valhalla&amp;n&amp;n", self);
+sendtext("1) Enter Valhalla&amp;n", self);
+sendtext("W) Change Wizinv level&amp;n [&amp;c+g"+itoa(self.minv)+"&amp;[default]]&amp;n",self);
+sendtext("0) Exit Valhalla&amp;n&amp;n", self);
+sendtext("Make your choice: ", self);
+wait(SFB_CMD, TRUE);
+</pre></i><i><pre>if (command("1") )
+{
+  gamestate(self, GS_PLAY);
+  if(err &gt; 0)
+        sendtext("&amp;n"+welcome+"&amp;n&amp;n", self);
+  informer();
+  exec("look", self);
+  quit;
+} else if (command("0") ) {
+  err&#160;:= loadstr("goodbye",goodbye);
+  if(err &gt; 0)
+  {
+  goodbye&#160;:= textformat(goodbye);
+  sendtext(goodbye, self);
+  }
+  destroy(self);
+  quit;
+} else if (command("w") ) {
+  sendtext("Enter new WizInv Level: ", self);
+  wait(SFB_CMD, TRUE);
+  wizlvl&#160;:= atoi(cmdstr);
+  if (wizlvl &gt; self.level)
+    wizlvl&#160;:= self.level;
+  self.minv&#160;:= wizlvl;
+} else {
+  sendtext("Invalid Selection&amp;n&amp;n", self);
+  goto wiz_menu;
+}
+</pre></i><i><pre>}
+dilend
+</pre></i><i><pre>---~---~---~---~---~---~---~---~---
+</pre></i><i></i><pre><i></i>
+Look in <b>vme.h</b> for the possible values you can send to the menu
+function.
+</pre>
+<p><br />
+</p>
+<pre>---~---~---~---~---~---~---~---~---
+</pre>
+<p><br />
+<span id="bpaddex"></span>
+</p>
+<pre>addextra ( var e&#160;: extraptr, l&#160;: stringlist , s&#160;: string )
+   e&#160;: Extra description list to add element to.
+   l&#160;: Stringlist for the .names field.
+   s&#160;: String for the .descr field.
+   result: Adds an extra description to a list of extra descriptions.
+</pre>
+<pre><strong>CAVEAT</strong> builder: You cannot use an extraptr variable as the e
+argument, but you may continue to use the following form:
+</pre>
+<pre>   ...
+   ...
+   addextra (self.quests, "Bozo's Quest");
+   ...
+   ...
+</pre>
+<p>See also:
+</p>
+<pre> subextra
+</pre>
+<p><br />
+<span id="bpadds"></span>
+</p>
+<pre>addstring ( var l&#160;: stringlist, s&#160;: string )
+   l&#160;: Stringlist to add string to.
+   s&#160;: String to add.
+   result&#160;: Adds a string 's' to a stringlist 'l'.
+</pre>
+<pre>---~---~---~---~---~---~---~---~---
+</pre>
+<p><br />
+<span id="bpsubex"></span>
+</p>
+<pre>subextra ( var e&#160;: extraptr, s&#160;: string )
+   e&#160;: Extra description list to remove element from.
+   s&#160;: String matching .names field in element
+   result: Removes first extra description from list with matching name.
+</pre>
+<pre>&lt;emp&gt;CAVEAT&lt;/EMP&gt; builder: You cannot use an extraptr variable as the e
+argument, but you may continue to use the following form:
+</pre>
+<pre>   ...
+   ...
+   subextra (self.quests, "Bozo's Quest");
+   ...
+   ...
+</pre>
+<pre>---~---~---~---~---~---~---~---~---
+</pre>
+<p><br />
+<span id="bpsubs"></span>
+</p>
+<pre>substring ( var l&#160;: stringlist, s&#160;: string )
+   l&#160;: Stringlist to remove string from.
+   s&#160;: String to remove
+   result: Removes string 's' from stringlist 'l'.
+</pre>
+<p><br />
+<span id="bpstopfighting"></span>
+</p>
+<pre><b>Function:</b>  <i>stop_fighting( ch: unitptr, vict&#160;: unitptr )&#160;;</i>
+</pre>
+<pre>  <b>ch</b>
+         unitptr - person you are stoping the fighting for
+  <b>vict</b>
+         unitptr - person you are removing from the fighting or null for everyone
+</pre>
+<pre>This function can be used to cancel combat in a room or with two people.
+The following example copied to a player will stop any fight the player is in.
+<b>Example:</b>
+<i>
+---~---~---~---~---~---~---~---~---
+</i></pre><i><pre>dilbegin stop_combat();
+code
+{
+stop_fighting(self,null);
+quit;
+}
+dilend
+</pre></i><i><pre>---~---~---~---~---~---~---~---~---
+</pre></i><i></i><pre><i></i>
+</pre>
+<p><br />
+</p>
+<pre>---~---~---~---~---~---~---~---~---
+</pre>
+<p><br />
+<span id="bpsubaff"></span>
+</p>
+<pre>subaff ( u&#160;: unitptr, i&#160;: integer )
+   u&#160;: Unit remove affect from.
+   i&#160;: Affect id to remove, see ID_* in values.h and/or vme.h
+   result: Removes first affect at 'u' with matching id 'i'.
+</pre>
+<pre>---~---~---~---~---~---~---~---~---
+</pre>
+<p><br />
+<span id="bpaddaff"></span>
+</p>
+<pre>addaff ( u&#160;: unitptr, id&#160;: integer, tif_first&#160;: integer, tif_tick&#160;: integer,
+         tif_last&#160;: integer, apf&#160;: integer, )XXX
+   u  : Unit to add affect to.
+   id&#160;: Affect id to add, see ID_* in values.h and/or vme.h
+   result: Adds affect 'id' at 'u' with first, tick, and last TIF_XXX's
+</pre>
+<p><br />
+<span id="bpdest"></span>
+</p>
+<pre><b>Function:</b>  <i>destroy ( u&#160;: unitptr );</i>
+</pre>
+<pre>  <b>u</b>
+         :Unit to remove from game
+</pre>
+<pre>The destroy function works in two ways depending on the Unit being acted on.
+If the Unit being acted on is a PC the player is saved and ejected from the game.
+If the Unit being acted on is a NPC, or an Object. the purge function destroys
+the Unit.  Currently destroy will not destroy rooms.
+This is different from the old destroy function in that it removes the player
+out of the game instead of leaving the player in the menu.
+<b>Example</b>
+<i>
+---~---~---~---~---~---~---~---~---
+</i></pre><i><pre>dilbegin purge_all_pc();
+var
+        u:unitptr/*Unit used to purge each player*/
+        n:unitptr;/*used to keep track of next player*/
+code
+{
+u:=ghead();/*get first pc in game list*/
+n:=u;
+</pre></i><i><p><br />
+</p></i><i><pre>while (n.type==UNIT_ST_PC)/*while unit is a pc*/
+        {
+        n:=u.gnext;
+        destroy(u);
+        }
+</pre></i><i><pre>quit;/*done whiping out the players*/
+}
+dilend
+</pre></i><i><pre>---~---~---~---~---~---~---~---~---
+</pre></i><i></i><pre><i></i>
+</pre>
+<p><br />
+</p>
+<pre>---~---~---~---~---~---~---~---~---
+</pre>
+<p><br />
+<span id="bpwalkto"></span>
+</p>
+<pre>walkto ( u&#160;: unitptr )
+   u&#160;: Room to walk to.
+   result: Makes unit (self) walk to room, taking a 'step' at each 'tick'.
+</pre>
+<pre><b>Example:</b>
+</pre>
+<pre>   walkto(findroom("inn@udgaard"));
+</pre>
+<pre>---~---~---~---~---~---~---~---~---
+</pre>
+<p><br />
+<span id="bplink"></span>
+</p>
+<pre>link ( u&#160;: unitptr, t&#160;: unitptr )
+   u&#160;: Unit to link.
+   t&#160;: Unit to link into.
+   result: Link a unit into another unit hierarchy. (Automatically
+           unequipps if equipped).
+</pre>
+<p><br />
+<span id="bfweapon_name"></span>
+</p>
+<pre><b>Function:</b>  <i>string weapon_name( i&#160;: integer )&#160;;</i>
+</pre>
+<pre>  <b>i</b>
+         Weapon to get the name of ass defined in 'values.h' and 'weapons.def'
+  <b>returns</b>
+         The name of the weapon that corresponds with the integer value
+</pre>
+<pre><b>example:</b>
+<i>
+---~---~---~---~---~---~---~---~---
+</i></pre><i><pre>myweap:=weapon_name(5);
+</pre></i><i><pre>---~---~---~---~---~---~---~---~---
+</pre></i><i></i><pre><i></i>
+</pre>
+<p><br />
+<span id="bfweapon_info"></span>
+</p>
+<pre><b>Function:</b>  <i>intlist weapon_info( i&#160;: integer )&#160;;</i>
+</pre>
+<pre>  <b>i</b>
+         Weapon to get the info of ass defined in 'values.h' and 'weapons.def'
+  <b>returns</b>
+         Intlist containing 4 values:
+</pre>
+<pre>  <b>0</b>
+         Number of hands
+  <b>1</b>
+         weapon speed
+  <b>2</b>
+         weapon type
+  <b>3</b>
+         shield block value
+</pre>
+<p><br />
+</p>
+<pre>This function gives you access to the values in the weapons.def file.
+With this things like 'wear' equipment' and 'look' are much easier to
+write in Dil.
+<b>Example</b>
+<i>
+---~---~---~---~---~---~---~---~---
+</i></pre><i><pre>dilcopy id_weap (arg:string);
+var
+  i:integer;
+  il:intlist;
+code
+{
+il:=weapon_info(atoi(arg));
+</pre></i><i><pre>if (il!=null)
+{
+sendtext ("Number of hands:  "+itoa(il.[0])+"&amp;n";
+             sendtext ("Speed:  " +itoa(il.[1])+"&amp;n",self);
+                         sendtext ("Type:  "+itoa(il.[0])+"&amp;n",self);
+                         sendtext ("Shield value:  "+itoa(il.[0])+"&amp;n",self);
+                         }
+else
+{
+sendtext ("No such weapon.&amp;n",self);
+}
+</pre></i><i><pre>quit;
+}
+dilend
+</pre></i><i><p><br />
+</p></i><i><pre>---~---~---~---~---~---~---~---~---
+</pre></i><i></i><pre><i></i>
+</pre>
+<p><br />
+<span id="bfskill_name"></span>
+</p>
+<pre><b>Function:</b>  <i>string skill_name( i&#160;: integer )&#160;;</i>
+</pre>
+<pre>  <b>i</b>
+         Skill to get the name of ass defined in 'values.h' and 'commands.def'
+  <b>returns</b>
+         The name of the skill that corresponds with the integer value
+</pre>
+<pre><b>example:</b>
+<i>
+---~---~---~---~---~---~---~---~---
+</i></pre><i><pre>myski:=skill_name(5);
+</pre></i><i><pre>---~---~---~---~---~---~---~---~---
+</pre></i><i></i><pre><i></i>
+</pre>
+<p><br />
+<span id="bpreboot"></span>
+</p>
+<pre><b>Function:  </b><i>reboot&#160;;</i>
+This function works like a quit command.  Anything after the reboot function in a Dil will not be
+executed the mud will reboot instantly.  The zone must have root privileges in
+the zonelist in order to use this function.
+<b>Simple reboot command</b>
+<i>
+---~---~---~---~---~---~---~---~---
+</i></pre><i><pre>dilbegin cmd_reboot (arg:string);
+code
+{
+sendtext ("Rebooting the mud.&amp;n",self);
+reboot;
+}
+dilend
+</pre></i><i><pre>---~---~---~---~---~---~---~---~---
+</pre></i><i></i><pre><i></i>
+</pre>
+<p><br />
+<span id="bpkilledit"></span>
+</p>
+<pre><b>Function:  </b><i>killedit&#160;;</i>
+This function is used to kill the editor on a PC if it needs to
+stop editing before the PC is done editing.  An example of when this is needed
+is when a player is killed while editing or is transfered away from a place where he was editing.
+You can let them finish but it may be wierd for a person to finish
+posting in one room while in another.
+<b>Example</b>
+<i>
+---~---~---~---~---~---~---~---~---
+</i></pre><i><pre>dilbegin editextra (arg:string);
+code
+{
+interrupt (SFB_DEAD,self==activator,int_quit);
+        beginedit (self);
+        wait(SFB_EDIT,self==activator)&#160;;
+        temp&#160;:= textformat(argument);
+addextra (self.outside.extra ,{"graphitee"},temp);
+quit;
+:int_quit:
+killedit;
+quit;
+}
+dilend
+</pre></i><i><pre>---~---~---~---~---~---~---~---~---
+</pre></i><i></i><pre><i></i>
+</pre>
+<p><br />
+</p>
+<pre>---~---~---~---~---~---~---~---~---
+</pre>
+<p><br />
+<span id="bpexp"></span>
+</p>
+<pre>experience ( i&#160;: integer, u&#160;: unitptr )
+   i&#160;: A integer number of experience to gain or loose.
+   u&#160;: The player to receive the experience.
+   result: The integer amount of experience is added to the players
+           total amount of experience (thus causing more or less
+           experience). USE WITH CARE! SUGGEST THAT YOU ONLY USE
+           INTEGER CONSTANTS AS THE EXPRESSION TO AVOID ERRORS.
+</pre>
+<pre>---~---~---~---~---~---~---~---~---
+</pre>
+<p><br />
+<span id="bpact"></span>
+</p>
+<pre>The purpose of act is to send a message to a number of players <b>present</b> in
+a room.  The room is defined as the room containing the afore mentioned
+character (provided he himself is in the room, i.e. not in a closed
+container.)
+</pre>
+<p><br />
+</p>
+<pre>---~---~---~---~---~---~---~---~---
+</pre>
+<pre><b>Syntax:</b>
+</pre>
+<pre>act(message, visibility, char, medium, victim, to_whom);
+</pre>
+<p><br />
+</p>
+<pre> <b>message</b>
+          - is a string that will be shown to other mobiles when the act is executed. To refer to the following arguments use the <a href="#formatters">formatters</a> listed below.
+ <b>visibility</b>
+          - is an integer that defines what happens if the mobile that is about to receive the message can't see the activator.
+         <b>A_SOMEONE</b>
+                If the receiver cannot see char, replace any reference to char with <i>someone</i>.
+         <b>A_HIDEINV</b>
+                If the receiver cannot see char, don't send the message at all.	Use this when missing vision should eliminate the perception of the action the message represent. One instance where it is used is in smile. You would need a ridiculously sensitive ear to hear, let alone percept that someone's smiling if you can't see them. Do not use it if 'sound' is inherent in the message.
+         <b>A_ALWAYS</b>
+                Works exactly like <i>A_SOMEONE</i>, except that the receiver will see the message even when sleeping.
+ <b>char</b>
+          - is a unitptr, and the most important argument in the act. If this is not valid the act will never show, leaving mobiles without the message.
+ <b>medium</b>
+          - is a unit pointer, an integer or a string. Use this at your leisure.
+ <b>victim</b>
+          - is a unit pointer, an integer or a string. Certain flags in the next argument rely on the validity of victim.
+ <b>to_whom</b>
+          - is an integer that defines who gets the message.
+         <b>TO_ROOM</b>
+                Sends the message to the entire room, excluding 'char'.
+         <b>TO_VICT</b>
+                Sends to 'victim' only. 'victim' must be valid, naturally.
+         <b>TO_NOTVICT</b>
+                Sends the message to the entire room, excluding 'char' and 'victim'.  Perfect for bystanders in a melee.
+         <b>TO_CHAR</b>
+                Sends the message to 'char' and no one else.
+         <b>TO_ALL</b>
+                Sends the message to everybody in the room.
+         <b>TO_REST</b>
+                This is a bit different from the rest.  In sends the message to all other units in the local environment, excluding those inside 'char'.
+</pre>
+<pre>---~---~---~---~---~---~---~---~---
+</pre>
+<pre><span id="formatters"></span>
+<b>Act Formatters</b>
+</pre>
+<pre>Just as the description formatters, act has its own set of formatters that
+enable you to create generic messages that will be interpreted at run-time,
+lessening the load on you.
+</pre>
+<pre>The format string is a normal message, containing some special characters:
+</pre>
+<pre> '$$'
+         will be sent to the receiver as a single `$'
+</pre>
+<pre>'$', followed by a number and an extra character.
+  <b>The numbers:</b>
+</pre>
+<pre> '1'
+          means this formatter refers to the 'char' argument.
+ '2'
+         means this formatter refers to the 'medium' argument.
+ '3'
+          means this formatter refers to the 'victim' argument.
+</pre>
+<pre>   <b>The characters</b>
+</pre>
+<pre> 'N'
+          the formatter will be replaced with the name of the unit, or (depending on the visibility) 'something' or 'someone'.
+ 'a'
+         'a' or 'an' depending on the name of the unit referred by the number.
+ 'e'
+         'it', 'he' or 'she' depending on the gender of the unit referred by the number.
+ 'm'
+         'it', 'him' or 'her' depending on the gender of the unit referred by the number.
+ 'n'
+          the formatter will be replaced with the title of the unit, or (depending on the visibility) 'something' or 'someone'.
+ 'p'
+         'fighting', 'standing', 'sleeping', etc., depending on the positionof the unit referred by the number.
+ 's'
+         'its', 'his' or 'her' depending on the gender of the unit referred by the number.
+ 't'
+         the string in the argument referred by the number.
+</pre>
+<p><br />
+</p>
+<pre><b>Example:</b>
+</pre>
+<pre>
+
+   act("You step over $2n.", A_SOMEONE, self, litter, null, TO_CHAR);
+   act("$1n steps over $2n.", A_SOMEONE, self, litter, null, TO_REST);
+</pre>
+<p><br />
+</p>
+<pre><b>See Also:</b>
+  <a href="#act.html">DIL Act() for Dummies</a>
+</pre>
+<pre>---~---~---~---~---~---~---~---~---
+</pre>
+<p><br />
+<span id="bpexec"></span>
+</p>
+<pre>exec ( s&#160;: string , u&#160;: unitptr )
+   s&#160;: Command and arguments to perform.
+   u&#160;: Unit to perform command.
+   result: Unit (PC/NPC) executes command. The argument is treated just as
+           if a normal PC entered a command at the command prompt in the
+           game. It is not directly possible to detect whether the command
+           was a success or fail. For example, you might force a PC to
+           "get key". If there is no 'key' available, the PC will get
+           notified the normal way. Plenty of examples are given above.
+</pre>
+<pre>---~---~---~---~---~---~---~---~---
+</pre>
+<p><br />
+<span id="bpwait"></span>
+</p>
+<pre>wait ( i&#160;: integer , dilexp )
+   i&#160;: Message class to accept, see SFB_* in values.h and/or vme.h
+   dilexp&#160;: Expression that has to be TRUE or not null to accept message.
+   result: Waits for a command, matching the flagset, and satisfies the
+           expression. When using the 'wait()' command, the first argument
+           is an integer, that tells what classes of messages to wait for.
+           Each message class is represented by a bit named as described in
+           the chapter on messages.
+<b>Example:</b>
+</pre>
+<pre>   wait (SFB_TICK|SFB_MSG, TRUE)
+   /* Will accept a message, either from another DIL program or a
+      timer message. As the second argument is always TRUE, any
+      such message will reactivate the DIL program.
+    */
+</pre>
+<pre><b>Example:</b>
+</pre>
+<pre>  wait (SFB_CMD, command("transmutate"))
+  /* waits for an command entered named 'transmutate'.
+     Activates the DIL program, that then can block the command, or
+     let it pass (and then let the game produce the normal error
+     message for unknown commands).
+  */
+</pre>
+<p><br />
+<span id="bfsavestr"></span>
+</p>
+<pre><b>Function:</b>  <i>integer savestr( filename&#160;: string , buff&#160;: string , wa :string);</i>
+</pre>
+<pre>  <b>filename</b>
+         The name of the String file to save the String to
+  <b>buff</b>
+         The String you wish to save into the file
+  <b>wa</b>
+         Write or append
+  <b>Return</b>
+         <i>FILE_SAVED, FILE_NOT_SAVED, FILE_NOT_CREATED, or FILE_ILEGAL_OPP</i>
+</pre>
+<pre>Savestr is used to save strings to disk to be loaded later by the 'load' function.
+The 'savestr' and 'Loadstr' is perfect for operations such as
+on-line edited newspaper, a lottery where the tickets are sold to players,
+creating smarter NPC's that can remember through reboots who they are hunting,
+Dil based teachers, message boards, mail system, news command., zone or
+room based help,  competition boards, and much much more.
+<b>Note:</b>The append/write argument must be in lower case and can only be a
+'w' or a 'a' surrounded by '"'.  If the argument is a 'w' it will over write
+any string file by that name.  If the argument is 'a' it will append to the
+file by that name.
+<b>Disk access is always slow</b>.
+If you use loadstr on a continuous basis always
+attempt to keep file sizes to a minimum for quick loading.  Otherwise you
+might cause serious delays on the server.
+<b>Example:</b>
+<i>
+---~---~---~---~---~---~---~---~---
+</i></pre><i><pre>dilbegin news_save (arg:string  /*for saving*/);
+var
+        ret:integer;/*to hold the return value if saved or not*/
+code
+{
+ret:= savestr("news.txt",arg,"w");
+if (!ret)
+        {
+        log ("File not wrote");
+        quit;
+        }
+</pre></i><i><pre>sendtext("New news file wrote.[&amp;]n",self);
+quit;/*dil save routine done destroy self.*/
+}
+dilend
+</pre></i><i><pre>---~---~---~---~---~---~---~---~---
+</pre></i><i></i><pre><i></i>
+<b>See Also</b> <i>
+<a href="#bfdelstr">Delete a String file</a> and
+<a href="#bfloadstr">Load a String file</a></i>
+</pre>
+<p><br />
+<span id="bpremove"></span>
+</p>
+<pre><b>Function:</b>  <i>remove( sl&#160;: stringlist, i&#160;: integer )&#160;;</i>
+</pre>
+<pre>  <b>sl</b>
+         the stringlist you are removing from
+  <b>i</b>
+         the index you want to remove
+</pre>
+<pre>This function allows you to remove a string from a stringlist with out
+leaving a blank spot in the stringlist.
+<b>Example:  </b><i>remove (sl, i);</i>
+</pre>
+<p><br />
+<span id="bpresetlevel"></span>
+</p>
+<pre><b>Function:</b>  <i>reset_level( u&#160;: unitptr )&#160;;</i>
+</pre>
+<pre>  <b>u</b>
+         player your resetting
+</pre>
+<pre>This function simply resets a players level.  Can be used in functions
+like reroll where you set the players back to the way he first logged on.
+<b>Example:  </b><i>reset_level (u);</i>
+<b>See Also</b>
+<i>
+<a href="#bpresetvlevel">reset a players virtual level</a> and
+<a href="#bpresetrace">reset a players race information</a></i>
+</pre>
+<p><br />
+<span id="bpresetvlevel"></span>
+</p>
+<pre><b>Function:</b>  <i>reset_vlevel( u&#160;: unitptr )&#160;;</i>
+</pre>
+<pre>  <b>u</b>
+         player your resetting
+</pre>
+<pre>This function simply resets a players virtual level.  Can be used in functions
+like reroll where you set the players back to the way he first logged on.
+<b>Example:  </b><i>reset_vlevel (u);</i>
+<b>See Also</b>
+<i>
+<a href="#bpresetlevel">reset a players level</a> and
+<a href="#bpresetrace">reset a players race information</a></i>
+</pre>
+<p><br />
+<span id="bpresetrace"></span>
+</p>
+<pre><b>Function:</b>  <i>reset_race( u&#160;: unitptr )&#160;;</i>
+</pre>
+<pre>  <b>u</b>
+         player your resetting
+</pre>
+<pre>Reset a characters race, weight, height, age, lifespan, and costs for training.
+As if you first log on the character.  Great for reroll along with 'reset_level' and 'reset_vlevel'.
+<b>Example:  </b><i>reset_race (u);</i>
+<b>See Also</b>
+<i>
+<a href="#bpresetlevel">reset a players level</a> and
+<a href="#bpresetvlevel">reset a players virtual level</a></i>
+</pre>
+<p><br />
+</p>
+<pre>---~---~---~---~---~---~---~---~---
+</pre>
+<p><br />
+<span id="bpsec"></span>
+</p>
+<pre>secure ( u&#160;: unitptr , label )
+   u&#160;: Unit to secure.
+   label&#160;: Label to jump to, on removal.
+   result: Secures a unitptr, so that the program will go to 'label'
+           if unit leaves local environment. If this happens, during
+           a call to another function/procedure, it will continue
+           at that label when the function/procedure returns.
+           If you perform some kind of call to a template, the removing
+           of a unit from the local environment will not have affect.
+           until the return from that function, as the program execution
+           will continue at the designated label after a call. Should
+           several secured units leave local environment, the last such
+           event will determine the point of execution upon return.
+</pre>
+<p><br />
+<span id="bfunitdir"></span>
+</p>
+<pre><b>Function:</b>  <i>stringlist unitdir( match&#160;: string )&#160;;</i>
+</pre>
+<pre>  <b>match</b>
+         The wild card file you want to match or '*' for all.
+  <b>return</b>
+         a Stringlist with all the filenames that match the 'match' argument.
+</pre>
+<pre>The 'match' argument uses the same wild cards as the Linux 'ls' command
+so the following will work.
+</pre>
+<pre>  <b>&amp;ast;</b>
+         Match any character or group of characters
+  <b>&amp;quest;</b>
+         Match one of any character
+  <b>[...]</b>
+         Match one of a set of characters
+</pre>
+<pre><b>Example:</b>
+<i>
+---~---~---~---~---~---~---~---~---
+</i></pre><i><pre>"corpse*" matches:  corpse.10938 corpse.whistler corpseofwhistler ...
+"corpse?" matches corpse1 corpses corpse5 ...
+"[abc]*" matches ability about cost back ...
+"[a-z]*" about zoo man father ...
+"start[nm]end" matches startnend startmend
+</pre></i><i><pre>---~---~---~---~---~---~---~---~---
+</pre></i><i></i><pre><i></i>
+<b>Example DIL:</b>
+<i>
+---~---~---~---~---~---~---~---~---
+</i></pre><i><pre>dilbegin aware reload_corpse();
+var
+        corpselist:stringlist;
+        u:unitptr;
+        ln:integer;
+        i:integer;
+        x:extraptr;
+code
+{
+        corpselist:=unitdir("corpse*");
+        ln:=length(corpselist);
+        i:=0;
+        while (i&lt;ln)
+        {
+        u:=restore(corpselist.[i],null);
+        x:=CORPSE_EXTRA in u.extra;
+        if (u!=null)
+                if (x!=null)
+                        link (u,findroom(x.descr));
+                else
+                        link (u,findroom("temple@udgaard"));
+        i:=i+1;
+        }
+</pre></i><i><pre>quit;
+}
+dilend
+</pre></i><i><pre>---~---~---~---~---~---~---~---~---
+</pre></i><i></i><pre><i></i>
+The previous DIL example is the DIL used in restoring corpses to the game in
+case of a crash.  For more information you can see how the death DIL'S work
+by reading through the file death.zon in the vme2.0/zone.
+directory.
+</pre>
+<p><br />
+</p>
+<pre>---~---~---~---~---~---~---~---~---
+</pre>
+<p><br />
+<span id="bpunsec"></span>
+</p>
+<pre>unsecure ( u&#160;: unitptr )
+   u&#160;: Secured unit.
+   result: Drop secure on a given unit.
+</pre>
+<pre>---~---~---~---~---~---~---~---~---
+</pre>
+<p><br />
+<span id="bpblock"></span>
+</p>
+<pre>block
+   result: Blocks any command issued by a player or mobile. Blocking a
+           command prevents the command from being parsed by the
+           interpreter. This is ideal if you need to make a routine
+           which intercepts a command, reacts on it in a special way,
+           and does not need the standard way of reacting.
+</pre>
+<pre>---~---~---~---~---~---~---~---~---
+</pre>
+<p><br />
+<span id="bppri"></span>
+</p>
+<pre>priority
+   result: Set until nopriority command. When set, no special routines
+           "below" the current DIL program will be executed. This is used
+           to make other special routines idle. See haon-dor.zon for an
+           example.
+</pre>
+<pre>---~---~---~---~---~---~---~---~---
+</pre>
+<p><br />
+<span id="bpnopri"></span>
+</p>
+<pre>nopriority
+   result: Cancels the priority procedure.
+</pre>
+<pre>---~---~---~---~---~---~---~---~---
+</pre>
+<p><br />
+<span id="bpaddeq"></span>
+</p>
+<pre>addequip ( u&#160;: unitptr , i&#160;: integer )
+   u&#160;: Unit to equip.
+   i&#160;: Where to equip unit.
+   result: Equips unit, presumed to be in inventory PC/NPC at
+           given position. See WEAR_* in values.h and/or vme.h
+</pre>
+<pre>---~---~---~---~---~---~---~---~---
+</pre>
+<p><br />
+<span id="bpuneq"></span>
+</p>
+<pre>unequip ( u&#160;: unitptr )
+   u&#160;: Unit to unequip.
+   result: Unequipes unit presumed to be in equipment of PC/NPC.
+</pre>
+<p><br />
+<span id="bpdp"></span>
+</p>
+<pre><b>Function:</b>  <i>delete_player( s&#160;: string )&#160;;</i>
+</pre>
+<pre>  <b>s</b>
+         the player name you want to delete
+</pre>
+<pre>This function deletes a player but it doesn't check to see if it
+was deleted or if it even existed you will have to do that with 'isplayer'.
+<b>Example:</b>
+<i>
+---~---~---~---~---~---~---~---~---
+</i></pre><i><pre>dilbegin aware do_delete (arg:string);
+var
+        temp:string;
+        err:integer;
+code
+{
+</pre></i><i><pre>if(self.type&#160;!= UNIT_ST_PC) quit;
+</pre></i><i><pre>if (self.level&gt;200)
+        goto admin_delete;
+</pre></i><i><pre>:char_delete:
+        if (arg!="self forever")
+                {
+                sendtext ("To delete your char type:  'delete self forever'&amp;n",self);
+                quit;
+                }
+</pre></i><i><pre>err:=loadstr("delete.txt",temp);
+</pre></i><i><pre>if (err&lt;1)
+        goto no_insure;
+</pre></i><i><pre>sendtext (temp,self);
+</pre></i><i><pre>sendtext ("If your sure you still want to delete your character, 'say delete me'&amp;n",self);
+sendtext ("Doing anything else will abort the deletion.&amp;n",self);
+</pre></i><i><pre>wait (SFB_CMD, self==activator);
+if (command ("say"))
+</pre></i><i><pre>        if (argument=="delete me")
+        if (self.extra.[CLAN_RANK]!=null)
+                exec ("cdefect",self);
+                delete_player(self.name);
+</pre></i><i><pre>sendtext("Deletion aborted&amp;n",self);
+</pre></i><i><pre>quit;
+</pre></i><i><pre>        :no_insure:
+                if (self.extra.[CLAN_RANK]!=null)
+                exec ("cdefect",self);
+                        delete_player(self.name);
+</pre></i><i><pre>quit;
+        :admin_delete:
+        if (arg=="self forever")
+                goto char_delete;
+if (arg==""){
+sendtext("You must supply a characters name to delete one.&amp;n",self);
+quit;
+}
+</pre></i><i><pre>if (arg==self.name){
+sendtext ("To delete self you need to type 'delete self forever'&amp;n",self);
+quit;
+}
+</pre></i><i><pre>if (not isplayer(arg))
+        {
+        sendtext (arg+" is not a character.&amp;n",self);
+        quit;
+        }
+dilcopy ("god_delete@clans("+arg+")",self);
+</pre></i><i><pre>        sendtext (arg+" has been deleted.&amp;n",self);
+quit;
+}
+dilend
+</pre></i><i><p><br />
+</p></i><i><pre>---~---~---~---~---~---~---~---~---
+</pre></i><i></i><pre><i></i>
+</pre>
+<p><br />
+</p>
+<pre>---~---~---~---~---~---~---~---~---
+</pre>
+<p><br />
+<span id="bpdc"></span>
+</p>
+<pre>dilcopy( s&#160;: string, u&#160;: unitptr )
+   s&#160;: Name template to attach to unit.
+   u&#160;: Unit to attach a dil program to.
+   result: Attaches a DIL program to a unit 'u', which uses a template
+           named by 's'.
+</pre>
+<pre>---~---~---~---~---~---~---~---~---
+</pre>
+<p><br />
+<span id="bpsendt"></span>
+</p>
+<pre>sendtext( s&#160;: string, u&#160;: unitptr )
+   s&#160;: text to send
+   u&#160;: Unit to send the text to
+   result: Sends the string 's' to 'u'. Useful only for nanny stuff,
+           because no new line appended.
+</pre>
+<pre>---~---~---~---~---~---~---~---~---
+</pre>
+<p><br />
+<span id="bpchngs"></span>
+</p>
+<pre>change_speed( u&#160;: unitptr, i&#160;: integer )
+  u&#160;: the unit on which you wish to alter the current combat speed.
+  i&#160;: the amount to add to the speed.
+</pre>
+<pre>  Beware, this is not the 'speed' as in the speed field, rather this is
+  the speed which is calculated during combat. It is used for spells like
+  'stun' which effectively puts the character out of combat for one
+  round. Such a spell would be implemented like:
+</pre>
+<pre>   change_speed(u, 12)
+</pre>
+<pre>  and would only cause any effect if 'u' was fighting already (if not,
+  use setfighting).
+</pre>
+<pre>---~---~---~---~---~---~---~---~---
+</pre>
+<p><br />
+<span id="bftranmon"></span>
+</p>
+<pre>integer transfermoney( f&#160;: unitptr, t&#160;: unitptr, amount&#160;: integer)
+   f&#160;: The char the money is taken from
+   t&#160;: The char the money is given to
+   amount&#160;: How much money.
+   Returns: TRUE is money was transferred, FALSE if could not afford.
+</pre>
+<pre>   If 'f' is null and 't' isn't, then money is created and given to 't'.
+   If 'f' isn't null but 't' is, then money is removed from 'f'.
+</pre>
+<pre>---~---~---~---~---~---~---~---~---
+</pre>
+<p><br />
+<span id="bpsetfight"></span>
+</p>
+<pre>set_fighting( u&#160;: unitptr, t&#160;: unitptr )
+   u&#160;: the unit on which attacks.
+   t&#160;: the unit being attacked.
+</pre>
+<pre>   This is used to set two characters fighting. If the attacker is
+   fighting already, the target will simply be inserted into the
+   opponent list and perhaps killed a little later.
+</pre>
+<pre>---~---~---~---~---~---~---~---~---
+</pre>
+<p><br />
+<span id="bpsetweight"></span>
+</p>
+<pre>setweight( u&#160;: unitptr, i&#160;: integer )
+   u&#160;: the unit on which you wish to alter the weight.
+   i&#160;: the new weight
+</pre>
+<pre>   This is needed on for example drink-containers. I.e. if you wish to
+   remove or add some liquid, you must also adjust the weight of the
+   container, or you will mess up things.
+</pre>
+<pre>---~---~---~---~---~---~---~---~---
+</pre>
+<p><br />
+<span id="bpsetbright"></span>
+</p>
+<pre>setbright( u&#160;: unitptr, i&#160;: integer )
+   u&#160;: the unit on which you want to change the brightness.
+   i&#160;: the new brightness
+</pre>
+<pre>   When you want to increase / decrease the amount of light shed by a
+   unit, use this function. Units with "bright" light up rooms so that
+   people can see.
+</pre>
+<pre>---~---~---~---~---~---~---~---~---
+</pre>
+<p><br />
+<span id="bplog"></span>
+</p>
+<pre>log( s&#160;: string )
+   s&#160;: Text to put in the log.
+   result: Puts text in the log for debugging purposes.
+</pre>
+<pre>---~---~---~---~---~---~---~---~---
+</pre>
+<p><br />
+<span id="bpsend"></span>
+</p>
+<pre>send ( s&#160;: string )
+   s&#160;: Message to send.
+   result: Send a message to all DIL programs in current local environment,
+           matching the message class SFB_MSG. The message is not received
+           by those DIL programs in the local environment that is not set up
+           to wait for that message class.
+</pre>
+<pre>---~---~---~---~---~---~---~---~---
+</pre>
+<p><br />
+<span id="bpsendto"></span>
+</p>
+<pre>sendto ( s&#160;: string , u&#160;: unitptr )
+   s&#160;: Message to send.
+   u&#160;: Unit to send it to.
+   result: The message is passed to all DIL programs in unit, matching the
+           message class SFB_MSG. The message is not
+           received by those DIL programs in the local environment that is
+           not set up to wait for that message class.
+</pre>
+<pre>---~---~---~---~---~---~---~---~---
+</pre>
+<p><br />
+<span id="bpsendall"></span>
+</p>
+<pre>sendtoall( m&#160;: string, s&#160;: string )
+   m&#160;: Message to send.
+   s&#160;: Name idx to send message to.
+   result: Send a message to all units matching a given database name.
+</pre>
+<pre><b>Example:</b>
+</pre>
+<pre>   sendtoall ( "some message", "rabbit@haon-dor");
+</pre>
+<pre>   The message "some message" is sent to all units in the world matching the
+   data base name "rabbit@haon-dor". Like 'send()' and 'sendto()', the
+   message received matches the SFB_MSG message class.
+</pre>
+<pre>---~---~---~---~---~---~---~---~---
+</pre>
+<p><br />
+<span id="bpsendalld"></span>
+</p>
+<pre>sendtoalldil( m&#160;: string, s&#160;: string )
+   m&#160;: Message to send.
+   s&#160;: Name idx to a DIL program to send message to.
+   result: Send a message to all DIL programs matching a given database name.
+</pre>
+<pre><b>Example:</b>
+</pre>
+<pre>   sendtoalldil ( "some message", "intercomm@cemetery");
+</pre>
+<pre>   The message "some message" is sent to all DIL program in the world
+   matching the data base name "intercomm@cemetery".
+   Like 'send()' and 'sendto()', the
+   message received matches the SFB_MSG message class.
+</pre>
+<pre>---~---~---~---~---~---~---~---~---
+</pre>
+<p><br />
+<span id="bpcast_s"></span>
+</p>
+<pre>cast_spell( i&#160;: integer, caster&#160;: unitptr, medium&#160;: unitptr, target&#160;: unitptr )
+</pre>
+<pre>   WILL EVENTUALLY BE OBSOLETE AND REPLACED BY THE CAST_SPELL BELOW.
+</pre>
+<pre>   i&#160;: Spell index to cast. See SPL_* in values.h and/or vme.h.
+   caster&#160;: The caster of the spell.
+   medium&#160;: The medium, with which the spell is cast, might be caster.
+   target&#160;: The target of the spell.
+</pre>
+<pre>   Use this to cast spells without performing all the usual mana stuff, etc.
+   Very useful with for example rings / items possessing magical abilities.
+</pre>
+<pre>integer cast_spell( i&#160;: integer, caster&#160;: unitptr, medium&#160;: unitptr, target&#160;: unitptr, effect&#160;: string )
+   i&#160;: Spell index to cast. See SPL_* in values.h and/or vme.h.
+   caster&#160;: The caster of the spell.
+   medium&#160;: The medium, with which the spell is cast, might be caster.
+   target&#160;: The target of the spell.
+   effect&#160;: A symbolic DIL program which takes no arguments. This will
+            cause all effects to be suppressed and leave this to the program
+            specified. A string of "" will cause the ordinary messages to
+            appear.
+   returns: The result of the spell.
+</pre>
+<pre>   Use this to cast spells without performing all the usual mana stuff, etc.
+   Very useful with for example rings / items possessing magical abilities.
+   Please note that in the two programs below the variable 'hm' represents
+   the number of hitpoints that will be deducted from the target.
+</pre>
+<pre>   <b>Example:</b>
+</pre>
+<pre>   %dil
+</pre>
+<pre>
+
+    dilbegin myeffect(medi : unitptr, targ : unitptr, hm : integer);
+    code
+    {
+       act("The caster is $1N medium is $2N and target is $3N",
+           A_ALWAYS, self, medi, targ, TO_ALL);
+       act("The spell result is $2d", A_ALWAYS, self, hm, null, TO_ALL);
+       quit;
+    }
+    dilend
+</pre>
+<pre>   .....
+</pre>
+<pre>   %...
+</pre>
+<pre>
+
+    dilbegin test();
+    var
+      n : integer;
+    code
+    {
+       wait(SFB_DONE, command("beg"));
+
+       n := cast_spell(SPL_FIREBALL_1, self, self, activator, "myeffect@wiz");
+
+       exec("say Result of spell was "+itoa(n), self);
+    }
+    dilend
+</pre>
+<pre>---~---~---~---~---~---~---~---~---
+</pre>
+<p><br />
+<span id="bpatt_s"></span>
+</p>
+<pre>integer attack_spell( n&#160;: integer, caster&#160;: unitptr, medium&#160;: unitptr,
+                      target&#160;: unitptr, bonus&#160;: integer)
+   Returns&#160;: The amount of damage given.
+   n&#160;: The spell index of the offensive spell (SPL_XXX)
+   caster&#160;: The caster of the spell.
+   medium&#160;: The medium, with which the spell is cast, might be caster.
+   target&#160;: The target of the spell.
+   bonus  : Possible (+) advantage or (-) penalty.
+</pre>
+<pre>   This is low-level internal spell stuff used to develop new spells. Do not
+   use unless you know what you are doing and have been allowed to do so by
+   your Admin.
+</pre>
+<p><br />
+<span id="bpinsert"></span>
+</p>
+<pre><b>Function:  </b><i>insert( sl&#160;: &lt;stringlist or intlist&gt;, i&#160;: integer, s&#160;: string )&#160;;</i>
+</pre>
+<pre>  <b>sl</b>
+         the stringlist or intlist you are inserting to
+  <b>i</b>
+         the index where you want to insert the string
+  <b>s</b>
+         the string you want to insert
+</pre>
+<pre>This function allows you to insert a string in a stringlist or intlist
+with out re-writing the entire stringlist or intlist to do it.  The
+following Dil will add a string in order to a stringlist.
+<b>Example:</b>
+<i>
+---~---~---~---~---~---~---~---~---
+</i></pre><i><pre>dilbegin stringlist add_in_order (sl:stringlist,s:string);
+var
+ i:integer;
+ ln:integer;
+code
+{
+if (length(sl)==0)
+ {
+ addstring (sl,s);
+ return (sl);
+ }
+</pre></i><i><pre>ln:=length(s);
+i:=0;
+while (i&lt;ln)
+ {
+ if (length(sl.[i]) &lt;=ln)
+  {
+  insert (sl,i,s);
+ return(sl);
+ }
+ i:=i+1;
+ }
+</pre></i><i><pre>addstring (sl,s);
+return (sl);
+}
+dilend
+</pre></i><i><pre>---~---~---~---~---~---~---~---~---
+</pre></i><i></i><pre><i></i>
+</pre>
+<p><br />
+</p>
+<pre>---~---~---~---~---~---~---~---~---
+</pre>
+<p><br />
+<span id="bpinterr"></span>
+</p>
+<pre>integer interrupt( flags&#160;: integer, dilexp, label )
+</pre>
+<pre>   Set up interrupt matching message classes matching "flags",
+   for example "SFB_COM" or "SFB_COM | SFB_MSG".
+</pre>
+<pre>   When the program is activated on either of the specified conditions
+   the 'dilexp' is evaluated. If true, then execution continues at 'label',
+   otherwise the next interrupt is checked (if any).
+</pre>
+<pre>   Interrupts are saved (restored), when 'recall' is set.
+   Returns an integer which is used for clear() to clear an interrupt.
+</pre>
+<pre><b>Example:</b>
+</pre>
+<pre>The following program shows, that the owner (self) of the program keeps
+snoring while sleeping. The on_activation ensures that the program
+is only activated when the owner is sleeping. However, since the interrupt
+precede the on_activation, these may still be intercepted before the
+on_activation. The on_activation is just another type of interrupt that
+reacts on all flags (without actually setting them so that the program
+is activated).
+</pre>
+<pre>When the program receives the message "relief" the snoring stops briefly.
+As used, "relief" may only be set once.
+</pre>
+<pre>When the program receives the message "cured", the snoring stops completely
+(i.e. the program quits itself).
+</pre>
+<pre>
+
+ dilbegin
+
+ var
+    i : integer;
+
+ code
+ {
+   /* Notice that the sequence in which the interrupts (and the on_activation)
+     are executed, is quite important: You can be cured at *any* time. The
+     program will skip if you are not sleeping. If you are sleeping you can
+     be relieved. */
+
+    interrupt(SFB_MSG, argument == "cured", the_end);
+
+    on_activation(self.position != POSITION_SLEEPING, skip);
+
+    i1 := interrupt(SFB_MSG, argument == "relief", relief);
+
+    :loop:
+    exec("snore", self);
+    pause;
+    goto loop;
+
+    :relief:
+    /* Suppose you can only be relieved once, then we must clear interrupt */
+    clear(i1);
+    pause;
+    pause;
+    goto loop;
+
+    :the_end:
+    /* Person is cured... */
+    quit;
+ }
+ dilend
+</pre>
+<pre>---~---~---~---~---~---~---~---~---
+</pre>
+<p><br />
+<span id="bpclear"></span>
+</p>
+<pre>clear( i&#160;: integer )
+</pre>
+<pre>   Clears the interrupt number "i". If i is invalid, this will either
+   clear an wrong interrupt or do nothing.
+</pre>
+<pre>---~---~---~---~---~---~---~---~---
+</pre>
+<p><br />
+<span id="bpona"></span>
+</p>
+<pre>integer on_activation ( dilexp , label )
+   dilexp  : A boolean DIL expression.
+   label   : Label to jump to - OR the reserved keyword SKIP.
+   returns&#160;: The index to the interrupt handing the on_activation.
+</pre>
+<pre>   result: Sets up an interrupt that is executed before every activation
+           of the DIL program. This is for example useful to catch
+           situations where your NPC has fallen asleep or is injured.
+           If 'dilexp' evaluates to TRUE then the program jumps to 'label'.
+           If 'label' is 'skip' then the program is simply not activated.
+           When the on_activation evaluates to true, and jumps to a label
+           other than skip, the condition is automatically cleared. If the
+           dilexp evaluates to false, or if the label is skip, the activation
+           remains active. Use the clear() to remove the on_activation.
+</pre>
+<pre>   <b>Example:</b>
+           on_activation(self.position &lt;= POSITION_SLEEPING, skip);
+             or
+           on_activation(self.position &gt; POSITION_SLEEPING, let_me_sleep);
+</pre>
+<pre>---~---~---~---~---~---~---~---~---
+</pre>
+<p><br />
+<span id="note"></span>
+</p>
+<pre>How 'Done' messages (SFB_DONE) are treated. Note that not all commands are
+implemented, if you are missing one, let Papi know and it will be created.
+See <a href="#docs.2Fcommand.txt">commands.txt</a> for details.
+</pre>
+<p>This page last updated 03-27-2001, Ken Perry "Whistler"
+</p><p>&lt;/Pages&gt;
+</p>
+<!-- 
+NewPP limit report
+Cached time: 20200623123948
+Cache expiry: 86400
+Dynamic content: false
+Complications: []
+CPU time usage: 0.409 seconds
+Real time usage: 0.518 seconds
+Preprocessor visited node count: 630/1000000
+Preprocessor generated node count: 0/1000000
+Post‐expand include size: 153631/2097152 bytes
+Template argument size: 0/2097152 bytes
+Highest expansion depth: 3/40
+Expensive parser function count: 0/100
+Unstrip recursion depth: 0/20
+Unstrip post‐expand size: 6451/5000000 bytes
+-->
+<!--
+Transclusion expansion time report (%,ms,calls,template)
+100.00%  324.963      1 -total
+  0.71%    2.305      1 Manual:DIL_Manual/Making_a_Program
+  0.67%    2.167      1 Manual:DIL_Manual/act()
+  0.61%    1.983      1 Manual:DIL_Manual/left()
+  0.59%    1.930      1 Manual:DIL_Manual/zoneptr
+  0.59%    1.929      1 Manual:DIL_Manual/restore()
+  0.58%    1.896      1 Manual:DIL_Manual/send_done()
+  0.58%    1.876      1 Manual:DIL_Manual/meleedamage()
+  0.58%    1.871      1 Manual:DIL_Manual/strdir()
+  0.57%    1.868      1 Manual:DIL_Manual/store()
+-->
+
+<!-- Saved in parser cache with key dikumudwiki-dkw:pcache:idhash:248-0!canonical and timestamp 20200623123948 and revision id 581
+ -->
+</div>
