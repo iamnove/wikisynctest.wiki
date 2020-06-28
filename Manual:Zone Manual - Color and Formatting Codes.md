@@ -13,5 +13,5 @@
 </p>
 <pre>	&amp;&lt;color or formating command&gt;
 </pre>
-<div style="padding-top: 30px; padding-bottom: 20px; text-align: left;float:left;width:50%;"><a href="/wiki/Manual:Zone_Manual/The_Reset_Section/The_complete_dragon_station" title="Manual:Zone Manual/The Reset Section/The complete dragon station">Previous: The complete dragon station</a></div>
-<div style="padding-top: 30px; padding-bottom: 20px; text-align: right;float:right;width:50%;"><a href="/wiki/Manual:Zone_Manual/Color_and_Formatting_Codes/Formatting_codes" title="Manual:Zone Manual/Color and Formatting Codes/Formatting codes">Next: Formatting codes</a></div></div>
+<div style="padding-top: 30px; padding-bottom: 20px; text-align: left;float:left;width:50%;"><a href="./Manual:Zone_Manual/The_Reset_Section/The_complete_dragon_station" title="Manual:Zone Manual/The Reset Section/The complete dragon station">Previous: The complete dragon station</a></div>
+<div style="padding-top: 30px; padding-bottom: 20px; text-align: right;float:right;width:50%;"><a href="./Manual:Zone_Manual/Color_and_Formatting_Codes/Formatting_codes" title="Manual:Zone Manual/Color and Formatting Codes/Formatting codes">Next: Formatting codes</a></div></div>

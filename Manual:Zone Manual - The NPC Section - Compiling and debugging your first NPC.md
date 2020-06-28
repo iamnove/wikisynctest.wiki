@@ -156,5 +156,5 @@
 	functions you can use with a NPC and then we will get right into some
 	more complex examples.
 </p>
-<div style="padding-top: 30px; padding-bottom: 20px; text-align: left;float:left;width:50%;"><a href="/wiki/Manual:Zone_Manual/The_NPC_Section/Building_your_first_NPC" title="Manual:Zone Manual/The NPC Section/Building your first NPC">Previous: Building your first NPC</a></div>
-<div style="padding-top: 30px; padding-bottom: 20px; text-align: right;float:right;width:50%;"><a href="/wiki/Manual:Zone_Manual/The_NPC_Section/DIL_functions_for_NPCs" title="Manual:Zone Manual/The NPC Section/DIL functions for NPCs">Next: DIL functions for NPCs</a></div></div>
+<div style="padding-top: 30px; padding-bottom: 20px; text-align: left;float:left;width:50%;"><a href="./Manual:Zone_Manual/The_NPC_Section/Building_your_first_NPC" title="Manual:Zone Manual/The NPC Section/Building your first NPC">Previous: Building your first NPC</a></div>
+<div style="padding-top: 30px; padding-bottom: 20px; text-align: right;float:right;width:50%;"><a href="./Manual:Zone_Manual/The_NPC_Section/DIL_functions_for_NPCs" title="Manual:Zone Manual/The NPC Section/DIL functions for NPCs">Next: DIL functions for NPCs</a></div></div>

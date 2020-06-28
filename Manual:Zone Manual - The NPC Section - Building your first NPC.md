@@ -220,5 +220,5 @@
 	sure to practice debugging your errors the more compiling you do the
 	better you will get.
 </p>
-<div style="padding-top: 30px; padding-bottom: 20px; text-align: left;float:left;width:50%;"><a href="/wiki/Manual:Zone_Manual/The_NPC_Section/NPC_macros" title="Manual:Zone Manual/The NPC Section/NPC macros">Previous: NPC macros</a></div>
-<div style="padding-top: 30px; padding-bottom: 20px; text-align: right;float:right;width:50%;"><a href="/wiki/Manual:Zone_Manual/The_NPC_Section/Compiling_and_debugging_your_first_NPC" title="Manual:Zone Manual/The NPC Section/Compiling and debugging your first NPC">Next: Compiling and debugging your first NPC</a></div></div>
+<div style="padding-top: 30px; padding-bottom: 20px; text-align: left;float:left;width:50%;"><a href="./Manual:Zone_Manual/The_NPC_Section/NPC_macros" title="Manual:Zone Manual/The NPC Section/NPC macros">Previous: NPC macros</a></div>
+<div style="padding-top: 30px; padding-bottom: 20px; text-align: right;float:right;width:50%;"><a href="./Manual:Zone_Manual/The_NPC_Section/Compiling_and_debugging_your_first_NPC" title="Manual:Zone Manual/The NPC Section/Compiling and debugging your first NPC">Next: Compiling and debugging your first NPC</a></div></div>

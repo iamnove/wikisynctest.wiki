@@ -640,5 +640,5 @@
 	The range for speed is from zero to twelve with twelve being the
 	slowest.
 </p>
-<div style="padding-top: 30px; padding-bottom: 20px; text-align: left;float:left;width:50%;"><a href="/wiki/Manual:Zone_Manual/The_Objects_Section" title="Manual:Zone Manual/The Objects Section">Previous: The Objects Section</a></div>
-<div style="padding-top: 30px; padding-bottom: 20px; text-align: right;float:right;width:50%;"><a href="/wiki/Manual:Zone_Manual/The_Objects_Section/Building_your_first_object" title="Manual:Zone Manual/The Objects Section/Building your first object">Next: Building your first object</a></div></div>
+<div style="padding-top: 30px; padding-bottom: 20px; text-align: left;float:left;width:50%;"><a href="./Manual:Zone_Manual/The_Objects_Section" title="Manual:Zone Manual/The Objects Section">Previous: The Objects Section</a></div>
+<div style="padding-top: 30px; padding-bottom: 20px; text-align: right;float:right;width:50%;"><a href="./Manual:Zone_Manual/The_Objects_Section/Building_your_first_object" title="Manual:Zone Manual/The Objects Section/Building your first object">Next: Building your first object</a></div></div>

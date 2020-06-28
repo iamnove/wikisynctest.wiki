@@ -162,5 +162,5 @@
 	#define SPL_TOTAL_RECALL     164
 	#define LAST_SPELL           165
 </pre>
-<div style="padding-top: 30px; padding-bottom: 20px; text-align: left;float:left;width:50%;"><a href="/wiki/Manual:Zone_Manual/Appendices/Skill_definitions_in_values.h" title="Manual:Zone Manual/Appendices/Skill definitions in values.h">Previous: Skill definitions in values.h</a></div>
-<div style="padding-top: 30px; padding-bottom: 20px; text-align: right;float:right;width:50%;"><a href="/wiki/Manual:Zone_Manual" title="Manual:Zone Manual">End of Manual: Table of Contents</a></div></div>
+<div style="padding-top: 30px; padding-bottom: 20px; text-align: left;float:left;width:50%;"><a href="./Manual:Zone_Manual/Appendices/Skill_definitions_in_values.h" title="Manual:Zone Manual/Appendices/Skill definitions in values.h">Previous: Skill definitions in values.h</a></div>
+<div style="padding-top: 30px; padding-bottom: 20px; text-align: right;float:right;width:50%;"><a href="./Manual:Zone_Manual" title="Manual:Zone Manual">End of Manual: Table of Contents</a></div></div>

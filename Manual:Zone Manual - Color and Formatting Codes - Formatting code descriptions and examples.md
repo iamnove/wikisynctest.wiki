@@ -79,5 +79,5 @@
 
 	&amp;fThe X marks the spot!
 </pre>
-<div style="padding-top: 30px; padding-bottom: 20px; text-align: left;float:left;width:50%;"><a href="/wiki/Manual:Zone_Manual/Color_and_Formatting_Codes/Formatting_codes" title="Manual:Zone Manual/Color and Formatting Codes/Formatting codes">Previous: Formatting codes</a></div>
-<div style="padding-top: 30px; padding-bottom: 20px; text-align: right;float:right;width:50%;"><a href="/wiki/Manual:Zone_Manual/Color_and_Formatting_Codes/Color_code_descriptions_and_examples" title="Manual:Zone Manual/Color and Formatting Codes/Color code descriptions and examples">Next: Color code descriptions and examples</a></div></div>
+<div style="padding-top: 30px; padding-bottom: 20px; text-align: left;float:left;width:50%;"><a href="./Manual:Zone_Manual/Color_and_Formatting_Codes/Formatting_codes" title="Manual:Zone Manual/Color and Formatting Codes/Formatting codes">Previous: Formatting codes</a></div>
+<div style="padding-top: 30px; padding-bottom: 20px; text-align: right;float:right;width:50%;"><a href="./Manual:Zone_Manual/Color_and_Formatting_Codes/Color_code_descriptions_and_examples" title="Manual:Zone Manual/Color and Formatting Codes/Color code descriptions and examples">Next: Color code descriptions and examples</a></div></div>

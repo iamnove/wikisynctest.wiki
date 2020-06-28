@@ -858,5 +858,5 @@ So this shop would sell tuborgs.. and every mudday, 15 tuborgs will load
 	                            TAVERN_BUY_PROFIT, TAVERN_MAX_CASH, "", "");
 	end
 </pre>
-<div style="padding-top: 30px; padding-bottom: 20px; text-align: left;float:left;width:50%;"><a href="/wiki/Manual:Zone_Manual/The_NPC_Section/Compiling_and_debugging_your_first_NPC" title="Manual:Zone Manual/The NPC Section/Compiling and debugging your first NPC">Previous: Compiling and debugging your first NPC</a></div>
-<div style="padding-top: 30px; padding-bottom: 20px; text-align: right;float:right;width:50%;"><a href="/wiki/Manual:Zone_Manual/The_NPC_Section/A_more_complex_set_of_NPCs" title="Manual:Zone Manual/The NPC Section/A more complex set of NPCs">Next: A more complex set of NPCs</a></div></div>
+<div style="padding-top: 30px; padding-bottom: 20px; text-align: left;float:left;width:50%;"><a href="./Manual:Zone_Manual/The_NPC_Section/Compiling_and_debugging_your_first_NPC" title="Manual:Zone Manual/The NPC Section/Compiling and debugging your first NPC">Previous: Compiling and debugging your first NPC</a></div>
+<div style="padding-top: 30px; padding-bottom: 20px; text-align: right;float:right;width:50%;"><a href="./Manual:Zone_Manual/The_NPC_Section/A_more_complex_set_of_NPCs" title="Manual:Zone Manual/The NPC Section/A more complex set of NPCs">Next: A more complex set of NPCs</a></div></div>

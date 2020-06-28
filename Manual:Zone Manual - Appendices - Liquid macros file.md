@@ -42,5 +42,5 @@
 	#define LIQ_BRANDY(WEIGHT,CAPACITY,INSIDE,POISON) \
 			LIQ_DEF("golden", WEIGHT,CAPACITY,INSIDE,4,1,6,POISON)
 </pre>
-<div style="padding-top: 30px; padding-bottom: 20px; text-align: left;float:left;width:50%;"><a href="/wiki/Manual:Zone_Manual/Appendices/weapon_definitions_in_values.h" title="Manual:Zone Manual/Appendices/weapon definitions in values.h">Previous: weapon definitions in values.h</a></div>
-<div style="padding-top: 30px; padding-bottom: 20px; text-align: right;float:right;width:50%;"><a href="/wiki/Manual:Zone_Manual/Appendices/Complete_magical_transfers_macros_listing" title="Manual:Zone Manual/Appendices/Complete magical transfers macros listing">Next: Complete magical transfers macros listing</a></div></div>
+<div style="padding-top: 30px; padding-bottom: 20px; text-align: left;float:left;width:50%;"><a href="./Manual:Zone_Manual/Appendices/weapon_definitions_in_values.h" title="Manual:Zone Manual/Appendices/weapon definitions in values.h">Previous: weapon definitions in values.h</a></div>
+<div style="padding-top: 30px; padding-bottom: 20px; text-align: right;float:right;width:50%;"><a href="./Manual:Zone_Manual/Appendices/Complete_magical_transfers_macros_listing" title="Manual:Zone Manual/Appendices/Complete magical transfers macros listing">Next: Complete magical transfers macros listing</a></div></div>

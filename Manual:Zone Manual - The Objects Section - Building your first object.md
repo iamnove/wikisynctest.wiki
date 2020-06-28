@@ -193,5 +193,5 @@
 	we will go over a debugging example and then all the special DIL functions made
 	for objects.
 </p>
-<div style="padding-top: 30px; padding-bottom: 20px; text-align: left;float:left;width:50%;"><a href="/wiki/Manual:Zone_Manual/The_Objects_Section/Object_macros" title="Manual:Zone Manual/The Objects Section/Object macros">Previous: Object macros</a></div>
-<div style="padding-top: 30px; padding-bottom: 20px; text-align: right;float:right;width:50%;"><a href="/wiki/Manual:Zone_Manual/The_Objects_Section/Compiling_and_Debugging_your_first_object" title="Manual:Zone Manual/The Objects Section/Compiling and Debugging your first object">Next: Compiling and Debugging your first object</a></div></div>
+<div style="padding-top: 30px; padding-bottom: 20px; text-align: left;float:left;width:50%;"><a href="./Manual:Zone_Manual/The_Objects_Section/Object_macros" title="Manual:Zone Manual/The Objects Section/Object macros">Previous: Object macros</a></div>
+<div style="padding-top: 30px; padding-bottom: 20px; text-align: right;float:right;width:50%;"><a href="./Manual:Zone_Manual/The_Objects_Section/Compiling_and_Debugging_your_first_object" title="Manual:Zone Manual/The Objects Section/Compiling and Debugging your first object">Next: Compiling and Debugging your first object</a></div></div>

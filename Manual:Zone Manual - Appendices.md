@@ -40,5 +40,5 @@
 	normally you should not bother with them - they are probably
 	set automatically.
 </p>
-<div style="padding-top: 30px; padding-bottom: 20px; text-align: left;float:left;width:50%;"><a href="/wiki/Manual:Zone_Manual/The_DIL_Section" title="Manual:Zone Manual/The DIL Section">Previous: The DIL Section</a></div>
-<div style="padding-top: 30px; padding-bottom: 20px; text-align: right;float:right;width:50%;"><a href="/wiki/Manual:Zone_Manual/Appendices/Reserved_keyword_listing" title="Manual:Zone Manual/Appendices/Reserved keyword listing">Next: Reserved keyword listing</a></div></div>
+<div style="padding-top: 30px; padding-bottom: 20px; text-align: left;float:left;width:50%;"><a href="./Manual:Zone_Manual/The_DIL_Section" title="Manual:Zone Manual/The DIL Section">Previous: The DIL Section</a></div>
+<div style="padding-top: 30px; padding-bottom: 20px; text-align: right;float:right;width:50%;"><a href="./Manual:Zone_Manual/Appendices/Reserved_keyword_listing" title="Manual:Zone Manual/Appendices/Reserved keyword listing">Next: Reserved keyword listing</a></div></div>

@@ -203,5 +203,5 @@
 	very basic rooms.  The next few sections will teach you some of the more
 	interesting things you can do when making your rooms.
 </p>
-<div style="padding-top: 30px; padding-bottom: 20px; text-align: left;float:left;width:50%;"><a href="/wiki/Manual:Zone_Manual/The_Room_Section/Building_your_first_room" title="Manual:Zone Manual/The Room Section/Building your first room">Previous: Building your first room</a></div>
-<div style="padding-top: 30px; padding-bottom: 20px; text-align: right;float:right;width:50%;"><a href="/wiki/Manual:Zone_Manual/The_Room_Section/DIL_functions_for_rooms" title="Manual:Zone Manual/The Room Section/DIL functions for rooms">Next: DIL functions for rooms</a></div></div>
+<div style="padding-top: 30px; padding-bottom: 20px; text-align: left;float:left;width:50%;"><a href="./Manual:Zone_Manual/The_Room_Section/Building_your_first_room" title="Manual:Zone Manual/The Room Section/Building your first room">Previous: Building your first room</a></div>
+<div style="padding-top: 30px; padding-bottom: 20px; text-align: right;float:right;width:50%;"><a href="./Manual:Zone_Manual/The_Room_Section/DIL_functions_for_rooms" title="Manual:Zone Manual/The Room Section/DIL functions for rooms">Next: DIL functions for rooms</a></div></div>

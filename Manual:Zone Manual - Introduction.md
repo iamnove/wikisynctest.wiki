@@ -74,5 +74,5 @@ are topics covered by this book.
 <li>Writing Objects</li>
 <li>Writing Monsters</li>
 <li>Doing the resets</li></ul>
-<div style="padding-top: 30px; padding-bottom: 20px; text-align: left;float:left;width:50%;"><a href="/wiki/Manual:Zone_Manual" title="Manual:Zone Manual">Previous: Table of Contents</a></div>
-<div style="padding-top: 30px; padding-bottom: 20px; text-align: right;float:right;width:50%;"><a href="/wiki/Manual:Zone_Manual/General_Compiler_Information" title="Manual:Zone Manual/General Compiler Information">Next: General Compiler Information</a></div></div>
+<div style="padding-top: 30px; padding-bottom: 20px; text-align: left;float:left;width:50%;"><a href="./Manual:Zone_Manual" title="Manual:Zone Manual">Previous: Table of Contents</a></div>
+<div style="padding-top: 30px; padding-bottom: 20px; text-align: right;float:right;width:50%;"><a href="./Manual:Zone_Manual/General_Compiler_Information" title="Manual:Zone Manual/General Compiler Information">Next: General Compiler Information</a></div></div>
