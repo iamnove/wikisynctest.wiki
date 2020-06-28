@@ -6,6 +6,8 @@ Currently the home page is excluded from sync.
 
 That way you can maintain a clean structure for front page links to the other sections.
 
+Don't edit pages here, do it on the real wiki.
+
 ## The Game
 * [Game Mechanics](../wiki/Manual:Game-Mechanics)
 
