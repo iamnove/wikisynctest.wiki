@@ -5,7 +5,7 @@
 <p><a href="/wiki/Manual:DIL_Manual/Making_a_Program" title="Manual:DIL Manual/Making a Program">Making a Program</a>
 </p><p><a href="/wiki/Manual:DIL_Manual/Data_Types" title="Manual:DIL Manual/Data Types">Data Types</a>
 </p>
-<pre> <a href="Manual:DIL-Manual - string" title="Manual:DIL Manual/string">string</a>
+<pre> <a href="Manual:DIL-Manual---string" title="Manual:DIL Manual/string">string</a>
  <a href="/wiki/Manual:DIL_Manual/stringlist" title="Manual:DIL Manual/stringlist">stringlist</a>
  <a href="/wiki/Manual:DIL_Manual/integer" title="Manual:DIL Manual/integer">integer</a>
  <a href="/wiki/Manual:DIL_Manual/integerlist" title="Manual:DIL Manual/integerlist">integerlist</a>
