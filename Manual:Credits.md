@@ -42,4 +42,6 @@
 </p>
 <ul><li>Jason 'Opie' Babo [Opie] for getting the DIKU team to re-release on LGPL and starting the chain reaction that led to coding on and the release of DikuMUD III.</li>
 <li>Damien Davison [Nove] - For putting up this amazing Wiki, converting and streamlining old docs, and syncing with GitHUB</li>
-<li>Laurie Capozza [Aja] - For helping to upgrade venerable documentation and sparring on improvements for DIKU III.</li></ul></div>
+<li>Laurie Capozza [Aja] - For helping to upgrade venerable documentation and sparring on improvements for DIKU III.</li></ul>
+<p>Test
+</p></div>
