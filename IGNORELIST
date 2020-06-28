@@ -1,5 +1,4 @@
 #One file per line. Don't put whitespace here.
 IGNORELIST
-.deleted/
 .git/
 Home.md
