@@ -200,5 +200,5 @@
 	#define RACE_FISH           7998
 	#define RACE_OTHER_MARINE   7999
 </pre>
-<div style="padding-top: 30px; padding-bottom: 20px; text-align: left;float:left;width:50%;"><a href="./Manual:Zone_Manual/Appendices/Reserved_keyword_listing" title="Manual:Zone Manual/Appendices/Reserved keyword listing">Previous: Reserved keyword listing</a></div>
-<div style="padding-top: 30px; padding-bottom: 20px; text-align: right;float:right;width:50%;"><a href="./Manual:Zone_Manual/Appendices/weapon_definitions_in_values.h" title="Manual:Zone Manual/Appendices/weapon definitions in values.h">Next: weapon definitions in values.h</a></div></div>
+<div style="padding-top: 30px; padding-bottom: 20px; text-align: left;float:left;width:50%;"><a href="./Manual:Zone-Manual-Appendices-Reserved-keyword-listing" title="Manual:Zone Manual/Appendices/Reserved keyword listing">Previous: Reserved keyword listing</a></div>
+<div style="padding-top: 30px; padding-bottom: 20px; text-align: right;float:right;width:50%;"><a href="./Manual:Zone-Manual-Appendices-weapon-definitions-in-values.h" title="Manual:Zone Manual/Appendices/weapon definitions in values.h">Next: weapon definitions in values.h</a></div></div>

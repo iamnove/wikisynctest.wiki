@@ -136,5 +136,5 @@
 		define the basic unit building blocks you will use for rooms,
 		objects, and NPCs and start you off on compiling.
 </p>
-<div style="padding-top: 30px; padding-bottom: 20px; text-align: left;float:left;width:50%;"><a href="./Manual:Zone_Manual/Zone_Source_File" title="Manual:Zone Manual/Zone Source File">Previous: Zone Source File</a></div>
-<div style="padding-top: 30px; padding-bottom: 20px; text-align: right;float:right;width:50%;"><a href="./Manual:Zone_Manual/Unit_Building_Blocks" title="Manual:Zone Manual/Unit Building Blocks">Next: Unit Building Blocks</a></div></div>
+<div style="padding-top: 30px; padding-bottom: 20px; text-align: left;float:left;width:50%;"><a href="./Manual:Zone-Manual-Zone-Source-File" title="Manual:Zone Manual/Zone Source File">Previous: Zone Source File</a></div>
+<div style="padding-top: 30px; padding-bottom: 20px; text-align: right;float:right;width:50%;"><a href="./Manual:Zone-Manual-Unit-Building-Blocks" title="Manual:Zone Manual/Unit Building Blocks">Next: Unit Building Blocks</a></div></div>

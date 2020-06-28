@@ -172,5 +172,5 @@
 	   lastf   TIF_SPEED_BETTER   \
 	   applyf  APF_SPEED;
 </pre>
-<div style="padding-top: 30px; padding-bottom: 20px; text-align: left;float:left;width:50%;"><a href="./Manual:Zone_Manual/Appendices/Liquid_macros_file" title="Manual:Zone Manual/Appendices/Liquid macros file">Previous: Liquid macros file</a></div>
-<div style="padding-top: 30px; padding-bottom: 20px; text-align: right;float:right;width:50%;"><a href="./Manual:Zone_Manual/Appendices/Skill_definitions_in_values.h" title="Manual:Zone Manual/Appendices/Skill definitions in values.h">Next: Skill definitions in values.h</a></div></div>
+<div style="padding-top: 30px; padding-bottom: 20px; text-align: left;float:left;width:50%;"><a href="./Manual:Zone-Manual-Appendices-Liquid-macros-file" title="Manual:Zone Manual/Appendices/Liquid macros file">Previous: Liquid macros file</a></div>
+<div style="padding-top: 30px; padding-bottom: 20px; text-align: right;float:right;width:50%;"><a href="./Manual:Zone-Manual-Appendices-Skill-definitions-in-values.h" title="Manual:Zone Manual/Appendices/Skill definitions in values.h">Next: Skill definitions in values.h</a></div></div>

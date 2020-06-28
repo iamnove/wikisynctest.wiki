@@ -155,5 +155,5 @@
 	name.  It would be a good idea to try and get this zone into your server
 	and lay with the object a bit so when you get to (Link to objcomplex) you will be ready for anything.
 </p>
-<div style="padding-top: 30px; padding-bottom: 20px; text-align: left;float:left;width:50%;"><a href="./Manual:Zone_Manual/The_Objects_Section/Building_your_first_object" title="Manual:Zone Manual/The Objects Section/Building your first object">Previous: Building your first object</a></div>
-<div style="padding-top: 30px; padding-bottom: 20px; text-align: right;float:right;width:50%;"><a href="./Manual:Zone_Manual/The_Objects_Section/DIL_functions_for_objects" title="Manual:Zone Manual/The Objects Section/DIL functions for objects">Next: DIL functions for objects</a></div></div>
+<div style="padding-top: 30px; padding-bottom: 20px; text-align: left;float:left;width:50%;"><a href="./Manual:Zone-Manual-The-Objects-Section-Building-your-first-object" title="Manual:Zone Manual/The Objects Section/Building your first object">Previous: Building your first object</a></div>
+<div style="padding-top: 30px; padding-bottom: 20px; text-align: right;float:right;width:50%;"><a href="./Manual:Zone-Manual-The-Objects-Section-DIL-functions-for-objects" title="Manual:Zone Manual/The Objects Section/DIL functions for objects">Next: DIL functions for objects</a></div></div>

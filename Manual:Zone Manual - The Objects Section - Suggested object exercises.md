@@ -16,5 +16,5 @@
 	can be locked that contains food, drink, a pile of silver pieces, and a
 	pile of iron pieces.
 </p>
-<div style="padding-top: 30px; padding-bottom: 20px; text-align: left;float:left;width:50%;"><a href="./Manual:Zone_Manual/The_Objects_Section/Dragon_station_with_rooms_NPCs_and_objects" title="Manual:Zone Manual/The Objects Section/Dragon station with rooms NPCs and objects">Previous: Dragon station with rooms, NPCs, and objects</a></div>
-<div style="padding-top: 30px; padding-bottom: 20px; text-align: right;float:right;width:50%;"><a href="./Manual:Zone_Manual/The_Reset_Section" title="Manual:Zone Manual/The Reset Section">Next: The Reset Section</a></div></div>
+<div style="padding-top: 30px; padding-bottom: 20px; text-align: left;float:left;width:50%;"><a href="./Manual:Zone-Manual-The-Objects-Section-Dragon-station-with-rooms-NPCs-and-objects" title="Manual:Zone Manual/The Objects Section/Dragon station with rooms NPCs and objects">Previous: Dragon station with rooms, NPCs, and objects</a></div>
+<div style="padding-top: 30px; padding-bottom: 20px; text-align: right;float:right;width:50%;"><a href="./Manual:Zone-Manual-The-Reset-Section" title="Manual:Zone Manual/The Reset Section">Next: The Reset Section</a></div></div>

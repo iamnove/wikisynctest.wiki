@@ -83,5 +83,5 @@
 	and look through the DIL reference before asking a lot of questions
 	because many of the questions may be answered already.
 </p>
-<div style="padding-top: 30px; padding-bottom: 20px; text-align: left;float:left;width:50%;"><a href="./Manual:Zone_Manual/Color_and_Formatting_Codes/Color_code_descriptions_and_examples" title="Manual:Zone Manual/Color and Formatting Codes/Color code descriptions and examples">Previous: Color code descriptions and examples</a></div>
-<div style="padding-top: 30px; padding-bottom: 20px; text-align: right;float:right;width:50%;"><a href="./Manual:Zone_Manual/Appendices" title="Manual:Zone Manual/Appendices">Next: Appendices</a></div></div>
+<div style="padding-top: 30px; padding-bottom: 20px; text-align: left;float:left;width:50%;"><a href="./Manual:Zone-Manual-Color-and-Formatting-Codes-Color-code-descriptions-and-examples" title="Manual:Zone Manual/Color and Formatting Codes/Color code descriptions and examples">Previous: Color code descriptions and examples</a></div>
+<div style="padding-top: 30px; padding-bottom: 20px; text-align: right;float:right;width:50%;"><a href="./Manual:Zone-Manual-Appendices" title="Manual:Zone Manual/Appendices">Next: Appendices</a></div></div>

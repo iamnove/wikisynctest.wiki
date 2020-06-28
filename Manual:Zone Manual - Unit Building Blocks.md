@@ -179,5 +179,5 @@
 		to learn how to put these fields to work for each of the three unit
 		types and you will be off and running.
 </p>
-<div style="padding-top: 30px; padding-bottom: 20px; text-align: left;float:left;width:50%;"><a href="./Manual:Zone_Manual/Zone_Source_File/Zone_information_section" title="Manual:Zone Manual/Zone Source File/Zone information section">Previous: Zone information section</a></div>
-<div style="padding-top: 30px; padding-bottom: 20px; text-align: right;float:right;width:50%;"><a href="./Manual:Zone_Manual/The_Room_Section" title="Manual:Zone Manual/The Room Section">Next: The Room Section</a></div></div>
+<div style="padding-top: 30px; padding-bottom: 20px; text-align: left;float:left;width:50%;"><a href="./Manual:Zone-Manual-Zone-Source-File-Zone-information-section" title="Manual:Zone Manual/Zone Source File/Zone information section">Previous: Zone information section</a></div>
+<div style="padding-top: 30px; padding-bottom: 20px; text-align: right;float:right;width:50%;"><a href="./Manual:Zone-Manual-The-Room-Section" title="Manual:Zone Manual/The Room Section">Next: The Room Section</a></div></div>
