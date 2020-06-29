@@ -1,7 +1,7 @@
 <div class="mw-parser-output"><p><br />
 <span id="ops"></span>
 </p>
- <h3><span class="mw-headline" id="Operators:"><b>Operators:</b></span></h3>
+ <h3><span class="mw-headline" id="Operators:">Operators:</span></h3>
 <pre>  DIL features many other operators. For integers,
   '&lt;', '&gt;', '&lt;=', '&gt;=', '!=' '==' signify less than,
   greater than, less or equal, greater or equal, not equal,

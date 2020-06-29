@@ -1,7 +1,7 @@
 <div class="mw-parser-output"><p><br />
 <span id="express"></span>
 </p>
- <h3><span class="mw-headline" id="Expressions:"><b>Expressions:</b></span></h3>
+ <h3><span class="mw-headline" id="Expressions:">Expressions:</span></h3>
 <pre>  The expressions used in assignment can return any
   of the types you can declare variables. Also they might return
   fail or null. An expression returning fail will not result

@@ -3,22 +3,22 @@
 </p>
  <div id="toc" class="toc"><input type="checkbox" role="button" id="toctogglecheckbox" class="toctogglecheckbox" style="display:none" /><div class="toctitle" lang="en" dir="ltr"><h2>Contents</h2><span class="toctogglespan"><label class="toctogglelabel" for="toctogglecheckbox"></label></span></div>
 <ul>
-<li class="toclevel-1"><a href="#Making-a-program"><span class="tocnumber">1</span> <span class="toctext"><b>Making a program:</b></span></a></li>
-<li class="toclevel-1"><a href="#Data-Types"><span class="tocnumber">2</span> <span class="toctext"><b>Data Types:</b></span></a></li>
-<li class="toclevel-1"><a href="#Messages"><span class="tocnumber">3</span> <span class="toctext"><b>Messages:</b></span></a></li>
-<li class="toclevel-1"><a href="#Built-in-Variables"><span class="tocnumber">4</span> <span class="toctext"><b>Built-in Variables:</b></span></a></li>
-<li class="toclevel-1"><a href="#DIL-constructs"><span class="tocnumber">5</span> <span class="toctext"><b>DIL constructs:</b></span></a></li>
-<li class="toclevel-1"><a href="#Assignment"><span class="tocnumber">6</span> <span class="toctext"><b>Assignment:</b></span></a></li>
-<li class="toclevel-1"><a href="#Expressions"><span class="tocnumber">7</span> <span class="toctext"><b>Expressions:</b></span></a></li>
-<li class="toclevel-1"><a href="#Operators"><span class="tocnumber">8</span> <span class="toctext"><b>Operators:</b></span></a></li>
+<li class="toclevel-1"><a href="#Making-a-program"><span class="tocnumber">1</span> <span class="toctext">Making a program:</span></a></li>
+<li class="toclevel-1"><a href="#Data-Types"><span class="tocnumber">2</span> <span class="toctext">Data Types:</span></a></li>
+<li class="toclevel-1"><a href="#Messages"><span class="tocnumber">3</span> <span class="toctext">Messages:</span></a></li>
+<li class="toclevel-1"><a href="#Built-in-Variables"><span class="tocnumber">4</span> <span class="toctext">Built-in Variables:</span></a></li>
+<li class="toclevel-1"><a href="#DIL-constructs"><span class="tocnumber">5</span> <span class="toctext">DIL constructs:</span></a></li>
+<li class="toclevel-1"><a href="#Assignment"><span class="tocnumber">6</span> <span class="toctext">Assignment:</span></a></li>
+<li class="toclevel-1"><a href="#Expressions"><span class="tocnumber">7</span> <span class="toctext">Expressions:</span></a></li>
+<li class="toclevel-1"><a href="#Operators"><span class="tocnumber">8</span> <span class="toctext">Operators:</span></a></li>
 <li class="toclevel-1"><a href="#Functions"><span class="tocnumber">9</span> <span class="toctext">Functions:</span></a></li>
-<li class="toclevel-1"><a href="#Fields"><span class="tocnumber">10</span> <span class="toctext"><b>Fields</b></span></a></li>
+<li class="toclevel-1"><a href="#Fields"><span class="tocnumber">10</span> <span class="toctext">Fields</span></a></li>
 <li class="toclevel-1"><a href="#Built-In-Functions"><span class="tocnumber">11</span> <span class="toctext">Built-In Functions:</span></a></li>
 <li class="toclevel-1"><a href="#Built-In-Procedures"><span class="tocnumber">12</span> <span class="toctext">Built-In Procedures:</span></a></li>
 </ul>
 </div>
 
-<h3><span class="mw-headline" id="Making_a_program:"><b>Making a program:</b></span></h3>
+<h3><span class="mw-headline" id="Making_a_program:">Making a program:</span></h3>
 <pre>  You define your DIL programs within your zone file. Each program you make is a
 *template*. Such a template must be equipped with a unique name (for that zone).
 Templates can either be defined in a new %dil section, just below the %zone
@@ -101,7 +101,7 @@ to the unit who owns the DIL program) (see the secure / unsecure functions).
 <p><br />
 <span id="types"></span>
 </p>
- <h3><span class="mw-headline" id="Data_Types:"><b>Data Types:</b></span></h3>
+ <h3><span class="mw-headline" id="Data_Types:">Data Types:</span></h3>
 <pre>DIL supports a fixed set of types you can use and manipulate. Through these, you
 can get and manipulate information about almost anything in the game. The types
 are listed below:
@@ -617,7 +617,7 @@ dilend
 <p><br />
 <span id="messies"></span>
 </p>
- <h3><span class="mw-headline" id="Messages:"><b>Messages:</b></span></h3>
+ <h3><span class="mw-headline" id="Messages:">Messages:</span></h3>
 <pre>  In DIL, a program attached to a unit gets activated when the program receives
 a message. In order to save CPU usage, there are a number of different message
 categories which can cause activation of a program.  The 'wait()' commands first
@@ -977,7 +977,7 @@ reasonable minimum, and you should NEVER use the time-consuming findxxx-function
 <p><br />
 <span id="built_in"></span>
 </p>
- <h3><span class="mw-headline" id="Built-in_Variables:"><b>Built-in Variables:</b></span></h3>
+ <h3><span class="mw-headline" id="Built-in_Variables:">Built-in Variables:</span></h3>
 <p><br />
 <span id="cmdstr"></span>
 </p>
@@ -1140,7 +1140,7 @@ reasonable minimum, and you should NEVER use the time-consuming findxxx-function
 <p><br />
 <span id="const"></span>
 </p>
- <h3><span class="mw-headline" id="DIL_constructs:"><b>DIL constructs:</b></span></h3>
+ <h3><span class="mw-headline" id="DIL_constructs:">DIL constructs:</span></h3>
 <pre>DIL offers a set of construct for you to program with.
 </pre>
 <pre>---~---~---~---~---~---~---~---~---
@@ -1406,7 +1406,7 @@ It is often used in this context
 <p><br />
 <span id="assgn"></span>
 </p>
- <h3><span class="mw-headline" id="Assignment:"><b>Assignment:</b></span></h3>
+ <h3><span class="mw-headline" id="Assignment:">Assignment:</span></h3>
 <pre>    You can assign values to the variables you declare
     in your 'var' section, and some of the built-in
     variables. This is  done by the ':=' operator.
@@ -1437,7 +1437,7 @@ It is often used in this context
 <p><br />
 <span id="express"></span>
 </p>
- <h3><span class="mw-headline" id="Expressions:"><b>Expressions:</b></span></h3>
+ <h3><span class="mw-headline" id="Expressions:">Expressions:</span></h3>
 <pre>  The expressions used in assignment can return any
   of the types you can declare variables. Also they might return
   fail or null. An expression returning fail will not result
@@ -1473,7 +1473,7 @@ It is often used in this context
 <p><br />
 <span id="ops"></span>
 </p>
- <h3><span class="mw-headline" id="Operators:"><b>Operators:</b></span></h3>
+ <h3><span class="mw-headline" id="Operators:">Operators:</span></h3>
 <pre>  DIL features many other operators. For integers,
   '&lt;', '&gt;', '&lt;=', '&gt;=', '!=' '==' signify less than,
   greater than, less or equal, greater or equal, not equal,
@@ -1679,7 +1679,7 @@ It is often used in this context
 <p><br />
 <span id="fields"></span>
 </p>
- <h3><span class="mw-headline" id="Fields"><b>Fields</b></span></h3>
+ <h3><span class="mw-headline" id="Fields">Fields</span></h3>
 <pre>The 'extraptr' and 'unitptr' types contain information which is available to
 you by using fields. For example (self is a unitptr), self.inside is a
 unitptr to what is inside the 'self' unit. (Hence '.inside' is the field).

@@ -1,7 +1,7 @@
 <div class="mw-parser-output"><p><br />
 <span id="fields"></span>
 </p>
- <h3><span class="mw-headline" id="Fields"><b>Fields</b></span></h3>
+ <h3><span class="mw-headline" id="Fields">Fields</span></h3>
 <pre>The 'extraptr' and 'unitptr' types contain information which is available to
 you by using fields. For example (self is a unitptr), self.inside is a
 unitptr to what is inside the 'self' unit. (Hence '.inside' is the field).

@@ -1,7 +1,7 @@
 <div class="mw-parser-output"><p><br />
 <span id="messies"></span>
 </p>
- <h3><span class="mw-headline" id="Messages:"><b>Messages:</b></span></h3>
+ <h3><span class="mw-headline" id="Messages:">Messages:</span></h3>
 <pre>  In DIL, a program attached to a unit gets activated when the program receives
 a message. In order to save CPU usage, there are a number of different message
 categories which can cause activation of a program.  The 'wait()' commands first

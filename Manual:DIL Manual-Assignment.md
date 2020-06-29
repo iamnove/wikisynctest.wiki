@@ -1,7 +1,7 @@
 <div class="mw-parser-output"><p><br />
 <span id="assgn"></span>
 </p>
- <h3><span class="mw-headline" id="Assignment:"><b>Assignment:</b></span></h3>
+ <h3><span class="mw-headline" id="Assignment:">Assignment:</span></h3>
 <pre>    You can assign values to the variables you declare
     in your 'var' section, and some of the built-in
     variables. This is  done by the ':=' operator.

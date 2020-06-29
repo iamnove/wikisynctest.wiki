@@ -1,7 +1,7 @@
 <div class="mw-parser-output"><p><br />
 <span id="making"></span>
 </p>
- <h3><span class="mw-headline" id="Making_a_program:"><b>Making a program:</b></span></h3>
+ <h3><span class="mw-headline" id="Making_a_program:">Making a program:</span></h3>
 <pre>  You define your DIL programs within your zone file. Each program you make is a
 *template*. Such a template must be equipped with a unique name (for that zone).
 Templates can either be defined in a new %dil section, just below the %zone
