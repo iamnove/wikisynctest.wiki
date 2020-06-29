@@ -12,7 +12,7 @@
 </ul>
 </div>
 
-<h3><span class="mw-headline" id="Special_reset_functions">Special reset functions</span><span class="mw-editsection"><span class="mw-editsection-bracket">[</span><a href="/index.php?title=Manual:Zone_Manual/The_Reset_Section/Special_reset_functions&amp;action=edit&amp;section=1" title="Edit section: Special reset functions">edit</a><span class="mw-editsection-bracket">]</span></span></h3>
+<h3><span class="mw-headline" id="Special_reset_functions">Special reset functions</span></h3>
 <p>	Now that we have gone over the basic load and equip commands we
 	have some special commands that you can add to them to make them do more
 	interesting things.  Sometimes when doing resets you don't always want
@@ -22,7 +22,7 @@
 	old one.  All these things and more can be accomplished with the reset
 	section.
 </p>
-<h4><span class="mw-headline" id="The_complete_directive.">The complete directive.</span><span class="mw-editsection"><span class="mw-editsection-bracket">[</span><a href="/index.php?title=Manual:Zone_Manual/The_Reset_Section/Special_reset_functions&amp;action=edit&amp;section=2" title="Edit section: The complete directive.">edit</a><span class="mw-editsection-bracket">]</span></span></h4>
+<h4><span class="mw-headline" id="The_complete_directive.">The complete directive.</span></h4>
 <p>	The 'load' and 'equip' commands have one more argument that can be
 	placed at the end of them to make them act a bit different.the complete
 	directive. In the case where this directive is placed at the end
@@ -45,7 +45,7 @@
 	complete directive (because the bag would then not be complete, and thus the
 	captain would not be complete).
 </p>
-<h4><span class="mw-headline" id="The_follow_command">The follow command</span><span class="mw-editsection"><span class="mw-editsection-bracket">[</span><a href="/index.php?title=Manual:Zone_Manual/The_Reset_Section/Special_reset_functions&amp;action=edit&amp;section=3" title="Edit section: The follow command">edit</a><span class="mw-editsection-bracket">]</span></span></h4>
+<h4><span class="mw-headline" id="The_follow_command">The follow command</span></h4>
 <p>	Once you load a NPC you may want that NPC to follow another NPC.
 	  That is what the 'follow' command is for.  The following is the format
 	  of the 'follow' command
@@ -103,7 +103,7 @@
 <p>This example would load two guards that are fully dressed and
 	they would start following the captain which is also loaded.
 </p>
-<h4><span class="mw-headline" id="The_purge_command">The purge command</span><span class="mw-editsection"><span class="mw-editsection-bracket">[</span><a href="/index.php?title=Manual:Zone_Manual/The_Reset_Section/Special_reset_functions&amp;action=edit&amp;section=4" title="Edit section: The purge command">edit</a><span class="mw-editsection-bracket">]</span></span></h4>
+<h4><span class="mw-headline" id="The_purge_command">The purge command</span></h4>
 <p>	There are times when you want to clean up a room.  This can be
 	done very easy by using the <b>purge</b>.  The following is
 	the format of the purge command.
@@ -117,7 +117,7 @@
 </p>
 <pre>	purge jail
 </pre>
-<h4><span class="mw-headline" id="The_random_command">The random command</span><span class="mw-editsection"><span class="mw-editsection-bracket">[</span><a href="/index.php?title=Manual:Zone_Manual/The_Reset_Section/Special_reset_functions&amp;action=edit&amp;section=5" title="Edit section: The random command">edit</a><span class="mw-editsection-bracket">]</span></span></h4>
+<h4><span class="mw-headline" id="The_random_command">The random command</span></h4>
 <p>	If you ever want to load something only some of the time.  There
 	is a built in <b>random</b> command that allows you to pick
 	the percentage of the time that the item will load.  The random command
@@ -143,7 +143,7 @@
 	    }
 	}
 </pre>
-<h4><span class="mw-headline" id="The_remove_command">The remove command</span><span class="mw-editsection"><span class="mw-editsection-bracket">[</span><a href="/index.php?title=Manual:Zone_Manual/The_Reset_Section/Special_reset_functions&amp;action=edit&amp;section=6" title="Edit section: The remove command">edit</a><span class="mw-editsection-bracket">]</span></span></h4>
+<h4><span class="mw-headline" id="The_remove_command">The remove command</span></h4>
 <p>	Many times players take items out of containers like chests or
 	steal items from your NPCs and leave them naked.  If the NPC is not dead
 	the resets don't reload them therefore your NPCs will stand there empty

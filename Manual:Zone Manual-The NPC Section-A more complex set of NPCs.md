@@ -13,7 +13,7 @@
 </ul>
 </div>
 
-<h3><span class="mw-headline" id="A_more_complex_set_of_NPCs">A more complex set of NPCs</span><span class="mw-editsection"><span class="mw-editsection-bracket">[</span><a href="/index.php?title=Manual:Zone_Manual/The_NPC_Section/A_more_complex_set_of_NPCs&amp;action=edit&amp;section=1" title="Edit section: A more complex set of NPCs">edit</a><span class="mw-editsection-bracket">]</span></span></h3>
+<h3><span class="mw-headline" id="A_more_complex_set_of_NPCs">A more complex set of NPCs</span></h3>
 <p>	In the last sections you learned all the fields and how to make a basic NPC.
 	In this section we will use the information from the last sections to
 	create some more unique NPCs for our dragon station zone There is not a
@@ -21,7 +21,7 @@
 	section and adding some flags to the NPCs to make them act
 	different.
 </p>
-<h4><span class="mw-headline" id="Magic_casting_NPC">Magic casting NPC</span><span class="mw-editsection"><span class="mw-editsection-bracket">[</span><a href="/index.php?title=Manual:Zone_Manual/The_NPC_Section/A_more_complex_set_of_NPCs&amp;action=edit&amp;section=2" title="Edit section: Magic casting NPC">edit</a><span class="mw-editsection-bracket">]</span></span></h4>
+<h4><span class="mw-headline" id="Magic_casting_NPC">Magic casting NPC</span></h4>
 <p>	The basic Dragon we made in the (Link to npcbasic) looks
 	like a real dragon but it is a bit boring when you fight a dragon and
 	don't get toasted by an acid or fire spell or two.  in (Link to npcdilfunc) the 'combat_magic' function was described.  This
@@ -131,7 +131,7 @@
 	make because we let the macro set all the other values we just described
 	the NPC and set the macro.
 </p>
-<h4><span class="mw-headline" id="A_wandering_janitor">A wandering janitor</span><span class="mw-editsection"><span class="mw-editsection-bracket">[</span><a href="/index.php?title=Manual:Zone_Manual/The_NPC_Section/A_more_complex_set_of_NPCs&amp;action=edit&amp;section=3" title="Edit section: A wandering janitor">edit</a><span class="mw-editsection-bracket">]</span></span></h4>
+<h4><span class="mw-headline" id="A_wandering_janitor">A wandering janitor</span></h4>
 <p>	Our space station is nice but we wouldn't want a lot of people
 	coming to visit if we didn't have a janitor to walk around cleaning up.
 	Dragons most likely wouldn't be low life enough to be Janitors so I
@@ -202,7 +202,7 @@
 <p>As you can see you can combine the DIL functions you learned in
 	(Link to npcdilfunc) to make your NPC do more than one thing.
 </p>
-<h4><span class="mw-headline" id="Creating_a_teacher">Creating a teacher</span><span class="mw-editsection"><span class="mw-editsection-bracket">[</span><a href="/index.php?title=Manual:Zone_Manual/The_NPC_Section/A_more_complex_set_of_NPCs&amp;action=edit&amp;section=4" title="Edit section: Creating a teacher">edit</a><span class="mw-editsection-bracket">]</span></span></h4>
+<h4><span class="mw-headline" id="Creating_a_teacher">Creating a teacher</span></h4>
 <p>	Setting up teachers on valhalla is harder and more strict formed
 	than most things in the game.  The reason is the way you set them up is
 	to use an old form of functions called special.  In the future guilds
@@ -263,7 +263,7 @@
 	teacher will use when a person is trying to train.  There are seven acts
 	total and they are as follows:
 </p>
-<h4><span class="mw-headline" id="Teacher_acts">Teacher acts</span><span class="mw-editsection"><span class="mw-editsection-bracket">[</span><a href="/index.php?title=Manual:Zone_Manual/The_NPC_Section/A_more_complex_set_of_NPCs&amp;action=edit&amp;section=5" title="Edit section: Teacher acts">edit</a><span class="mw-editsection-bracket">]</span></span></h4>
+<h4><span class="mw-headline" id="Teacher_acts">Teacher acts</span></h4>
 <dl><dt>Line 1</dt>
 <dd>This line is displayed when the player makes a mistake in typing the name of an entity, whether or not it is actually offered at the teacher.</dd>
 <dt>Line 2</dt>
@@ -516,7 +516,7 @@
 	  4;   80; Charisma                      ;  18; 18000;  14;       0;
 	"
 </pre>
-<h4><span class="mw-headline" id="Guild_master_functions">Guild master functions</span><span class="mw-editsection"><span class="mw-editsection-bracket">[</span><a href="/index.php?title=Manual:Zone_Manual/The_NPC_Section/A_more_complex_set_of_NPCs&amp;action=edit&amp;section=6" title="Edit section: Guild master functions">edit</a><span class="mw-editsection-bracket">]</span></span></h4>
+<h4><span class="mw-headline" id="Guild_master_functions">Guild master functions</span></h4>
 <p>	When you make a guild you have to make a guild master for it.  This
 	NPC will let people join and leave the guild and it also gives titles.
 	To create a guild master you need to use three 'special' functions.  The
@@ -637,7 +637,7 @@
 <p>Put all three of these functions on your NPC and your all set you
 	have a guild master.
 </p>
-<h4><span class="mw-headline" id="NPC_banker">NPC banker</span><span class="mw-editsection"><span class="mw-editsection-bracket">[</span><a href="/index.php?title=Manual:Zone_Manual/The_NPC_Section/A_more_complex_set_of_NPCs&amp;action=edit&amp;section=7" title="Edit section: NPC banker">edit</a><span class="mw-editsection-bracket">]</span></span></h4>
+<h4><span class="mw-headline" id="NPC_banker">NPC banker</span></h4>
 <p>	The banker function is the easiest 'special' function there is to
 	use.  The following placed on an NPC will make a banker:
 </p>

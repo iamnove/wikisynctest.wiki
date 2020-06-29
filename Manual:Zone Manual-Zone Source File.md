@@ -1,4 +1,4 @@
-<div class="mw-parser-output"><h2><span class="mw-headline" id="Zone_source_file">Zone source file</span><span class="mw-editsection"><span class="mw-editsection-bracket">[</span><a href="/index.php?title=Manual:Zone_Manual/Zone_Source_File&amp;action=edit&amp;section=1" title="Edit section: Zone source file">edit</a><span class="mw-editsection-bracket">]</span></span></h2>
+<div class="mw-parser-output"><h2><span class="mw-headline" id="Zone_source_file">Zone source file</span></h2>
 <p>		In this chapter we will define all the sections of a zone file
 		and go in-depth on the zone info section.  Once complete with this
 		chapter you should be able to create an empty yet compilable zone.
@@ -26,7 +26,7 @@
 	must tell the compiler you are done the special symbol '%end'
 	must be placed at the end of the zone for this reason.
 </p>
-<h3><span class="mw-headline" id="Definition_types">Definition types</span><span class="mw-editsection"><span class="mw-editsection-bracket">[</span><a href="/index.php?title=Manual:Zone_Manual/Zone_Source_File&amp;action=edit&amp;section=2" title="Edit section: Definition types">edit</a><span class="mw-editsection-bracket">]</span></span></h3>
+<h3><span class="mw-headline" id="Definition_types">Definition types</span></h3>
 <p>		When creating your zone there are six main building blocks.
 		We call these definition types.  Each type represents some kind of
 		data you want the compiler to be able to recognize.  These data

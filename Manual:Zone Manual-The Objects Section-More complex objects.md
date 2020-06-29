@@ -14,14 +14,14 @@
 </ul>
 </div>
 
-<h3><span class="mw-headline" id="More_complex_objects">More complex objects</span><span class="mw-editsection"><span class="mw-editsection-bracket">[</span><a href="/index.php?title=Manual:Zone_Manual/The_Objects_Section/More_complex_objects&amp;action=edit&amp;section=1" title="Edit section: More complex objects">edit</a><span class="mw-editsection-bracket">]</span></span></h3>
+<h3><span class="mw-headline" id="More_complex_objects">More complex objects</span></h3>
 <p>	In the last sections you learned all the fields and how to make a
 	basic object. In this section we will use the information from the last
 	sections to create some more unique objects for our dragon station zone
 	There is not a lot of new information here we will be using the DIL functions,
 	fields, and flags to make objects we have only mentioned before.
 </p>
-<h4><span class="mw-headline" id="Making_a_communication_board">Making a communication board</span><span class="mw-editsection"><span class="mw-editsection-bracket">[</span><a href="/index.php?title=Manual:Zone_Manual/The_Objects_Section/More_complex_objects&amp;action=edit&amp;section=2" title="Edit section: Making a communication board">edit</a><span class="mw-editsection-bracket">]</span></span></h4>
+<h4><span class="mw-headline" id="Making_a_communication_board">Making a communication board</span></h4>
 <p>	In (Link to objdilboard) you learned all there you need to
 	know about the boards DIL to create a board.  In this small section we
 	are going to show you the rest of a board and what a finished one looks
@@ -71,7 +71,7 @@
 
 	end
 </pre>
-<h4><span class="mw-headline" id="Making_a_container">Making a container</span><span class="mw-editsection"><span class="mw-editsection-bracket">[</span><a href="/index.php?title=Manual:Zone_Manual/The_Objects_Section/More_complex_objects&amp;action=edit&amp;section=3" title="Edit section: Making a container">edit</a><span class="mw-editsection-bracket">]</span></span></h4>
+<h4><span class="mw-headline" id="Making_a_container">Making a container</span></h4>
 <p>	I thought it would be cool to have a small weapons locker on the
 	space station not to mention event hough we went over the container
 	macro in (Link to objmacrocontainer), we didn't cover everything
@@ -127,7 +127,7 @@
 
 	end
 </pre>
-<h4><span class="mw-headline" id="Creating_drinks">Creating drinks</span><span class="mw-editsection"><span class="mw-editsection-bracket">[</span><a href="/index.php?title=Manual:Zone_Manual/The_Objects_Section/More_complex_objects&amp;action=edit&amp;section=4" title="Edit section: Creating drinks">edit</a><span class="mw-editsection-bracket">]</span></span></h4>
+<h4><span class="mw-headline" id="Creating_drinks">Creating drinks</span></h4>
 <p>	In (Link to objmacroliqcont), we covered how to set the size and weight of the container and its content but now we need to talk about some other special things about a drink container verses other objects.
 </p><p>	The drink container is one of the few objects that has rules on
 	how you set the title, description and names fields.  The title and
@@ -184,7 +184,7 @@
 
 	end
 </pre>
-<h4><span class="mw-headline" id="Creating_food">Creating food</span><span class="mw-editsection"><span class="mw-editsection-bracket">[</span><a href="/index.php?title=Manual:Zone_Manual/The_Objects_Section/More_complex_objects&amp;action=edit&amp;section=5" title="Edit section: Creating food">edit</a><span class="mw-editsection-bracket">]</span></span></h4>
+<h4><span class="mw-headline" id="Creating_food">Creating food</span></h4>
 <p>	The food is very simple to make its just a regular item with the
 	macros you learned in (Link to objmacrofood).  In fact making
 	food is so simple we almost left it out.  I am only adding this to show
@@ -212,7 +212,7 @@
 
 	end
 </pre>
-<h4><span class="mw-headline" id="Making_a_weapon">Making a weapon</span><span class="mw-editsection"><span class="mw-editsection-bracket">[</span><a href="/index.php?title=Manual:Zone_Manual/The_Objects_Section/More_complex_objects&amp;action=edit&amp;section=6" title="Edit section: Making a weapon">edit</a><span class="mw-editsection-bracket">]</span></span></h4>
+<h4><span class="mw-headline" id="Making_a_weapon">Making a weapon</span></h4>
 <p>	Whats a game with out some kind of weapon to chop or bash things
 	into little pieces.  We examined how to set the weapon fields in (Link to objmacroweapon), the object transfers in (Link to objmacrotransfers), and the restriction DIL functions in (Link to objdilrestrict).  Now we will pull all we have learned together
 	and make a pretty nifty little stiletto.
@@ -275,7 +275,7 @@
 
 	end
 </pre>
-<h4><span class="mw-headline" id="Making_armour">Making armour</span><span class="mw-editsection"><span class="mw-editsection-bracket">[</span><a href="/index.php?title=Manual:Zone_Manual/The_Objects_Section/More_complex_objects&amp;action=edit&amp;section=7" title="Edit section: Making armour">edit</a><span class="mw-editsection-bracket">]</span></span></h4>
+<h4><span class="mw-headline" id="Making_armour">Making armour</span></h4>
 <p>	In (Link to objmacroarmour) we explained how to set the
 	           armour fields now we will finish off by adding some more
 	           important information about armour in general.
@@ -377,7 +377,7 @@
 	+9.  You need 40% in strength to be able to wear it."
 	end
 </pre>
-<h4><span class="mw-headline" id="Making_non-armour_worn_objects">Making non-armour worn objects</span><span class="mw-editsection"><span class="mw-editsection-bracket">[</span><a href="/index.php?title=Manual:Zone_Manual/The_Objects_Section/More_complex_objects&amp;action=edit&amp;section=8" title="Edit section: Making non-armour worn objects">edit</a><span class="mw-editsection-bracket">]</span></span></h4>
+<h4><span class="mw-headline" id="Making_non-armour_worn_objects">Making non-armour worn objects</span></h4>
 <p>	In the previous section we defined armour that actually protects
 	the char in combat.  Here we will learn how to make the clothing and
 	jewelery that may not do anything directly to combat but it can give

@@ -10,7 +10,7 @@
 </ul>
 </div>
 
-<h2><span class="mw-headline" id="Skills">Skills</span><span class="mw-editsection"><span class="mw-editsection-bracket">[</span><a href="/index.php?title=Manual:Game_Mechanics/Skills&amp;action=edit&amp;section=1" title="Edit section: Skills">edit</a><span class="mw-editsection-bracket">]</span></span></h2>
+<h2><span class="mw-headline" id="Skills">Skills</span></h2>
 <p>It seems skill (spells et. al) checks got kind of lost in the mists of time. Here is the general idea:
 </p><p>Skills are all in [0..250]. Generally [0..100] for players.
 </p><p>Players have a complete skill tree. NPCs have no skills, instead either an ability or their level is used based on the skill. As a rule of thumb a player's skill should roughly equal the player's level * 2 [??]. So a level 20 player should generally have a 40 [??] swim skill (some more, some less). An NPC would generally have a skill of 1 per level, often an ability is used in place of a skill.
@@ -25,7 +25,7 @@
 <p>Note that a char with a skill of N will fail half the time when the difficulty is N.
 </p><p><br />
 </p>
-<h3><span class="mw-headline" id="Swim">Swim</span><span class="mw-editsection"><span class="mw-editsection-bracket">[</span><a href="/index.php?title=Manual:Game_Mechanics/Skills&amp;action=edit&amp;section=2" title="Edit section: Swim">edit</a><span class="mw-editsection-bracket">]</span></span></h3>
+<h3><span class="mw-headline" id="Swim">Swim</span></h3>
 <p>Let's use swim as an example. A characters proficiency in swim in 0..100. The table below is a rough translation of a swimming skill.
 </p>
 <pre>  0: You'll risk drowning in shallow water even if your feet can touch the bottom. 
@@ -78,7 +78,7 @@ dilcopy watercurrent@basemove(DIR_EAST,{
            5);
 end
 </pre>
-<h3><span class="mw-headline" id="Flee">Flee</span><span class="mw-editsection"><span class="mw-editsection-bracket">[</span><a href="/index.php?title=Manual:Game_Mechanics/Skills&amp;action=edit&amp;section=3" title="Edit section: Flee">edit</a><span class="mw-editsection-bracket">]</span></span></h3>
+<h3><span class="mw-headline" id="Flee">Flee</span></h3>
 <p>For a skill like flee, the difficulty could be an expression of the character's and opponent levels compared.
 </p>
 <pre> +5: For each level better than the opponent
@@ -88,7 +88,7 @@ end
 <p>So a level 5 PC fighting a level 1 rabbit gets a +40 bonus to flee. Since an NPC does not have skills, generally its level can be used as its skill. So a level 50 NPC
 has a flee skill of 50.
 </p>
-<h3><span class="mw-headline" id="Search">Search</span><span class="mw-editsection"><span class="mw-editsection-bracket">[</span><a href="/index.php?title=Manual:Game_Mechanics/Skills&amp;action=edit&amp;section=4" title="Edit section: Search">edit</a><span class="mw-editsection-bracket">]</span></span></h3>
+<h3><span class="mw-headline" id="Search">Search</span></h3>
 <p>On any hidden item is a 'difficulty' rating on a scale of 0-100. It could technically go from 0-250 but that's just crazy.
 It is denoted in the zone file as below with X being a number between 0 and 100:<br />
 </p>

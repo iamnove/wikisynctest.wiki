@@ -10,8 +10,8 @@
 </ul>
 </div>
 
-<h2><span class="mw-headline" id="Introduction">Introduction</span><span class="mw-editsection"><span class="mw-editsection-bracket">[</span><a href="/index.php?title=Manual:Zone_Manual/Introduction&amp;action=edit&amp;section=1" title="Edit section: Introduction">edit</a><span class="mw-editsection-bracket">]</span></span></h2>
-<h3><span id="Giving_credit_where_credit_is_due!"></span><span class="mw-headline" id="Giving_credit_where_credit_is_due.21">Giving credit where credit is due!</span><span class="mw-editsection"><span class="mw-editsection-bracket">[</span><a href="/index.php?title=Manual:Zone_Manual/Introduction&amp;action=edit&amp;section=2" title="Edit section: Giving credit where credit is due!">edit</a><span class="mw-editsection-bracket">]</span></span></h3>
+<h2><span class="mw-headline" id="Introduction">Introduction</span></h2>
+<h3><span id="Giving_credit_where_credit_is_due!"></span><span class="mw-headline" id="Giving_credit_where_credit_is_due.21">Giving credit where credit is due!</span></h3>
 <p>The, basic zone writing manual, you are reading now, didn't just come flying out of this authors head.  In fact it is a conglomeration of several old texts which are no longer used.  I had first thought about quoting and giving credit to each person who had ever modified or created portions of the first documentation but because of the nature of the way they were built it was impossible to know who did what.  I therefore have decided to create a list here of everyone who has ever worked on or had a hand in the development of the basic zone writing documentation and references.  I will also give a short summary for each.
 </p><p>I would also like to thank those listed below for their contribution to the development of one of the best mud servers on the internet today.
 </p>
@@ -54,13 +54,13 @@ the following texts that have been swallowed up by this book.
 <dd>Main editor, which spell checked and looked over my major grammer mistakes.  I am sure he didn't catch them all but at least the ugly ones were caught.</dd>
 <dt>Morgan Shafer</dt>
 <dd>Wrote the guild definition primer which explained teachers.</dd></dl>
-<h3><span id="Who_should_read_this_book?"></span><span class="mw-headline" id="Who_should_read_this_book.3F">Who should read this book?</span><span class="mw-editsection"><span class="mw-editsection-bracket">[</span><a href="/index.php?title=Manual:Zone_Manual/Introduction&amp;action=edit&amp;section=3" title="Edit section: Who should read this book?">edit</a><span class="mw-editsection-bracket">]</span></span></h3>
+<h3><span id="Who_should_read_this_book?"></span><span class="mw-headline" id="Who_should_read_this_book.3F">Who should read this book?</span></h3>
 <p>This book was designed to be read by anyone who is thinking of writing
 areas for a VME server.  If you have wrote for other mud servers you will still
 need to at least skim every chapter because the VME is like no other mud engine
 and has some very interesting differences.
 </p>
-<h3><span id="What_does_this_book_cover?"></span><span class="mw-headline" id="What_does_this_book_cover.3F">What does this book cover?</span><span class="mw-editsection"><span class="mw-editsection-bracket">[</span><a href="/index.php?title=Manual:Zone_Manual/Introduction&amp;action=edit&amp;section=4" title="Edit section: What does this book cover?">edit</a><span class="mw-editsection-bracket">]</span></span></h3>
+<h3><span id="What_does_this_book_cover?"></span><span class="mw-headline" id="What_does_this_book_cover.3F">What does this book cover?</span></h3>
 <p>The topics covered in this book are everything to do with writing an
 area for the VME server.  While we do cover using DIL functions to make your
 monsters, Rooms, and objects better and smarter we do not cover how to write the

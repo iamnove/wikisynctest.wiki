@@ -1,4 +1,4 @@
-<div class="mw-parser-output"><h3><span class="mw-headline" id="Suggested_NPC_exercises">Suggested NPC exercises</span><span class="mw-editsection"><span class="mw-editsection-bracket">[</span><a href="/index.php?title=Manual:Zone_Manual/The_NPC_Section/Suggested_NPC_exercises&amp;action=edit&amp;section=1" title="Edit section: Suggested NPC exercises">edit</a><span class="mw-editsection-bracket">]</span></span></h3>
+<div class="mw-parser-output"><h3><span class="mw-headline" id="Suggested_NPC_exercises">Suggested NPC exercises</span></h3>
 <p>	1. Using the DIL function for team work found in (Link to npcdilfunc) create a guard that will help all other guards.
 </p><p>	2. Using the DIL function for rescue found in
 	(Link to npcdilfunc) add to your guard from exercise one and make it so

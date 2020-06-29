@@ -1,4 +1,4 @@
-<div class="mw-parser-output"><h4><span class="mw-headline" id="weapon_definitions_in_values.h">weapon definitions in values.h</span><span class="mw-editsection"><span class="mw-editsection-bracket">[</span><a href="/index.php?title=Manual:Zone_Manual/Appendices/weapon_definitions_in_values.h&amp;action=edit&amp;section=1" title="Edit section: weapon definitions in values.h">edit</a><span class="mw-editsection-bracket">]</span></span></h4>
+<div class="mw-parser-output"><h4><span class="mw-headline" id="weapon_definitions_in_values.h">weapon definitions in values.h</span></h4>
 <p>The following list was extracted from the
 	<i>values.h</i>
 </p>

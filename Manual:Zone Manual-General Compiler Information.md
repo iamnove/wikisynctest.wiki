@@ -1,4 +1,4 @@
-<div class="mw-parser-output"><h2><span class="mw-headline" id="General_compiler_information">General compiler information</span><span class="mw-editsection"><span class="mw-editsection-bracket">[</span><a href="/index.php?title=Manual:Zone_Manual/General_Compiler_Information&amp;action=edit&amp;section=1" title="Edit section: General compiler information">edit</a><span class="mw-editsection-bracket">]</span></span></h2>
+<div class="mw-parser-output"><h2><span class="mw-headline" id="General_compiler_information">General compiler information</span></h2>
 <p>		In order to get your zone onto a valhalla Mud Engine (VME) server you must convert your zone from readable
 		english text to binary form the server can understand.  The way
 		you do this is with a compiler.  No don't freak out you don't have
@@ -25,7 +25,7 @@
 		hints but debugging will be covered more as you begin creating parts of
 		your areas in the following chapters.
 </p>
-<h3><span class="mw-headline" id="The_compiler">The compiler</span><span class="mw-editsection"><span class="mw-editsection-bracket">[</span><a href="/index.php?title=Manual:Zone_Manual/General_Compiler_Information&amp;action=edit&amp;section=2" title="Edit section: The compiler">edit</a><span class="mw-editsection-bracket">]</span></span></h3>
+<h3><span class="mw-headline" id="The_compiler">The compiler</span></h3>
 <p>		<i>VMC</i> is the Valhalla Mud Engine Compiler.
 		for VME servers.  A compiler takes a source file or better described
 		as your areas input file and converts it to a binary file the

@@ -21,7 +21,7 @@
 </ul>
 </div>
 
-<h3><span class="mw-headline" id="Object_macros">Object macros</span><span class="mw-editsection"><span class="mw-editsection-bracket">[</span><a href="/index.php?title=Manual:Zone_Manual/The_Objects_Section/Object_macros&amp;action=edit&amp;section=1" title="Edit section: Object macros">edit</a><span class="mw-editsection-bracket">]</span></span></h3>
+<h3><span class="mw-headline" id="Object_macros">Object macros</span></h3>
 <p>	  To make the creation of some objects easier we have provided a
 	set of Macros.  The macros range from general armour and weapons macros
 	to macros that help you create special affects on all items.  We will
@@ -29,7 +29,7 @@
 	which we will show the use of craftsmanship and magical modifiers in
 	(Link to objmacroweapon) and (Link to objmacroarmour).
 </p>
-<h4><span class="mw-headline" id="Weapon_and_armour_craftsmanship">Weapon and armour craftsmanship</span><span class="mw-editsection"><span class="mw-editsection-bracket">[</span><a href="/index.php?title=Manual:Zone_Manual/The_Objects_Section/Object_macros&amp;action=edit&amp;section=2" title="Edit section: Weapon and armour craftsmanship">edit</a><span class="mw-editsection-bracket">]</span></span></h4>
+<h4><span class="mw-headline" id="Weapon_and_armour_craftsmanship">Weapon and armour craftsmanship</span></h4>
 <p>	The craftsmanship is a way of expressing the overall quality of  a
 	piece of armour or weapon.  The quality on the VME servers currently
 	means the amount of hit points given to an item.  The craftsmanship
@@ -102,7 +102,7 @@
 	items at a high cost just to make them think they are getting something
 	cool.
 </p>
-<h4><span class="mw-headline" id="Magical_modifier">Magical modifier</span><span class="mw-editsection"><span class="mw-editsection-bracket">[</span><a href="/index.php?title=Manual:Zone_Manual/The_Objects_Section/Object_macros&amp;action=edit&amp;section=3" title="Edit section: Magical modifier">edit</a><span class="mw-editsection-bracket">]</span></span></h4>
+<h4><span class="mw-headline" id="Magical_modifier">Magical modifier</span></h4>
 <p>	The magical modifier can be said to modify damage done to an
 	opponent.  In a combat the damage is calculated and then the magical
 	bonuses on armour or weapons is added in.  This is best explained by an
@@ -123,7 +123,7 @@
 	magic about the object.  This is not a must but your players will love
 	you for it.
 </p>
-<h4><span class="mw-headline" id="Setting_weapon_fields">Setting weapon fields</span><span class="mw-editsection"><span class="mw-editsection-bracket">[</span><a href="/index.php?title=Manual:Zone_Manual/The_Objects_Section/Object_macros&amp;action=edit&amp;section=4" title="Edit section: Setting weapon fields">edit</a><span class="mw-editsection-bracket">]</span></span></h4>
+<h4><span class="mw-headline" id="Setting_weapon_fields">Setting weapon fields</span></h4>
 <p>	   To create a weapon you only need three pieces of information.
 	The weapons craftsmanship and magical modifiers defined in (Link to objcraft) and (Link to objmag) and the weapon type.
 	You have seen the weapon types before when defining a NPCs natural
@@ -172,7 +172,7 @@
 </p>
 <pre>	     WEAPON_DEF(WPN_BROAD_SWORD, -15, 0)
 </pre>
-<h4><span class="mw-headline" id="Setting_armour_fields">Setting armour fields</span><span class="mw-editsection"><span class="mw-editsection-bracket">[</span><a href="/index.php?title=Manual:Zone_Manual/The_Objects_Section/Object_macros&amp;action=edit&amp;section=5" title="Edit section: Setting armour fields">edit</a><span class="mw-editsection-bracket">]</span></span></h4>
+<h4><span class="mw-headline" id="Setting_armour_fields">Setting armour fields</span></h4>
 <p>	When designing armour it is no more difficult then when designing
 	weapons.  There is five main armour types.  The types don't define the
 	material type for example if you wanted to create a wooden pair of
@@ -224,7 +224,7 @@
 <pre>	flags {UNIT_FL_MAGIC}
 	ARMOR_DEF(ARM_PLATE,+15,+5)
 </pre>
-<h4><span class="mw-headline" id="Setting_shield_fields">Setting shield fields</span><span class="mw-editsection"><span class="mw-editsection-bracket">[</span><a href="/index.php?title=Manual:Zone_Manual/The_Objects_Section/Object_macros&amp;action=edit&amp;section=6" title="Edit section: Setting shield fields">edit</a><span class="mw-editsection-bracket">]</span></span></h4>
+<h4><span class="mw-headline" id="Setting_shield_fields">Setting shield fields</span></h4>
 <p>	We have tried to keep the interface of making armours, weapons, and shields the same.  If you have already looked through the defines for weapons and armours you will find that there is very little difference here.  The following is the define for the macro that sets the shield values.
 </p>
 <pre>	#define SHIELD_DEF(shield_type, craftsmanship, magic_bonus)  \
@@ -258,7 +258,7 @@
 <pre>	     flags {UNIT_FL_MAGIC}
 	     SHIELD_DEF(SHIELD_SMALL, 0, +5)
 </pre>
-<h4><span class="mw-headline" id="Setting_material_types">Setting material types</span><span class="mw-editsection"><span class="mw-editsection-bracket">[</span><a href="/index.php?title=Manual:Zone_Manual/The_Objects_Section/Object_macros&amp;action=edit&amp;section=7" title="Edit section: Setting material types">edit</a><span class="mw-editsection-bracket">]</span></span></h4>
+<h4><span class="mw-headline" id="Setting_material_types">Setting material types</span></h4>
 <p>	Currently Material types are not used greatly in spells or skills
 	but in the future we hope to add more functionality for materials.  For
 	example in the future if you are hit by an acid spell we want your
@@ -286,7 +286,7 @@
 </p>
 <pre>	MATERIAL_WOOD("a hard oak")
 </pre>
-<h4><span class="mw-headline" id="Drink_container_macros">Drink container macros</span><span class="mw-editsection"><span class="mw-editsection-bracket">[</span><a href="/index.php?title=Manual:Zone_Manual/The_Objects_Section/Object_macros&amp;action=edit&amp;section=8" title="Edit section: Drink container macros">edit</a><span class="mw-editsection-bracket">]</span></span></h4>
+<h4><span class="mw-headline" id="Drink_container_macros">Drink container macros</span></h4>
 <p>	There are two different kinds of macros for drink containers.  The
 	one you use depends on the need at the time.  The harder macro is made
 	so you can create a drink of any kind.  If however you want normal
@@ -425,7 +425,7 @@
 <p>That covers the use of the macros but for more information on the
 	drink containers see (Link to objdrink).
 </p>
-<h4><span class="mw-headline" id="The_food_macros">The food macros</span><span class="mw-editsection"><span class="mw-editsection-bracket">[</span><a href="/index.php?title=Manual:Zone_Manual/The_Objects_Section/Object_macros&amp;action=edit&amp;section=9" title="Edit section: The food macros">edit</a><span class="mw-editsection-bracket">]</span></span></h4>
+<h4><span class="mw-headline" id="The_food_macros">The food macros</span></h4>
 <p>	The food macro is much easier than that of the drink macro so if
 	you have drink containers down you will have no problem making food to
 	go with your beverage.  The players fullness value ranges from -24 to 24
@@ -450,7 +450,7 @@
 	that players have to eat a bit as if they were eating in the real
 	world.
 </p>
-<h4><span class="mw-headline" id="Light_object_macro">Light object macro</span><span class="mw-editsection"><span class="mw-editsection-bracket">[</span><a href="/index.php?title=Manual:Zone_Manual/The_Objects_Section/Object_macros&amp;action=edit&amp;section=10" title="Edit section: Light object macro">edit</a><span class="mw-editsection-bracket">]</span></span></h4>
+<h4><span class="mw-headline" id="Light_object_macro">Light object macro</span></h4>
 <p>	The light macro is very simply to use it only has two values
 	duration and brightness of light.  The macro is defined as
 	follows:
@@ -468,7 +468,7 @@
 	   could set a brightness greater than 3 but you should be carefull not
 	   to over light your characters or you may cause light bugs.
 </p>
-<h4><span class="mw-headline" id="Container_macro">Container macro</span><span class="mw-editsection"><span class="mw-editsection-bracket">[</span><a href="/index.php?title=Manual:Zone_Manual/The_Objects_Section/Object_macros&amp;action=edit&amp;section=11" title="Edit section: Container macro">edit</a><span class="mw-editsection-bracket">]</span></span></h4>
+<h4><span class="mw-headline" id="Container_macro">Container macro</span></h4>
 <p>	 The container macro is a simple macro that just sets two fields.
 	The only information you have to give it is the capacity of the
 	container.  Remember that capacity of an item is in weight not size.
@@ -485,7 +485,7 @@
 </p>
 <pre>	container_def(300)
 </pre>
-<h4><span class="mw-headline" id="Money_macro">Money macro</span><span class="mw-editsection"><span class="mw-editsection-bracket">[</span><a href="/index.php?title=Manual:Zone_Manual/The_Objects_Section/Object_macros&amp;action=edit&amp;section=12" title="Edit section: Money macro">edit</a><span class="mw-editsection-bracket">]</span></span></h4>
+<h4><span class="mw-headline" id="Money_macro">Money macro</span></h4>
 <p>	Money is one of the simplest objects you can make on the VME
 	server.  With this macro all you need is the symbolic before the macro
 	and the end keyword after the macro and you have 1 piece of money or a whole pile.  The macro is defined in the <i>wmacros.h</i> and looks exactly as follows:
@@ -525,7 +525,7 @@
 
 	end
 </pre>
-<h4><span class="mw-headline" id="Cursed_objects_macro">Cursed objects macro</span><span class="mw-editsection"><span class="mw-editsection-bracket">[</span><a href="/index.php?title=Manual:Zone_Manual/The_Objects_Section/Object_macros&amp;action=edit&amp;section=13" title="Edit section: Cursed objects macro">edit</a><span class="mw-editsection-bracket">]</span></span></h4>
+<h4><span class="mw-headline" id="Cursed_objects_macro">Cursed objects macro</span></h4>
 <p>	Sometimes when making special objects you want to make an item
 	that a person can wear but can't remove.  With the cursed object macro
 	this is a simple thing.  The cursed object macro is defined in
@@ -550,7 +550,7 @@
 	only be removed by the 'set' command or by the 'remove curse
 	spell'.
 </p>
-<h4><span id="Potion,_wand,_and_staff_macros"></span><span class="mw-headline" id="Potion.2C_wand.2C_and_staff_macros">Potion, wand, and staff macros</span><span class="mw-editsection"><span class="mw-editsection-bracket">[</span><a href="/index.php?title=Manual:Zone_Manual/The_Objects_Section/Object_macros&amp;action=edit&amp;section=14" title="Edit section: Potion, wand, and staff macros">edit</a><span class="mw-editsection-bracket">]</span></span></h4>
+<h4><span id="Potion,_wand,_and_staff_macros"></span><span class="mw-headline" id="Potion.2C_wand.2C_and_staff_macros">Potion, wand, and staff macros</span></h4>
 <p>	The macros for potions, scrolls, wands, and staffs are almost the
 	same.  In fact there is only two differences. The first  is the potions and scrolls can cast three
 	spells while wands can only cast two, The second is wands and staffs
@@ -608,7 +608,7 @@
 <dd>The second argument on the staffs and wands is how many charges it has.</dd>
 <dt>spell#</dt>
 <dd>On potions and scrolls you can set up to 2 spells you do not have to set them both the one you don't want set to 0.  On staffs and wands you can set three spells.  Again if you want only one or two you can leave the one you do not want set to 0.</dd></dl>
-<h4><span class="mw-headline" id="Magical_transfer_macros">Magical transfer macros</span><span class="mw-editsection"><span class="mw-editsection-bracket">[</span><a href="/index.php?title=Manual:Zone_Manual/The_Objects_Section/Object_macros&amp;action=edit&amp;section=15" title="Edit section: Magical transfer macros">edit</a><span class="mw-editsection-bracket">]</span></span></h4>
+<h4><span class="mw-headline" id="Magical_transfer_macros">Magical transfer macros</span></h4>
 <p>	There are times when you want to give a player a bonus in a
 	ability, weapon, skill, and or weapon.  There is even times when you
 	want to adjust a characters speed or add a flag to a player when they

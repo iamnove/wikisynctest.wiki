@@ -1,4 +1,4 @@
-<div class="mw-parser-output"><h3><span class="mw-headline" id="Compiling_and_Debugging_your_first_object">Compiling and Debugging your first object</span><span class="mw-editsection"><span class="mw-editsection-bracket">[</span><a href="/index.php?title=Manual:Zone_Manual/The_Objects_Section/Compiling_and_Debugging_your_first_object&amp;action=edit&amp;section=1" title="Edit section: Compiling and Debugging your first object">edit</a><span class="mw-editsection-bracket">]</span></span></h3>
+<div class="mw-parser-output"><h3><span class="mw-headline" id="Compiling_and_Debugging_your_first_object">Compiling and Debugging your first object</span></h3>
 <p>	As we have previously mentioned in (Link to rmdebug) and
 	(Link to npcdebug) it is always a good idea to build one or two
 	things and then compile to make finding errors easy.  In this case we

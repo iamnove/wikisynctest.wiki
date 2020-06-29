@@ -1,4 +1,4 @@
-<div class="mw-parser-output"><h2><span class="mw-headline" id="The_reset_section">The reset section</span><span class="mw-editsection"><span class="mw-editsection-bracket">[</span><a href="/index.php?title=Manual:Zone_Manual/The_Reset_Section&amp;action=edit&amp;section=1" title="Edit section: The reset section">edit</a><span class="mw-editsection-bracket">]</span></span></h2>
+<div class="mw-parser-output"><h2><span class="mw-headline" id="The_reset_section">The reset section</span></h2>
 <p>	Once you have learned to build rooms, objects and NPCs, you will
 	find one main missing thing, while you have created NPCs and objects
 	they don't exist in the game unless you load them.  When developing the
@@ -20,7 +20,7 @@
 	and finally NPCs.  You may find that you have a better way of sorting
 	them and again it is up to you.
 </p>
-<h3><span class="mw-headline" id="Door_resets">Door resets</span><span class="mw-editsection"><span class="mw-editsection-bracket">[</span><a href="/index.php?title=Manual:Zone_Manual/The_Reset_Section&amp;action=edit&amp;section=2" title="Edit section: Door resets">edit</a><span class="mw-editsection-bracket">]</span></span></h3>
+<h3><span class="mw-headline" id="Door_resets">Door resets</span></h3>
 <p>	To show how the door resets work we will revisit an old room
 	example from (Link to rmdoorexits). The following two rooms are
 	linked with a door and at boot time they are reset to closed.  When the
@@ -71,7 +71,7 @@
 </p>
 <pre>	door &lt;room symbol&gt; &lt;Direction number&gt; {&lt;door flags&gt;}
 </pre>
-<h4><span class="mw-headline" id="Door_argument_explanation">Door argument explanation</span><span class="mw-editsection"><span class="mw-editsection-bracket">[</span><a href="/index.php?title=Manual:Zone_Manual/The_Reset_Section&amp;action=edit&amp;section=3" title="Edit section: Door argument explanation">edit</a><span class="mw-editsection-bracket">]</span></span></h4>
+<h4><span class="mw-headline" id="Door_argument_explanation">Door argument explanation</span></h4>
 <dl><dt>room symbolic</dt>
 <dd>As the name indicates this is the room that the door is located in.  If you are resetting a door not in the zone the reset command is in you will need to use a full symbolic name with the zone extension.  The following would be two valid examples.</dd></dl>
 <pre>	//room symbolic in  this zone

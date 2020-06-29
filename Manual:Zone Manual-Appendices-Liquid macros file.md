@@ -1,4 +1,4 @@
-<div class="mw-parser-output"><h4><span class="mw-headline" id="Liquid_macros_file">Liquid macros file</span><span class="mw-editsection"><span class="mw-editsection-bracket">[</span><a href="/index.php?title=Manual:Zone_Manual/Appendices/Liquid_macros_file&amp;action=edit&amp;section=1" title="Edit section: Liquid macros file">edit</a><span class="mw-editsection-bracket">]</span></span></h4>
+<div class="mw-parser-output"><h4><span class="mw-headline" id="Liquid_macros_file">Liquid macros file</span></h4>
 <pre>	#define LIQ_WATER(WEIGHT,CAPACITY,INSIDE,POISON) \
 			LIQ_DEF("clear", WEIGHT,CAPACITY,INSIDE,10,1,0,POISON)
 	#define LIQ_BEER(WEIGHT,CAPACITY,INSIDE,POISON) \

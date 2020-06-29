@@ -1,4 +1,4 @@
-<div class="mw-parser-output"><h3><span class="mw-headline" id="Building_your_first_object">Building your first object</span><span class="mw-editsection"><span class="mw-editsection-bracket">[</span><a href="/index.php?title=Manual:Zone_Manual/The_Objects_Section/Building_your_first_object&amp;action=edit&amp;section=1" title="Edit section: Building your first object">edit</a><span class="mw-editsection-bracket">]</span></span></h3>
+<div class="mw-parser-output"><h3><span class="mw-headline" id="Building_your_first_object">Building your first object</span></h3>
 <p>	Now that you have learned how to make rooms and NPCs its time to
 	make the objects for your little world.
 	In the last couple of sections you have looked

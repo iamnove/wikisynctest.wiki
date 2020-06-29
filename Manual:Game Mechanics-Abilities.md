@@ -16,58 +16,58 @@
 </ul>
 </div>
 
-<h2><span class="mw-headline" id="Ability_Description">Ability Description</span><span class="mw-editsection"><span class="mw-editsection-bracket">[</span><a href="/index.php?title=Manual:Game_Mechanics/Abilities&amp;action=edit&amp;section=1" title="Edit section: Ability Description">edit</a><span class="mw-editsection-bracket">]</span></span></h2>
+<h2><span class="mw-headline" id="Ability_Description">Ability Description</span></h2>
 <p>Document Name:     ability.doc
 Version:           3.40 (1997)
 </p><p>Author:            Michael Seifert
 </p><p>Document intended for:   World Creators
 </p>
-<h3><span class="mw-headline" id="Short_Description">Short Description</span><span class="mw-editsection"><span class="mw-editsection-bracket">[</span><a href="/index.php?title=Manual:Game_Mechanics/Abilities&amp;action=edit&amp;section=2" title="Edit section: Short Description">edit</a><span class="mw-editsection-bracket">]</span></span></h3>
+<h3><span class="mw-headline" id="Short_Description">Short Description</span></h3>
 <p>This  document  describes  how the  various  abilities  affect skills and game play for both players and monsters.
 </p><p>Abilities are in the range of [0..199]
 </p>
-<h3><span id="[STR]_Strength"></span><span class="mw-headline" id=".5BSTR.5D_Strength">[STR] Strength</span><span class="mw-editsection"><span class="mw-editsection-bracket">[</span><a href="/index.php?title=Manual:Game_Mechanics/Abilities&amp;action=edit&amp;section=3" title="Edit section: [STR] Strength">edit</a><span class="mw-editsection-bracket">]</span></span></h3>
+<h3><span id="[STR]_Strength"></span><span class="mw-headline" id=".5BSTR.5D_Strength">[STR] Strength</span></h3>
 <p>Strength determines:
 </p>
 <ul><li>How hard a character can hit with a weapon (or hand). The strength is basically added to the weapon attack skill and looked up on a table.</li>
 <li>How much weight a character can carry.</li></ul>
-<h3><span id="[DEX]_Dexterity"></span><span class="mw-headline" id=".5BDEX.5D_Dexterity">[DEX] Dexterity</span><span class="mw-editsection"><span class="mw-editsection-bracket">[</span><a href="/index.php?title=Manual:Game_Mechanics/Abilities&amp;action=edit&amp;section=4" title="Edit section: [DEX] Dexterity">edit</a><span class="mw-editsection-bracket">]</span></span></h3>
+<h3><span id="[DEX]_Dexterity"></span><span class="mw-headline" id=".5BDEX.5D_Dexterity">[DEX] Dexterity</span></h3>
 <p>Dexterity determines:
 </p>
 <ul><li>A reduction in the damage when attacked (subtracted from strength / skill of opponent).</li>
 <li>A factor in deciding if a PC successfully uses a shield. 100% factor for NPCs.</li>
 <li>A PC factor in sneaking, hiding and stealing etc.- 100%for NPCs.</li>
 <li>A factor in how much a PC can hold.</li></ul>
-<h3><span id="[CON]_Constitution"></span><span class="mw-headline" id=".5BCON.5D_Constitution">[CON] Constitution</span><span class="mw-editsection"><span class="mw-editsection-bracket">[</span><a href="/index.php?title=Manual:Game_Mechanics/Abilities&amp;action=edit&amp;section=5" title="Edit section: [CON] Constitution">edit</a><span class="mw-editsection-bracket">]</span></span></h3>
+<h3><span id="[CON]_Constitution"></span><span class="mw-headline" id=".5BCON.5D_Constitution">[CON] Constitution</span></h3>
 <p>Constitution determines:
 </p>
 <ul><li>How fast hit points are gained.</li>
 <li>How fast Endurance points are gained.</li></ul>
-<h3><span id="[CHA]_Charisma"></span><span class="mw-headline" id=".5BCHA.5D_Charisma">[CHA] Charisma</span><span class="mw-editsection"><span class="mw-editsection-bracket">[</span><a href="/index.php?title=Manual:Game_Mechanics/Abilities&amp;action=edit&amp;section=6" title="Edit section: [CHA] Charisma">edit</a><span class="mw-editsection-bracket">]</span></span></h3>
+<h3><span id="[CHA]_Charisma"></span><span class="mw-headline" id=".5BCHA.5D_Charisma">[CHA] Charisma</span></h3>
 <p>Charisma determines:
 </p>
 <ul><li>How fast Mana points are regained. Gain rate is relative to the MAG or DIV power of the character.</li>
 <li>Reduction/Increase on prices in standard shops.</li>
 <li>Who is hit by aggressive monsters, not yet decided if this will be people with high or low charisma. It ought to be high, but that would be disadvantageous.</li></ul>
-<h3><span id="[BRA]_Brain"></span><span class="mw-headline" id=".5BBRA.5D_Brain">[BRA] Brain</span><span class="mw-editsection"><span class="mw-editsection-bracket">[</span><a href="/index.php?title=Manual:Game_Mechanics/Abilities&amp;action=edit&amp;section=7" title="Edit section: [BRA] Brain">edit</a><span class="mw-editsection-bracket">]</span></span></h3>
+<h3><span id="[BRA]_Brain"></span><span class="mw-headline" id=".5BBRA.5D_Brain">[BRA] Brain</span></h3>
 <p>Brain is a combination of Intelligence, Wisdom, Awareness  and Perception. Brain Determines:
 </p>
 <ul><li>A defense factor when spells are cast against you (Exactly like dexterity for warriors).</li>
 <li>A 50% factor for PC's in discovering theft. 100% for NPC's.</li>
 <li>A 50% factor for PC's in discovering sneaking. 100% for NPC's.</li>
 <li>A 50% factor for PC's in discovering hidden. 100% for NPC's.</li></ul>
-<h3><span id="[MAG]_Magical_Essence"></span><span class="mw-headline" id=".5BMAG.5D_Magical_Essence">[MAG] Magical Essence</span><span class="mw-editsection"><span class="mw-editsection-bracket">[</span><a href="/index.php?title=Manual:Game_Mechanics/Abilities&amp;action=edit&amp;section=8" title="Edit section: [MAG] Magical Essence">edit</a><span class="mw-editsection-bracket">]</span></span></h3>
+<h3><span id="[MAG]_Magical_Essence"></span><span class="mw-headline" id=".5BMAG.5D_Magical_Essence">[MAG] Magical Essence</span></h3>
 <p>The  Energy  from which Magic Users draw their power.  Magical Essence determines:
 </p>
 <ul><li>A 50% factor in power for all magic user spells.</li>
 <li>A 50% factor in success/reduction for all saving versus all spells.</li>
 <li>A "level" limitation for which spells can be learned by PC's.</li></ul>
-<h3><span id="[DIV]_Divine_Contact"></span><span class="mw-headline" id=".5BDIV.5D_Divine_Contact">[DIV] Divine Contact</span><span class="mw-editsection"><span class="mw-editsection-bracket">[</span><a href="/index.php?title=Manual:Game_Mechanics/Abilities&amp;action=edit&amp;section=9" title="Edit section: [DIV] Divine Contact">edit</a><span class="mw-editsection-bracket">]</span></span></h3>
+<h3><span id="[DIV]_Divine_Contact"></span><span class="mw-headline" id=".5BDIV.5D_Divine_Contact">[DIV] Divine Contact</span></h3>
 <p>The  contact which is established between the priest  and his God.
 </p>
 <ul><li>A 50% factor in power for all cleric spells.</li>
 <li>A 50% factor in success/reduction for all saving throws versus all spells.</li>
 <li>A "level" limitation for which spells can be learned by PC's.</li></ul>
-<h3><span id="[HPP]_Hit_points_points_[sic]"></span><span class="mw-headline" id=".5BHPP.5D_Hit_points_points_.5Bsic.5D">[HPP] Hit points points [sic]</span><span class="mw-editsection"><span class="mw-editsection-bracket">[</span><a href="/index.php?title=Manual:Game_Mechanics/Abilities&amp;action=edit&amp;section=10" title="Edit section: [HPP] Hit points points [sic]">edit</a><span class="mw-editsection-bracket">]</span></span></h3>
+<h3><span id="[HPP]_Hit_points_points_[sic]"></span><span class="mw-headline" id=".5BHPP.5D_Hit_points_points_.5Bsic.5D">[HPP] Hit points points [sic]</span></h3>
 <p>Hit-point-points are used to buy more hit points. For each HPP bought  the  characters  hit points (HP)  is  increased  by  a certain number (which varies according to size of HPP).
 </p></div>

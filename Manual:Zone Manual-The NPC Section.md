@@ -1,4 +1,4 @@
-<div class="mw-parser-output"><h2><span class="mw-headline" id="The_NPC_section">The NPC section</span><span class="mw-editsection"><span class="mw-editsection-bracket">[</span><a href="/index.php?title=Manual:Zone_Manual/The_NPC_Section&amp;action=edit&amp;section=1" title="Edit section: The NPC section">edit</a><span class="mw-editsection-bracket">]</span></span></h2>
+<div class="mw-parser-output"><h2><span class="mw-headline" id="The_NPC_section">The NPC section</span></h2>
 <p>	Now that you have rooms down it is time to start filling your area
 	with some life.  The NPC is the Non-player Character or mobile.  These
 	are the things players will hunt and interact with
@@ -187,7 +187,7 @@
 	important that you read and understand the differences of each field as
 	they pertains to rooms and or NPCs.
 </p>
-<h3><span class="mw-headline" id="Description_of_NPC_fields">Description of NPC fields</span><span class="mw-editsection"><span class="mw-editsection-bracket">[</span><a href="/index.php?title=Manual:Zone_Manual/The_NPC_Section&amp;action=edit&amp;section=2" title="Edit section: Description of NPC fields">edit</a><span class="mw-editsection-bracket">]</span></span></h3>
+<h3><span class="mw-headline" id="Description_of_NPC_fields">Description of NPC fields</span></h3>
 <dl><dt>symbolic name</dt>
 <dd>The rules of the symbols has been explained in (Link to ch-03), if you didn't read them yet you may want to review.</dd></dl>
 <p>	 The important thing to realize with the NPC symbol is it is always

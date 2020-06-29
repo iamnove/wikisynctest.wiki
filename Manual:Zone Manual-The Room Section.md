@@ -1,4 +1,4 @@
-<div class="mw-parser-output"><h2><span class="mw-headline" id="The_room_section">The room section</span><span class="mw-editsection"><span class="mw-editsection-bracket">[</span><a href="/index.php?title=Manual:Zone_Manual/The_Room_Section&amp;action=edit&amp;section=1" title="Edit section: The room section">edit</a><span class="mw-editsection-bracket">]</span></span></h2>
+<div class="mw-parser-output"><h2><span class="mw-headline" id="The_room_section">The room section</span></h2>
 <p>		 The previous chapter gave you the basic building blocks that
 		will be used all through creating rooms, NPCs, and objects.  If you
 		jumped straight to this chapter without reading about the general
@@ -117,7 +117,7 @@
 		these fields are not even used on rooms.  In (Link to rmfielddescr) we will expand your knowledge from just knowing what the
 		field types are to how to set them as well.
 </p>
-<h3><span class="mw-headline" id="Description_of_room_fields">Description of room fields</span><span class="mw-editsection"><span class="mw-editsection-bracket">[</span><a href="/index.php?title=Manual:Zone_Manual/The_Room_Section&amp;action=edit&amp;section=2" title="Edit section: Description of room fields">edit</a><span class="mw-editsection-bracket">]</span></span></h3>
+<h3><span class="mw-headline" id="Description_of_room_fields">Description of room fields</span></h3>
 <dl><dt>symbolic name</dt>
 <dd>The rules of the symbols has been explained in (Link to ch-03), if you didn't read them yet you may want to review.</dd></dl>
 <p>		 The important thing to realize with the room symbol is it is always
@@ -505,7 +505,7 @@
 <dl><dt><dl><dt></dt></dl>
 </dt><dd>Every exit statement needs to be terminated with a semi-colon.</dd></dl>
 <blockquote style="background-color: #E8E8E8; font-style: italic;">
-<h4><span class="mw-headline" id="General_notes">General notes</span><span class="mw-editsection"><span class="mw-editsection-bracket">[</span><a href="/index.php?title=Manual:Zone_Manual/The_Room_Section&amp;action=edit&amp;section=3" title="Edit section: General notes">edit</a><span class="mw-editsection-bracket">]</span></span></h4>
+<h4><span class="mw-headline" id="General_notes">General notes</span></h4>
 <p>Even though you do not need an exit in all directions, you can use it to place
 	descriptions of the direction.
 </p>

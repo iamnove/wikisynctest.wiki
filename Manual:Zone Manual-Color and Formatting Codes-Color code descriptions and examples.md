@@ -1,4 +1,4 @@
-<div class="mw-parser-output"><h3><span class="mw-headline" id="Color_code_descriptions_and_examples">Color code descriptions and examples</span><span class="mw-editsection"><span class="mw-editsection-bracket">[</span><a href="/index.php?title=Manual:Zone_Manual/Color_and_Formatting_Codes/Color_code_descriptions_and_examples&amp;action=edit&amp;section=1" title="Edit section: Color code descriptions and examples">edit</a><span class="mw-editsection-bracket">]</span></span></h3>
+<div class="mw-parser-output"><h3><span class="mw-headline" id="Color_code_descriptions_and_examples">Color code descriptions and examples</span></h3>
 <dl><dt>&amp;c and &amp;b</dt>
 <dd>In order to allow you to change the colors there are two codes.  One is for the foreground color (&amp;c) and the other is for the background color (&amp;b).  '&amp;c' is used with one or two arguments depending on brightness, while the '&amp;b' s only used with one because it has only one brightness.  They both have the forms as follows:</dd></dl>
 <pre>	&amp;c&lt;bright&gt;&lt;color&gt;

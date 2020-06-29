@@ -12,8 +12,8 @@
 </ul>
 </div>
 
-<h3><span class="mw-headline" id="NPC_macros">NPC macros</span><span class="mw-editsection"><span class="mw-editsection-bracket">[</span><a href="/index.php?title=Manual:Zone_Manual/The_NPC_Section/NPC_macros&amp;action=edit&amp;section=1" title="Edit section: NPC macros">edit</a><span class="mw-editsection-bracket">]</span></span></h3>
-<h4><span class="mw-headline" id="The_attack_and_armour_macro">The attack and armour macro</span><span class="mw-editsection"><span class="mw-editsection-bracket">[</span><a href="/index.php?title=Manual:Zone_Manual/The_NPC_Section/NPC_macros&amp;action=edit&amp;section=2" title="Edit section: The attack and armour macro">edit</a><span class="mw-editsection-bracket">]</span></span></h4>
+<h3><span class="mw-headline" id="NPC_macros">NPC macros</span></h3>
+<h4><span class="mw-headline" id="The_attack_and_armour_macro">The attack and armour macro</span></h4>
 <p>	The natural attack and armour fields allow you to set the NPC to
 	do damage like a certain type of weapons and to defend like a certain
 	type of armour respectively.  Lets say you had a metal cougar it would
@@ -105,7 +105,7 @@
 <p>By default monsters are medium.  So make sure you take this into
 	account when you are creating your NPC.
 </p>
-<h4><span class="mw-headline" id="The_defense_and_offense_bonus_macro">The defense and offense bonus macro</span><span class="mw-editsection"><span class="mw-editsection-bracket">[</span><a href="/index.php?title=Manual:Zone_Manual/The_NPC_Section/NPC_macros&amp;action=edit&amp;section=3" title="Edit section: The defense and offense bonus macro">edit</a><span class="mw-editsection-bracket">]</span></span></h4>
+<h4><span class="mw-headline" id="The_defense_and_offense_bonus_macro">The defense and offense bonus macro</span></h4>
 <p>	There comes a time when you may want to make your NPC super
 	naturally powerful.  It is for those times that the offense and defense
 	fields are available for you to set.  Normally they default to 0 but you
@@ -124,7 +124,7 @@
 <pre>	//a really hard hitting hard to kill NPC
 	ATTACK_DEFENSE( 1000, 1000)
 </pre>
-<h4><span class="mw-headline" id="The_NPc_abilities_macro">The NPc abilities macro</span><span class="mw-editsection"><span class="mw-editsection-bracket">[</span><a href="/index.php?title=Manual:Zone_Manual/The_NPC_Section/NPC_macros&amp;action=edit&amp;section=4" title="Edit section: The NPc abilities macro">edit</a><span class="mw-editsection-bracket">]</span></span></h4>
+<h4><span class="mw-headline" id="The_NPc_abilities_macro">The NPc abilities macro</span></h4>
 <p>	All  abilities are in the range [1..200]. Players usually  have  a
 	maximum of 150, modified by magic... 200 is considered divine.
 	When  creating a monster you can not directly specify the size  of
@@ -159,7 +159,7 @@
 	necessary to spend points on both 'mag' and 'div' on the NPC since only
 	one or the other is ever used depending on which is higher.
 </p>
-<h4><span class="mw-headline" id="The_NPc_weapon_and_spell_macros">The NPc weapon and spell macros</span><span class="mw-editsection"><span class="mw-editsection-bracket">[</span><a href="/index.php?title=Manual:Zone_Manual/The_NPC_Section/NPC_macros&amp;action=edit&amp;section=5" title="Edit section: The NPc weapon and spell macros">edit</a><span class="mw-editsection-bracket">]</span></span></h4>
+<h4><span class="mw-headline" id="The_NPc_weapon_and_spell_macros">The NPc weapon and spell macros</span></h4>
 <p>	NPCs know about weapons and spells but not at the same detailed
 	level as the player.  For NPCs the spell and weapon group are used.
 	Thus the Axe hammer category defines all defence and all attack for all
@@ -310,7 +310,7 @@
 	this  reason  the groups are both "resistance" as well  as  attack
 	groups.
 </p>
-<h4><span class="mw-headline" id="Using_the_composed.h">Using the composed.h</span><span class="mw-editsection"><span class="mw-editsection-bracket">[</span><a href="/index.php?title=Manual:Zone_Manual/The_NPC_Section/NPC_macros&amp;action=edit&amp;section=6" title="Edit section: Using the composed.h">edit</a><span class="mw-editsection-bracket">]</span></span></h4>
+<h4><span class="mw-headline" id="Using_the_composed.h">Using the composed.h</span></h4>
 <p>	The  file composed.h contains many standard monsters. It is a good
 	idea  to  study these definitions, as they form the basis of  many
 	different  monsters. Note that the definitions  by  no  means  are

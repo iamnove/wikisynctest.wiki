@@ -1,4 +1,4 @@
-<div class="mw-parser-output"><h3><span class="mw-headline" id="Loading_objects_and_NPCs">Loading objects and NPCs</span><span class="mw-editsection"><span class="mw-editsection-bracket">[</span><a href="/index.php?title=Manual:Zone_Manual/The_Reset_Section/Loading_objects_and_NPCs&amp;action=edit&amp;section=1" title="Edit section: Loading objects and NPCs">edit</a><span class="mw-editsection-bracket">]</span></span></h3>
+<div class="mw-parser-output"><h3><span class="mw-headline" id="Loading_objects_and_NPCs">Loading objects and NPCs</span></h3>
 <p>	Time to start loading your zone with its life and all the other
 	strange things you have built.  There is two commands that do all the
 	loading and equipping of objects.  Oddly enough the commands are called

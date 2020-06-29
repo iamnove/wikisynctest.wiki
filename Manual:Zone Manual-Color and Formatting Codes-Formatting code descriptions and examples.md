@@ -1,4 +1,4 @@
-<div class="mw-parser-output"><h3><span class="mw-headline" id="Formatting_code_descriptions_and_examples">Formatting code descriptions and examples</span><span class="mw-editsection"><span class="mw-editsection-bracket">[</span><a href="/index.php?title=Manual:Zone_Manual/Color_and_Formatting_Codes/Formatting_code_descriptions_and_examples&amp;action=edit&amp;section=1" title="Edit section: Formatting code descriptions and examples">edit</a><span class="mw-editsection-bracket">]</span></span></h3>
+<div class="mw-parser-output"><h3><span class="mw-headline" id="Formatting_code_descriptions_and_examples">Formatting code descriptions and examples</span></h3>
 <dl><dt>&amp;&amp;</dt>
 <dd>If you want a single '&amp;' you must let the VME know that you don't want a formatting or a color code.  You do this by doubling the '&amp;' sign.  The following is a couple examples:</dd></dl>
 <table class="wikitable">

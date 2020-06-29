@@ -1,11 +1,11 @@
-<div class="mw-parser-output"><h2><span class="mw-headline" id="Color_and_formatting_codes">Color and formatting codes</span><span class="mw-editsection"><span class="mw-editsection-bracket">[</span><a href="/index.php?title=Manual:Zone_Manual/Color_and_Formatting_Codes&amp;action=edit&amp;section=1" title="Edit section: Color and formatting codes">edit</a><span class="mw-editsection-bracket">]</span></span></h2>
+<div class="mw-parser-output"><h2><span class="mw-headline" id="Color_and_formatting_codes">Color and formatting codes</span></h2>
 <p>	Now that you have got a handle on how to build rooms, objects, and
 	NPCs, we will now give you the ability to format text the way you want
 	it formatted and color it as well.  Currently the VME doesn't support
 	all the ASCII characters but if we get enough people wanting this
 	ability it will be added.
 </p>
-<h3><span class="mw-headline" id="The_escape_character">The escape character</span><span class="mw-editsection"><span class="mw-editsection-bracket">[</span><a href="/index.php?title=Manual:Zone_Manual/Color_and_Formatting_Codes&amp;action=edit&amp;section=2" title="Edit section: The escape character">edit</a><span class="mw-editsection-bracket">]</span></span></h3>
+<h3><span class="mw-headline" id="The_escape_character">The escape character</span></h3>
 <p>	When working with colors or formatting there are always two parts
 	to a formatting command.  The first part we call the escape character
 	which is the '&amp;' character.  Thus all formatting and color commands

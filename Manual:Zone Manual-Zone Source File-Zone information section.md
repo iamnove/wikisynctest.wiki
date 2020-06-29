@@ -1,4 +1,4 @@
-<div class="mw-parser-output"><h3><span class="mw-headline" id="Zone_information_section">Zone information section</span><span class="mw-editsection"><span class="mw-editsection-bracket">[</span><a href="/index.php?title=Manual:Zone_Manual/Zone_Source_File/Zone_information_section&amp;action=edit&amp;section=1" title="Edit section: Zone information section">edit</a><span class="mw-editsection-bracket">]</span></span></h3>
+<div class="mw-parser-output"><h3><span class="mw-headline" id="Zone_information_section">Zone information section</span></h3>
 <p>		The zone information section is the only section that must
 		exist in the source file of your area.  With out this section the
 		compiler is unable to create the zone because frankly it doesn't

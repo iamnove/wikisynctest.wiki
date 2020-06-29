@@ -1,4 +1,4 @@
-<div class="mw-parser-output"><h3><span class="mw-headline" id="Compiling_and_debugging_your_first_NPC">Compiling and debugging your first NPC</span><span class="mw-editsection"><span class="mw-editsection-bracket">[</span><a href="/index.php?title=Manual:Zone_Manual/The_NPC_Section/Compiling_and_debugging_your_first_NPC&amp;action=edit&amp;section=1" title="Edit section: Compiling and debugging your first NPC">edit</a><span class="mw-editsection-bracket">]</span></span></h3>
+<div class="mw-parser-output"><h3><span class="mw-headline" id="Compiling_and_debugging_your_first_NPC">Compiling and debugging your first NPC</span></h3>
 <p>	As we have previously mentioned in (Link to rmdebug) it is
 	always a good idea to build one or two things and then compile to make
 	finding errors easy.  In this case we have one NPC to compile and rather

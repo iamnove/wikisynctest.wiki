@@ -1,4 +1,4 @@
-<div class="mw-parser-output"><h3><span class="mw-headline" id="Building_your_first_room">Building your first room</span><span class="mw-editsection"><span class="mw-editsection-bracket">[</span><a href="/index.php?title=Manual:Zone_Manual/The_Room_Section/Building_your_first_room&amp;action=edit&amp;section=1" title="Edit section: Building your first room">edit</a><span class="mw-editsection-bracket">]</span></span></h3>
+<div class="mw-parser-output"><h3><span class="mw-headline" id="Building_your_first_room">Building your first room</span></h3>
 <p>	Now you are ready!  With all you have learned about room
 	fields you are now ready to build your first room.  I personally
 	like dragons and I like space so I have chosen to make a dragon

@@ -1,4 +1,4 @@
-<div class="mw-parser-output"><h3><span class="mw-headline" id="Suggested_object_exercises">Suggested object exercises</span><span class="mw-editsection"><span class="mw-editsection-bracket">[</span><a href="/index.php?title=Manual:Zone_Manual/The_Objects_Section/Suggested_object_exercises&amp;action=edit&amp;section=1" title="Edit section: Suggested object exercises">edit</a><span class="mw-editsection-bracket">]</span></span></h3>
+<div class="mw-parser-output"><h3><span class="mw-headline" id="Suggested_object_exercises">Suggested object exercises</span></h3>
 <p>	1. Using information you learned in (Link to objcraft),
 	(Link to objmag), (Link to objmacroshield), and
 	(Link to objarmour) create a large shield.

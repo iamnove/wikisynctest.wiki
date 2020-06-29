@@ -1,4 +1,4 @@
-<div class="mw-parser-output"><h3><span class="mw-headline" id="Compiling_and_debugging_your_first_room">Compiling and debugging your first room</span><span class="mw-editsection"><span class="mw-editsection-bracket">[</span><a href="/index.php?title=Manual:Zone_Manual/The_Room_Section/Compiling_and_debugging_your_first_room&amp;action=edit&amp;section=1" title="Edit section: Compiling and debugging your first room">edit</a><span class="mw-editsection-bracket">]</span></span></h3>
+<div class="mw-parser-output"><h3><span class="mw-headline" id="Compiling_and_debugging_your_first_room">Compiling and debugging your first room</span></h3>
 <p>	It is time we put the zone header information together with
 	your first zone and compile it into a format the VME server can
 	use.  This is done by using the VMC compiler.  Depending on if you

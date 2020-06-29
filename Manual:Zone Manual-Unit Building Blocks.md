@@ -1,4 +1,4 @@
-<div class="mw-parser-output"><h2><span class="mw-headline" id="Unit_building_blocks">Unit building blocks</span><span class="mw-editsection"><span class="mw-editsection-bracket">[</span><a href="/index.php?title=Manual:Zone_Manual/Unit_Building_Blocks&amp;action=edit&amp;section=1" title="Edit section: Unit building blocks">edit</a><span class="mw-editsection-bracket">]</span></span></h2>
+<div class="mw-parser-output"><h2><span class="mw-headline" id="Unit_building_blocks">Unit building blocks</span></h2>
 <p>		When creating your zone you will find some basic
 		structures are used in all three unit types rooms, objects, and
 		NPCs. In this chapter we will define the main building blocks of
@@ -21,7 +21,7 @@
 		this is not	 extremely useful it is good to know you can leave
 		out any field you don't feel you need.
 </p>
-<h4><span class="mw-headline" id="Unit_building_blocks_2">Unit building blocks</span><span class="mw-editsection"><span class="mw-editsection-bracket">[</span><a href="/index.php?title=Manual:Zone_Manual/Unit_Building_Blocks&amp;action=edit&amp;section=2" title="Edit section: Unit building blocks">edit</a><span class="mw-editsection-bracket">]</span></span></h4>
+<h4><span class="mw-headline" id="Unit_building_blocks_2">Unit building blocks</span></h4>
 <dl><dt>symbol field</dt>
 <dd>In the last chapter we defined the different field types and the rules you must follow when defining a symbol.  It is important enough to relist these rules here so you do not run into problems when creating your units.</dd></dl>
 <ul><li>The first letter of the</li></ul>

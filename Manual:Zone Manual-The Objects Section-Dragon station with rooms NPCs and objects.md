@@ -1,4 +1,4 @@
-<div class="mw-parser-output"><h3><span id="Dragon_station_with_rooms,_NPCs,_and_objects"></span><span class="mw-headline" id="Dragon_station_with_rooms.2C_NPCs.2C_and_objects">Dragon station with rooms, NPCs, and objects</span><span class="mw-editsection"><span class="mw-editsection-bracket">[</span><a href="/index.php?title=Manual:Zone_Manual/The_Objects_Section/Dragon_station_with_rooms_NPCs_and_objects&amp;action=edit&amp;section=1" title="Edit section: Dragon station with rooms, NPCs, and objects">edit</a><span class="mw-editsection-bracket">]</span></span></h3>
+<div class="mw-parser-output"><h3><span id="Dragon_station_with_rooms,_NPCs,_and_objects"></span><span class="mw-headline" id="Dragon_station_with_rooms.2C_NPCs.2C_and_objects">Dragon station with rooms, NPCs, and objects</span></h3>
 <p>	Now we will add the objects we have built to the zone from the
 	previous chapter.  This is still not complete while it does compile and
 	you can log into your zone, you still have to load your NPCs and objects

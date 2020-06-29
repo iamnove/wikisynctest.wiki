@@ -10,7 +10,7 @@
 </ul>
 </div>
 
-<h3><span class="mw-headline" id="DIL_functions_for_objects">DIL functions for objects</span><span class="mw-editsection"><span class="mw-editsection-bracket">[</span><a href="/index.php?title=Manual:Zone_Manual/The_Objects_Section/DIL_functions_for_objects&amp;action=edit&amp;section=1" title="Edit section: DIL functions for objects">edit</a><span class="mw-editsection-bracket">]</span></span></h3>
+<h3><span class="mw-headline" id="DIL_functions_for_objects">DIL functions for objects</span></h3>
 <p>	The DIL language is the language a builder can use to make his own
 	special functions on rooms, NPCs, objects, PCs, and much more.  This
 	manual is for basic zone writing and therefore will not go into how to
@@ -19,7 +19,7 @@
 	special rooms, NPCs, and objects.  The following sections contain a full list of all object
 	functions released with the VME 2.0 server.
 </p>
-<h4><span class="mw-headline" id="Restriction_functions">Restriction functions</span><span class="mw-editsection"><span class="mw-editsection-bracket">[</span><a href="/index.php?title=Manual:Zone_Manual/The_Objects_Section/DIL_functions_for_objects&amp;action=edit&amp;section=2" title="Edit section: Restriction functions">edit</a><span class="mw-editsection-bracket">]</span></span></h4>
+<h4><span class="mw-headline" id="Restriction_functions">Restriction functions</span></h4>
 <p>	The desire to have different equipment comes from every players
 	desire to be different.  The restrict functions were designed to help
 	make this a reality by only allowing certain groups of players to wear
@@ -406,7 +406,7 @@
 <pre>	dilcopy weap_restrict@function (WPN_HAND_AXE,50,0,25,"");
 	dilcopy weap_restrict@function (WPN_BATTLE_AXE,30,0,25,"");
 </pre>
-<h4><span class="mw-headline" id="Tuborg_function">Tuborg function</span><span class="mw-editsection"><span class="mw-editsection-bracket">[</span><a href="/index.php?title=Manual:Zone_Manual/The_Objects_Section/DIL_functions_for_objects&amp;action=edit&amp;section=3" title="Edit section: Tuborg function">edit</a><span class="mw-editsection-bracket">]</span></span></h4>
+<h4><span class="mw-headline" id="Tuborg_function">Tuborg function</span></h4>
 <p>	What game would be complete with out the Denmark water!  With that
 	in mind the VME 2.0 has a tuborg function that makes a drink give
 	endurance and health when drank.  The function is defined in
@@ -425,7 +425,7 @@
 </p>
 <pre>	dilcopy tuborg@function ("");
 </pre>
-<h4><span class="mw-headline" id="Message_board">Message board</span><span class="mw-editsection"><span class="mw-editsection-bracket">[</span><a href="/index.php?title=Manual:Zone_Manual/The_Objects_Section/DIL_functions_for_objects&amp;action=edit&amp;section=4" title="Edit section: Message board">edit</a><span class="mw-editsection-bracket">]</span></span></h4>
+<h4><span class="mw-headline" id="Message_board">Message board</span></h4>
 <p>	Every game needs a way for Administrators and players to exchange
 	ideas.  The message boards have been designed for this purpose.  The
 	boards function can be easy to use or more difficult depending on what

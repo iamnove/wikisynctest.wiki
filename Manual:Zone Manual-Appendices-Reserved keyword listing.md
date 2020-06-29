@@ -1,4 +1,4 @@
-<div class="mw-parser-output"><h4><span class="mw-headline" id="Reserved_keyword_listing">Reserved keyword listing</span><span class="mw-editsection"><span class="mw-editsection-bracket">[</span><a href="/index.php?title=Manual:Zone_Manual/Appendices/Reserved_keyword_listing&amp;action=edit&amp;section=1" title="Edit section: Reserved keyword listing">edit</a><span class="mw-editsection-bracket">]</span></span></h4>
+<div class="mw-parser-output"><h4><span class="mw-headline" id="Reserved_keyword_listing">Reserved keyword listing</span></h4>
 <table class="wikitable">
 
 <tbody><tr>

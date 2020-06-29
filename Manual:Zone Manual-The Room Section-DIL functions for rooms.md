@@ -1,4 +1,4 @@
-<div class="mw-parser-output"><h3><span class="mw-headline" id="DIL_functions_for_rooms">DIL functions for rooms</span><span class="mw-editsection"><span class="mw-editsection-bracket">[</span><a href="/index.php?title=Manual:Zone_Manual/The_Room_Section/DIL_functions_for_rooms&amp;action=edit&amp;section=1" title="Edit section: DIL functions for rooms">edit</a><span class="mw-editsection-bracket">]</span></span></h3>
+<div class="mw-parser-output"><h3><span class="mw-headline" id="DIL_functions_for_rooms">DIL functions for rooms</span></h3>
 <p>	The DIL language is the language a builder can use to make his own
 	special functions on rooms, NPCs, objects, PCs, and much more.  This
 	manual is for basic zone writing and therefore will not go into how to

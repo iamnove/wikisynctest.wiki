@@ -14,7 +14,7 @@
 </ul>
 </div>
 
-<h3><span class="mw-headline" id="A_more_complex_set_of_rooms">A more complex set of rooms</span><span class="mw-editsection"><span class="mw-editsection-bracket">[</span><a href="/index.php?title=Manual:Zone_Manual/The_Room_Section/A_more_complex_set_of_rooms&amp;action=edit&amp;section=1" title="Edit section: A more complex set of rooms">edit</a><span class="mw-editsection-bracket">]</span></span></h3>
+<h3><span class="mw-headline" id="A_more_complex_set_of_rooms">A more complex set of rooms</span></h3>
 <p>	In the last section you learned to make basic rooms.  In this
 	section we will build on what you already know to allow you to make much
 	more fancy rooms.  In this section we will give a much better view of
@@ -24,7 +24,7 @@
 	Finally we will pull it all together in a completed zone for you to
 	compile and play with.
 </p>
-<h4><span class="mw-headline" id="Exits_with_doors">Exits with doors</span><span class="mw-editsection"><span class="mw-editsection-bracket">[</span><a href="/index.php?title=Manual:Zone_Manual/The_Room_Section/A_more_complex_set_of_rooms&amp;action=edit&amp;section=2" title="Edit section: Exits with doors">edit</a><span class="mw-editsection-bracket">]</span></span></h4>
+<h4><span class="mw-headline" id="Exits_with_doors">Exits with doors</span></h4>
 <p>	When we first defined exits we included the 'keyword' and 'open'
 	fields on a door.  In this section we will give an example of two rooms
 	linked together with a door.  There is no new information you have
@@ -71,7 +71,7 @@
 </pre>
 <p>To make sure the door closes at reset time you will have to add the doors reset to the '%reset' section.  The door resets will be explained in (Link to ch-07).  Notice also in this example we have a direction both in the room you are going to and the room you came from.  This means you need a 'west' direction for every 'east' direction leading to it.  If you do not put both you will end up with a one way direction.
 </p>
-<h4><span id="Locked_&amp;_Hidden_Exits"></span><span class="mw-headline" id="Locked_.26_Hidden_Exits">Locked &amp; Hidden Exits</span><span class="mw-editsection"><span class="mw-editsection-bracket">[</span><a href="/index.php?title=Manual:Zone_Manual/The_Room_Section/A_more_complex_set_of_rooms&amp;action=edit&amp;section=3" title="Edit section: Locked &amp; Hidden Exits">edit</a><span class="mw-editsection-bracket">]</span></span></h4>
+<h4><span id="Locked_&amp;_Hidden_Exits"></span><span class="mw-headline" id="Locked_.26_Hidden_Exits">Locked &amp; Hidden Exits</span></h4>
 <p>An update to the old method of handling searching for hidden doors &amp; picking doors has been made. What was once done individually between hidden &amp; locked doors is now a 'difficulty' rating. This rating will apply to picking locks as well as searching rooms but they will actually call upon the PC's skills and abilities.
 </p><p><br />
 In our zone, we will denote it like so:
@@ -91,7 +91,7 @@ In our zone, we will denote it like so:
 </p><p>See this for more information on how the skill and ability levels work:<br />
 <a href="./Manual:Game-Mechanics-Skills" title="Manual:Game Mechanics/Skills">Manual:Game Mechanics/Skills</a>
 </p>
-<h4><span class="mw-headline" id="Locked_exits">Locked exits</span><span class="mw-editsection"><span class="mw-editsection-bracket">[</span><a href="/index.php?title=Manual:Zone_Manual/The_Room_Section/A_more_complex_set_of_rooms&amp;action=edit&amp;section=4" title="Edit section: Locked exits">edit</a><span class="mw-editsection-bracket">]</span></span></h4>
+<h4><span class="mw-headline" id="Locked_exits">Locked exits</span></h4>
 <p>	Now that you have making a door down, you may find that it is not
 	safe to leave your doors unlocked.  Well the VME is ready for you.  You
 	have already seen the 'keyword' and 'open' sections and what you can set
@@ -140,7 +140,7 @@ In our zone, we will denote it like so:
 	magical spell.  It is also important that you read about resets of door locks in
 	(Link to ch-07).
 </p>
-<h4><span class="mw-headline" id="Hidden_exits">Hidden exits</span><span class="mw-editsection"><span class="mw-editsection-bracket">[</span><a href="/index.php?title=Manual:Zone_Manual/The_Room_Section/A_more_complex_set_of_rooms&amp;action=edit&amp;section=5" title="Edit section: Hidden exits">edit</a><span class="mw-editsection-bracket">]</span></span></h4>
+<h4><span class="mw-headline" id="Hidden_exits">Hidden exits</span></h4>
 <p>	Locking the doors may not be enough.  In fact sometimes you may
 	not want to lock the door but you might want to hide it.  You will denote the hidden doors in much the same way you do above, with the difficulty rating. However, you will also have to give those exits a name or something to search for with the keywords name list.
 </p>
@@ -185,7 +185,7 @@ In our zone, we will denote it like so:
         difficulty 10;
 	end
 </pre>
-<h4><span class="mw-headline" id="Rooms_inside_of_rooms">Rooms inside of rooms</span><span class="mw-editsection"><span class="mw-editsection-bracket">[</span><a href="/index.php?title=Manual:Zone_Manual/The_Room_Section/A_more_complex_set_of_rooms&amp;action=edit&amp;section=6" title="Edit section: Rooms inside of rooms">edit</a><span class="mw-editsection-bracket">]</span></span></h4>
+<h4><span class="mw-headline" id="Rooms_inside_of_rooms">Rooms inside of rooms</span></h4>
 <p>	Now that you have normal exits down its time to take a look at
 	something a bit different.  Lets say you wanted to put a barrel in a
 	room that is also a room that has exits to other rooms.  Or maybe in my
@@ -246,7 +246,7 @@ In our zone, we will denote it like so:
 	our example we have chosen to add the description into the room instead
 </p><p>
 	of using the 'outside_descr'.  Also doors and locks work the same way as before you can even hide this exit.</p></blockquote>
-<h4><span class="mw-headline" id="A_room_using_force_move.">A room using force move.</span><span class="mw-editsection"><span class="mw-editsection-bracket">[</span><a href="/index.php?title=Manual:Zone_Manual/The_Room_Section/A_more_complex_set_of_rooms&amp;action=edit&amp;section=7" title="Edit section: A room using force move.">edit</a><span class="mw-editsection-bracket">]</span></span></h4>
+<h4><span class="mw-headline" id="A_room_using_force_move.">A room using force move.</span></h4>
 <p>			  Sometimes you will want to help players along
 	their path.  This could be for a river that flows strongly enough to
 	force a players raft down stream or maybe for a room of quick sand that
@@ -302,7 +302,7 @@ In our zone, we will denote it like so:
 
 	end
 </pre>
-<h4><span class="mw-headline" id="A_death_room">A death room</span><span class="mw-editsection"><span class="mw-editsection-bracket">[</span><a href="/index.php?title=Manual:Zone_Manual/The_Room_Section/A_more_complex_set_of_rooms&amp;action=edit&amp;section=8" title="Edit section: A death room">edit</a><span class="mw-editsection-bracket">]</span></span></h4>
+<h4><span class="mw-headline" id="A_death_room">A death room</span></h4>
 <p>	As a final touch to my little example zone I want to create a
 	room that will kill a player instantly.  I will use the DIL function
 	Death room and the room would simply look as follows.

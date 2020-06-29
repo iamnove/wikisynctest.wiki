@@ -11,11 +11,11 @@
 </ul>
 </div>
 
-<h1><span class="mw-headline" id="Intro">Intro</span><span class="mw-editsection"><span class="mw-editsection-bracket">[</span><a href="/index.php?title=Manual:DIL_Examples&amp;action=edit&amp;section=1" title="Edit section: Intro">edit</a><span class="mw-editsection-bracket">]</span></span></h1>
+<h1><span class="mw-headline" id="Intro">Intro</span></h1>
 <p>I put this section in here because while many programmers already know most of this inherently, many casual mudders have the curiosity and want to start building but don't know where to start with dil and the manual can be a bit overwhelming. 
 So this is a compilation of the most frequently asked questions and overall stumbling blocks we've seen for new coders. Hopefully it helps.
 </p>
-<h1><span class="mw-headline" id="Construction">Construction</span><span class="mw-editsection"><span class="mw-editsection-bracket">[</span><a href="/index.php?title=Manual:DIL_Examples&amp;action=edit&amp;section=2" title="Edit section: Construction">edit</a><span class="mw-editsection-bracket">]</span></span></h1>
+<h1><span class="mw-headline" id="Construction">Construction</span></h1>
 <p>Every DIL program has the following structure:<br />
 </p>
 <pre> dilbegin programname();
@@ -36,7 +36,7 @@ It will be running from one of the following things:<br />
 <p>Keeping this in mind will help with your program's construction. You can also use dot notation to reference objects relative to the dil or the objects it interacts with.
 Take <code>self.outside</code> and we'll look at it from each of the object types.
 </p>
-<h3><span class="mw-headline" id="Dil_On_an_Object">Dil On an Object</span><span class="mw-editsection"><span class="mw-editsection-bracket">[</span><a href="/index.php?title=Manual:DIL_Examples&amp;action=edit&amp;section=3" title="Edit section: Dil On an Object">edit</a><span class="mw-editsection-bracket">]</span></span></h3>
+<h3><span class="mw-headline" id="Dil_On_an_Object">Dil On an Object</span></h3>
 <p>So let's say this particular DIL lives on a gem. The gem says nice things to you when it's held. 
 Considerations:<br />
 Does it speak when you're incapacitated? Meditating? Fighting? 
@@ -63,7 +63,7 @@ How often can it speak?
 <li>self.outside.outside.inside is a even a possibility!</li></ul>
 <p><br />
 </p>
-<h3><span class="mw-headline" id="DIL_on_an_NPC">DIL on an NPC</span><span class="mw-editsection"><span class="mw-editsection-bracket">[</span><a href="/index.php?title=Manual:DIL_Examples&amp;action=edit&amp;section=4" title="Edit section: DIL on an NPC">edit</a><span class="mw-editsection-bracket">]</span></span></h3>
+<h3><span class="mw-headline" id="DIL_on_an_NPC">DIL on an NPC</span></h3>
 <p>So this particular DIL will live on a NPC or mobile. Perhaps it will say "Greetings" every time an actual player enters the room.
 </p>
 <pre>dilbegin hi();
@@ -81,6 +81,6 @@ How often can it speak?
 </p>
 <ul><li>self.outside = the room the NPC is in.</li>
 <li>self.inside = the NPC's inventory.</li></ul>
-<h3><span class="mw-headline" id="Dil_on_a_PC">Dil on a PC</span><span class="mw-editsection"><span class="mw-editsection-bracket">[</span><a href="/index.php?title=Manual:DIL_Examples&amp;action=edit&amp;section=5" title="Edit section: Dil on a PC">edit</a><span class="mw-editsection-bracket">]</span></span></h3>
+<h3><span class="mw-headline" id="Dil_on_a_PC">Dil on a PC</span></h3>
 <p>It's unlikely that you would begin anywhere near a dil on a player. Something to keep in mind if you are writing one is how it will react in a number of circumstances. ie:  When they die? What if it's a room with $no_spam? What if they're in nightmare? What if they're in a no-tele zone? What if they're fighting? Who are they fighting? Will it provoke an attack? These are just a few things to keep in mind.
 </p></div>

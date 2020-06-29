@@ -11,7 +11,7 @@
 </ul>
 </div>
 
-<h3><span class="mw-headline" id="The_VMC_pre-processor">The VMC pre-processor</span><span class="mw-editsection"><span class="mw-editsection-bracket">[</span><a href="/index.php?title=Manual:Zone_Manual/General_Compiler_Information/The_VMC_pre-processor&amp;action=edit&amp;section=1" title="Edit section: The VMC pre-processor">edit</a><span class="mw-editsection-bracket">]</span></span></h3>
+<h3><span class="mw-headline" id="The_VMC_pre-processor">The VMC pre-processor</span></h3>
 <p>		The VMC Pre-Processor (VMC -p) can be thought of as a powerful
 		search and replace tool used by the compiler before it
 		converts the zone to its binary form.  This tool gives you the
@@ -20,7 +20,7 @@
 		some minor calculations when necessary.
 </p>
 		<blockquote style="background-color: #E8E8E8; font-style: italic;"><p> If you have coded in C or c++ before the Pre Processor the VMC uses is no different and you can skip this section. </p></blockquote>
-<h4><span class="mw-headline" id="Commenting_your_zone">Commenting your zone</span><span class="mw-editsection"><span class="mw-editsection-bracket">[</span><a href="/index.php?title=Manual:Zone_Manual/General_Compiler_Information/The_VMC_pre-processor&amp;action=edit&amp;section=2" title="Edit section: Commenting your zone">edit</a><span class="mw-editsection-bracket">]</span></span></h4>
+<h4><span class="mw-headline" id="Commenting_your_zone">Commenting your zone</span></h4>
 <p>		The practice of adding comments to your zone is a good thing
 		to get into so the administrators and other builders can help
 		you with your zone and know what you were trying to do if there are
@@ -64,7 +64,7 @@
 		eyes.
 </p>
 		<blockquote style="background-color: #E8E8E8; font-style: italic;"><p>You will have to decide if you want a multi-line comment or a single line comment and use the '//' or the '/**/' respectively.  The rule of thumb is if the comment is longer than 1 line it is easier to put the '/**/' around the comment than to comment each individual line.</p></blockquote>
-<h4><span class="mw-headline" id="Macros_and_what_they_can_do_for_you">Macros and what they can do for you</span><span class="mw-editsection"><span class="mw-editsection-bracket">[</span><a href="/index.php?title=Manual:Zone_Manual/General_Compiler_Information/The_VMC_pre-processor&amp;action=edit&amp;section=3" title="Edit section: Macros and what they can do for you">edit</a><span class="mw-editsection-bracket">]</span></span></h4>
+<h4><span class="mw-headline" id="Macros_and_what_they_can_do_for_you">Macros and what they can do for you</span></h4>
 <p>		When making a zone you will find there are things you use more
 		than once.  In fact you may find things you want others to use or
 		things you want to use in multiple zones.  Its true you could block
@@ -126,7 +126,7 @@
 <p>You may have noticed I capitalize all macros.  This is not a must but it is
 		suggested so you can easily tell what is a macro and what is not.
 </p>
-<h4><span class="mw-headline" id="Including_other_files_in_your_zone">Including other files in your zone</span><span class="mw-editsection"><span class="mw-editsection-bracket">[</span><a href="/index.php?title=Manual:Zone_Manual/General_Compiler_Information/The_VMC_pre-processor&amp;action=edit&amp;section=4" title="Edit section: Including other files in your zone">edit</a><span class="mw-editsection-bracket">]</span></span></h4>
+<h4><span class="mw-headline" id="Including_other_files_in_your_zone">Including other files in your zone</span></h4>
 <p>		Another function of the VMC Pre Processor,
 		'#include', allows you to include other files  in
 		your zone file.  The VME comes with some basic include files
@@ -141,7 +141,7 @@
 		that use all the others.
 </p>
 		<blockquote style="background-color: #E8E8E8; font-style: italic;"><p>You will want to include the files at the beginning of your zone file because all defines you use must be defined before you use them.</p></blockquote>
-<h4><span class="mw-headline" id="Doing_minor_calculations">Doing minor calculations</span><span class="mw-editsection"><span class="mw-editsection-bracket">[</span><a href="/index.php?title=Manual:Zone_Manual/General_Compiler_Information/The_VMC_pre-processor&amp;action=edit&amp;section=5" title="Edit section: Doing minor calculations">edit</a><span class="mw-editsection-bracket">]</span></span></h4>
+<h4><span class="mw-headline" id="Doing_minor_calculations">Doing minor calculations</span></h4>
 <p>		 You can also do minor calculations in a macro.  Lets say you
 		wanted to make it so the higher level an NPC was the heavier he
 		was and the taller he was.  This would be simple with a macro.

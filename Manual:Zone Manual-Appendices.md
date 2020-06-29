@@ -1,4 +1,4 @@
-<div class="mw-parser-output"><h4><span class="mw-headline" id="VMC_command_line_options">VMC command line options</span><span class="mw-editsection"><span class="mw-editsection-bracket">[</span><a href="/index.php?title=Manual:Zone_Manual/Appendices&amp;action=edit&amp;section=1" title="Edit section: VMC command line options">edit</a><span class="mw-editsection-bracket">]</span></span></h4>
+<div class="mw-parser-output"><h4><span class="mw-headline" id="VMC_command_line_options">VMC command line options</span></h4>
 <p>The argument string is processed from left to right. Options  may
 	appear  between  filenames, but it should be noted that an option
 	only takes effect when it is encountered. In most cases,  options

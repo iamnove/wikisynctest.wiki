@@ -1,4 +1,4 @@
-<div class="mw-parser-output"><h3><span class="mw-headline" id="Building_your_first_NPC">Building your first NPC</span><span class="mw-editsection"><span class="mw-editsection-bracket">[</span><a href="/index.php?title=Manual:Zone_Manual/The_NPC_Section/Building_your_first_NPC&amp;action=edit&amp;section=1" title="Edit section: Building your first NPC">edit</a><span class="mw-editsection-bracket">]</span></span></h3>
+<div class="mw-parser-output"><h3><span class="mw-headline" id="Building_your_first_NPC">Building your first NPC</span></h3>
 <p>	Now that you have built your first zone with rooms its time to
 	populate it with Non playing characters for your players to hunt, kill,
 	and or interact with.  In the last couple of sections you have looked

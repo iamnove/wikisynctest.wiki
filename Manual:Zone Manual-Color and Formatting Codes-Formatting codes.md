@@ -1,4 +1,4 @@
-<div class="mw-parser-output"><h3><span class="mw-headline" id="Formatting_codes">Formatting codes</span><span class="mw-editsection"><span class="mw-editsection-bracket">[</span><a href="/index.php?title=Manual:Zone_Manual/Color_and_Formatting_Codes/Formatting_codes&amp;action=edit&amp;section=1" title="Edit section: Formatting codes">edit</a><span class="mw-editsection-bracket">]</span></span></h3>
+<div class="mw-parser-output"><h3><span class="mw-headline" id="Formatting_codes">Formatting codes</span></h3>
 <p>	As you may have noticed the string fields on the VME are formatted
 	   in an english paragraph style.  What that means is all text is
 	   formatted with he following rules:

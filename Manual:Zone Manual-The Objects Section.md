@@ -1,4 +1,4 @@
-<div class="mw-parser-output"><h2><span class="mw-headline" id="The_objects_section">The objects section</span><span class="mw-editsection"><span class="mw-editsection-bracket">[</span><a href="/index.php?title=Manual:Zone_Manual/The_Objects_Section&amp;action=edit&amp;section=1" title="Edit section: The objects section">edit</a><span class="mw-editsection-bracket">]</span></span></h2>
+<div class="mw-parser-output"><h2><span class="mw-headline" id="The_objects_section">The objects section</span></h2>
 <p>	The previous chapters would be enough for you to create an entire
 	game of nudists with no technology and no items of any kind.  This of
 	corse would be a very boring game of naked people fighting with no
@@ -136,7 +136,7 @@
 	important that you read and understand the differences of each field as
 	they pertains to rooms, objects, and or NPCs.
 </p>
-<h3><span class="mw-headline" id="Description_of_object_fields">Description of object fields</span><span class="mw-editsection"><span class="mw-editsection-bracket">[</span><a href="/index.php?title=Manual:Zone_Manual/The_Objects_Section&amp;action=edit&amp;section=2" title="Edit section: Description of object fields">edit</a><span class="mw-editsection-bracket">]</span></span></h3>
+<h3><span class="mw-headline" id="Description_of_object_fields">Description of object fields</span></h3>
 <dl><dt>symbolic name</dt>
 <dd>The rules of the symbols has been explained in</dd></dl>
 <p>	(Link to ch-03), if you didn't read them yet you may want to review.

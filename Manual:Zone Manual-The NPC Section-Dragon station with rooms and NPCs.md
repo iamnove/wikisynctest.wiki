@@ -1,4 +1,4 @@
-<div class="mw-parser-output"><h3><span class="mw-headline" id="Dragon_station_with_rooms_and_NPCs">Dragon station with rooms and NPCs</span><span class="mw-editsection"><span class="mw-editsection-bracket">[</span><a href="/index.php?title=Manual:Zone_Manual/The_NPC_Section/Dragon_station_with_rooms_and_NPCs&amp;action=edit&amp;section=1" title="Edit section: Dragon station with rooms and NPCs">edit</a><span class="mw-editsection-bracket">]</span></span></h3>
+<div class="mw-parser-output"><h3><span class="mw-headline" id="Dragon_station_with_rooms_and_NPCs">Dragon station with rooms and NPCs</span></h3>
 <p>	Now we will add the NPCs we have built to the zone from the
 	previous chapter.  This is still not complete while it does compile and
 	you can log into your zone, you still have to load your NPCs and there

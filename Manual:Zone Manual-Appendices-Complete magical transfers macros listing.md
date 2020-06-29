@@ -1,4 +1,4 @@
-<div class="mw-parser-output"><h4><span class="mw-headline" id="Complete_magical_transfers_macros_listing">Complete magical transfers macros listing</span><span class="mw-editsection"><span class="mw-editsection-bracket">[</span><a href="/index.php?title=Manual:Zone_Manual/Appendices/Complete_magical_transfers_macros_listing&amp;action=edit&amp;section=1" title="Edit section: Complete magical transfers macros listing">edit</a><span class="mw-editsection-bracket">]</span></span></h4>
+<div class="mw-parser-output"><h4><span class="mw-headline" id="Complete_magical_transfers_macros_listing">Complete magical transfers macros listing</span></h4>
 <p>This listing of macros was taken from
 	<i>wmacros.h</i>.  When building your objects you should
 	check the macros file to make sure you have the most up to date

@@ -1,4 +1,4 @@
-<div class="mw-parser-output"><h3><span class="mw-headline" id="Suggested_room_exercises">Suggested room exercises</span><span class="mw-editsection"><span class="mw-editsection-bracket">[</span><a href="/index.php?title=Manual:Zone_Manual/The_Room_Section/Suggested_room_exercises&amp;action=edit&amp;section=1" title="Edit section: Suggested room exercises">edit</a><span class="mw-editsection-bracket">]</span></span></h3>
+<div class="mw-parser-output"><h3><span class="mw-headline" id="Suggested_room_exercises">Suggested room exercises</span></h3>
 <p>	1. Create a door between the Disposal room and the main chamber
 	of the station.  Make the new door pick-proof and magic-proof.
 </p><p>	2. Create another hallway to the south of the main chamber that leads

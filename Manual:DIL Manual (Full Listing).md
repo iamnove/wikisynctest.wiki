@@ -12,7 +12,7 @@
 <li class="toclevel-1"><a href="#Expressions:"><span class="tocnumber">7</span> <span class="toctext"><b>Expressions:</b></span></a></li>
 <li class="toclevel-1"><a href="#Operators:"><span class="tocnumber">8</span> <span class="toctext"><b>Operators:</b></span></a></li>
 <li class="toclevel-1"><a href="#Functions:"><span class="tocnumber">9</span> <span class="toctext">Functions:</span></a></li>
-<li class="toclevel-1"><a href="#Fields:"><span class="tocnumber">10</span> <span class="toctext"><b>Fields:</b></span></a></li>
+<li class="toclevel-1"><a href="#Fields"><span class="tocnumber">10</span> <span class="toctext"><b>Fields</b></span></a></li>
 <li class="toclevel-1"><a href="#Built-In_Functions:"><span class="tocnumber">11</span> <span class="toctext">Built-In Functions:</span></a></li>
 <li class="toclevel-1"><a href="#Built-In_Procedures:"><span class="tocnumber">12</span> <span class="toctext">Built-In Procedures:</span></a></li>
 </ul>
@@ -1679,7 +1679,7 @@ It is often used in this context
 <p><br />
 <span id="fields"></span>
 </p>
- <h3><span class="mw-headline" id="Fields:"><b>Fields:</b></span></h3>
+ <h3><span class="mw-headline" id="Fields"><b>Fields</b></span></h3>
 <pre>The 'extraptr' and 'unitptr' types contain information which is available to
 you by using fields. For example (self is a unitptr), self.inside is a
 unitptr to what is inside the 'self' unit. (Hence '.inside' is the field).

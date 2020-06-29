@@ -10,7 +10,7 @@
 </ul>
 </div>
 
-<h2><span class="mw-headline" id="The_DIL_section">The DIL section</span><span class="mw-editsection"><span class="mw-editsection-bracket">[</span><a href="/index.php?title=Manual:Zone_Manual/The_DIL_Section&amp;action=edit&amp;section=1" title="Edit section: The DIL section">edit</a><span class="mw-editsection-bracket">]</span></span></h2>
+<h2><span class="mw-headline" id="The_DIL_section">The DIL section</span></h2>
 <p>	When I first thought of writing this manual I had planned to leave
 	DIL totally out of it.  The DIL language always confuses new Builders
 	and complicates teaching simple rooms, objects, and NPCs.  It became
@@ -19,7 +19,7 @@
 	what DIL could do for them when they got to the point where they were
 	ready to use it.
 </p>
-<h3><span id="What_is_DIL?"></span><span class="mw-headline" id="What_is_DIL.3F">What is DIL?</span><span class="mw-editsection"><span class="mw-editsection-bracket">[</span><a href="/index.php?title=Manual:Zone_Manual/The_DIL_Section&amp;action=edit&amp;section=2" title="Edit section: What is DIL?">edit</a><span class="mw-editsection-bracket">]</span></span></h3>
+<h3><span id="What_is_DIL?"></span><span class="mw-headline" id="What_is_DIL.3F">What is DIL?</span></h3>
 <p>	DIL is short for, Data-based instructional language.  Not to be
 	confused with Database since DIL is nothing like a database.  Data-based
 	means that the language works on a fixed set of units like objects,
@@ -34,7 +34,7 @@
 	functional language that will allow you to do just about anything you
 	want to.
 </p>
-<h3><span id="What_can_DIL_be_used_for?"></span><span class="mw-headline" id="What_can_DIL_be_used_for.3F">What can DIL be used for?</span><span class="mw-editsection"><span class="mw-editsection-bracket">[</span><a href="/index.php?title=Manual:Zone_Manual/The_DIL_Section&amp;action=edit&amp;section=3" title="Edit section: What can DIL be used for?">edit</a><span class="mw-editsection-bracket">]</span></span></h3>
+<h3><span id="What_can_DIL_be_used_for?"></span><span class="mw-headline" id="What_can_DIL_be_used_for.3F">What can DIL be used for?</span></h3>
 <p>	...
 </p><p>	It is hard to explain what all DIL can be used for with out just
 	writing a list of things that have already been done in DIL so here is the
@@ -68,7 +68,7 @@
 	things can be currently done with DIL but it takes a lot of knowledge
 	and work which we hope to simplify.
 </p>
-<h3><span id="Where_do_I_get_more_information_on_DIL?"></span><span class="mw-headline" id="Where_do_I_get_more_information_on_DIL.3F">Where do I get more information on DIL?</span><span class="mw-editsection"><span class="mw-editsection-bracket">[</span><a href="/index.php?title=Manual:Zone_Manual/The_DIL_Section&amp;action=edit&amp;section=4" title="Edit section: Where do I get more information on DIL?">edit</a><span class="mw-editsection-bracket">]</span></span></h3>
+<h3><span id="Where_do_I_get_more_information_on_DIL?"></span><span class="mw-headline" id="Where_do_I_get_more_information_on_DIL.3F">Where do I get more information on DIL?</span></h3>
 <p>	The online DIL reference guide is the most authoritative guide
 	currently for DIL.  It can be found at
 	<a rel="nofollow" class="external free" href="http://www.valhalla.com">http://www.valhalla.com</a> and follow the builders links.

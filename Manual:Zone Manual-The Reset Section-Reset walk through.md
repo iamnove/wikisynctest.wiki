@@ -1,4 +1,4 @@
-<div class="mw-parser-output"><h3><span class="mw-headline" id="Reset_walk_through">Reset walk through</span><span class="mw-editsection"><span class="mw-editsection-bracket">[</span><a href="/index.php?title=Manual:Zone_Manual/The_Reset_Section/Reset_walk_through&amp;action=edit&amp;section=1" title="Edit section: Reset walk through">edit</a><span class="mw-editsection-bracket">]</span></span></h3>
+<div class="mw-parser-output"><h3><span class="mw-headline" id="Reset_walk_through">Reset walk through</span></h3>
 <p>	The dragon station is almost finished.  All you have to do now is
 	create the resets for it.  We don't have a lot of stuff in the zone but
 	we have enough to make a decent example of how the resets work.  As I

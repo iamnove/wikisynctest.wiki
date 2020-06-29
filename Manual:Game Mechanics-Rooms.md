@@ -1,6 +1,6 @@
 <div class="mw-parser-output"><p>This might belong better in a builder's tutorial
 </p>
-<h2><span class="mw-headline" id="Room_Creation">Room Creation</span><span class="mw-editsection"><span class="mw-editsection-bracket">[</span><a href="/index.php?title=Manual:Game_Mechanics/Rooms&amp;action=edit&amp;section=1" title="Edit section: Room Creation">edit</a><span class="mw-editsection-bracket">]</span></span></h2>
+<h2><span class="mw-headline" id="Room_Creation">Room Creation</span></h2>
 <p>This belongs better in a builder's tutorial.
 </p><p>Document Name:     room.doc
 Version:           1.10

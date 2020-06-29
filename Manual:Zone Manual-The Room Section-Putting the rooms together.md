@@ -1,4 +1,4 @@
-<div class="mw-parser-output"><h3><span class="mw-headline" id="Putting_the_rooms_together">Putting the rooms together</span><span class="mw-editsection"><span class="mw-editsection-bracket">[</span><a href="/index.php?title=Manual:Zone_Manual/The_Room_Section/Putting_the_rooms_together&amp;action=edit&amp;section=1" title="Edit section: Putting the rooms together">edit</a><span class="mw-editsection-bracket">]</span></span></h3>
+<div class="mw-parser-output"><h3><span class="mw-headline" id="Putting_the_rooms_together">Putting the rooms together</span></h3>
 <p>	Using all you have learned so far and putting it all together into
 	one zone.  You end up with a very interesting space station with some
 	secret rooms and traps..  The full zone all together looks like
