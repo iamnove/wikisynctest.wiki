@@ -1,11 +1,11 @@
 <div class="mw-parser-output"><div id="toc" class="toc"><input type="checkbox" role="button" id="toctogglecheckbox" class="toctogglecheckbox" style="display:none" /><div class="toctitle" lang="en" dir="ltr"><h2>Contents</h2><span class="toctogglespan"><label class="toctogglelabel" for="toctogglecheckbox"></label></span></div>
 <ul>
-<li class="toclevel-1 tocsection-1"><a href="#The_VMC_pre-processor"><span class="tocnumber">1</span> <span class="toctext">The VMC pre-processor</span></a>
+<li class="toclevel-1 tocsection-1"><a href="#The-VMC-pre-processor"><span class="tocnumber">1</span> <span class="toctext">The VMC pre-processor</span></a>
 <ul>
-<li class="toclevel-2 tocsection-2"><a href="#Commenting_your_zone"><span class="tocnumber">1.1</span> <span class="toctext">Commenting your zone</span></a></li>
-<li class="toclevel-2 tocsection-3"><a href="#Macros_and_what_they_can_do_for_you"><span class="tocnumber">1.2</span> <span class="toctext">Macros and what they can do for you</span></a></li>
-<li class="toclevel-2 tocsection-4"><a href="#Including_other_files_in_your_zone"><span class="tocnumber">1.3</span> <span class="toctext">Including other files in your zone</span></a></li>
-<li class="toclevel-2 tocsection-5"><a href="#Doing_minor_calculations"><span class="tocnumber">1.4</span> <span class="toctext">Doing minor calculations</span></a></li>
+<li class="toclevel-2 tocsection-2"><a href="#Commenting-your-zone"><span class="tocnumber">1.1</span> <span class="toctext">Commenting your zone</span></a></li>
+<li class="toclevel-2 tocsection-3"><a href="#Macros-and-what-they-can-do-for-you"><span class="tocnumber">1.2</span> <span class="toctext">Macros and what they can do for you</span></a></li>
+<li class="toclevel-2 tocsection-4"><a href="#Including-other-files-in-your-zone"><span class="tocnumber">1.3</span> <span class="toctext">Including other files in your zone</span></a></li>
+<li class="toclevel-2 tocsection-5"><a href="#Doing-minor-calculations"><span class="tocnumber">1.4</span> <span class="toctext">Doing minor calculations</span></a></li>
 </ul>
 </li>
 </ul>

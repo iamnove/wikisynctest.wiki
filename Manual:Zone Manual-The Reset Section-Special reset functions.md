@@ -1,12 +1,12 @@
 <div class="mw-parser-output"><div id="toc" class="toc"><input type="checkbox" role="button" id="toctogglecheckbox" class="toctogglecheckbox" style="display:none" /><div class="toctitle" lang="en" dir="ltr"><h2>Contents</h2><span class="toctogglespan"><label class="toctogglelabel" for="toctogglecheckbox"></label></span></div>
 <ul>
-<li class="toclevel-1 tocsection-1"><a href="#Special_reset_functions"><span class="tocnumber">1</span> <span class="toctext">Special reset functions</span></a>
+<li class="toclevel-1 tocsection-1"><a href="#Special-reset-functions"><span class="tocnumber">1</span> <span class="toctext">Special reset functions</span></a>
 <ul>
-<li class="toclevel-2 tocsection-2"><a href="#The_complete_directive."><span class="tocnumber">1.1</span> <span class="toctext">The complete directive.</span></a></li>
-<li class="toclevel-2 tocsection-3"><a href="#The_follow_command"><span class="tocnumber">1.2</span> <span class="toctext">The follow command</span></a></li>
-<li class="toclevel-2 tocsection-4"><a href="#The_purge_command"><span class="tocnumber">1.3</span> <span class="toctext">The purge command</span></a></li>
-<li class="toclevel-2 tocsection-5"><a href="#The_random_command"><span class="tocnumber">1.4</span> <span class="toctext">The random command</span></a></li>
-<li class="toclevel-2 tocsection-6"><a href="#The_remove_command"><span class="tocnumber">1.5</span> <span class="toctext">The remove command</span></a></li>
+<li class="toclevel-2 tocsection-2"><a href="#The-complete-directive."><span class="tocnumber">1.1</span> <span class="toctext">The complete directive.</span></a></li>
+<li class="toclevel-2 tocsection-3"><a href="#The-follow-command"><span class="tocnumber">1.2</span> <span class="toctext">The follow command</span></a></li>
+<li class="toclevel-2 tocsection-4"><a href="#The-purge-command"><span class="tocnumber">1.3</span> <span class="toctext">The purge command</span></a></li>
+<li class="toclevel-2 tocsection-5"><a href="#The-random-command"><span class="tocnumber">1.4</span> <span class="toctext">The random command</span></a></li>
+<li class="toclevel-2 tocsection-6"><a href="#The-remove-command"><span class="tocnumber">1.5</span> <span class="toctext">The remove command</span></a></li>
 </ul>
 </li>
 </ul>

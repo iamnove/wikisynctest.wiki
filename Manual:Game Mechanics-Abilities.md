@@ -1,16 +1,16 @@
 <div class="mw-parser-output"><div id="toc" class="toc"><input type="checkbox" role="button" id="toctogglecheckbox" class="toctogglecheckbox" style="display:none" /><div class="toctitle" lang="en" dir="ltr"><h2>Contents</h2><span class="toctogglespan"><label class="toctogglelabel" for="toctogglecheckbox"></label></span></div>
 <ul>
-<li class="toclevel-1 tocsection-1"><a href="#Ability_Description"><span class="tocnumber">1</span> <span class="toctext">Ability Description</span></a>
+<li class="toclevel-1 tocsection-1"><a href="#Ability-Description"><span class="tocnumber">1</span> <span class="toctext">Ability Description</span></a>
 <ul>
-<li class="toclevel-2 tocsection-2"><a href="#Short_Description"><span class="tocnumber">1.1</span> <span class="toctext">Short Description</span></a></li>
-<li class="toclevel-2 tocsection-3"><a href="#.5BSTR.5D_Strength"><span class="tocnumber">1.2</span> <span class="toctext">[STR] Strength</span></a></li>
-<li class="toclevel-2 tocsection-4"><a href="#.5BDEX.5D_Dexterity"><span class="tocnumber">1.3</span> <span class="toctext">[DEX] Dexterity</span></a></li>
-<li class="toclevel-2 tocsection-5"><a href="#.5BCON.5D_Constitution"><span class="tocnumber">1.4</span> <span class="toctext">[CON] Constitution</span></a></li>
-<li class="toclevel-2 tocsection-6"><a href="#.5BCHA.5D_Charisma"><span class="tocnumber">1.5</span> <span class="toctext">[CHA] Charisma</span></a></li>
-<li class="toclevel-2 tocsection-7"><a href="#.5BBRA.5D_Brain"><span class="tocnumber">1.6</span> <span class="toctext">[BRA] Brain</span></a></li>
-<li class="toclevel-2 tocsection-8"><a href="#.5BMAG.5D_Magical_Essence"><span class="tocnumber">1.7</span> <span class="toctext">[MAG] Magical Essence</span></a></li>
-<li class="toclevel-2 tocsection-9"><a href="#.5BDIV.5D_Divine_Contact"><span class="tocnumber">1.8</span> <span class="toctext">[DIV] Divine Contact</span></a></li>
-<li class="toclevel-2 tocsection-10"><a href="#.5BHPP.5D_Hit_points_points_.5Bsic.5D"><span class="tocnumber">1.9</span> <span class="toctext">[HPP] Hit points points [sic]</span></a></li>
+<li class="toclevel-2 tocsection-2"><a href="#Short-Description"><span class="tocnumber">1.1</span> <span class="toctext">Short Description</span></a></li>
+<li class="toclevel-2 tocsection-3"><a href="#.5BSTR.5D-Strength"><span class="tocnumber">1.2</span> <span class="toctext">[STR] Strength</span></a></li>
+<li class="toclevel-2 tocsection-4"><a href="#.5BDEX.5D-Dexterity"><span class="tocnumber">1.3</span> <span class="toctext">[DEX] Dexterity</span></a></li>
+<li class="toclevel-2 tocsection-5"><a href="#.5BCON.5D-Constitution"><span class="tocnumber">1.4</span> <span class="toctext">[CON] Constitution</span></a></li>
+<li class="toclevel-2 tocsection-6"><a href="#.5BCHA.5D-Charisma"><span class="tocnumber">1.5</span> <span class="toctext">[CHA] Charisma</span></a></li>
+<li class="toclevel-2 tocsection-7"><a href="#.5BBRA.5D-Brain"><span class="tocnumber">1.6</span> <span class="toctext">[BRA] Brain</span></a></li>
+<li class="toclevel-2 tocsection-8"><a href="#.5BMAG.5D-Magical-Essence"><span class="tocnumber">1.7</span> <span class="toctext">[MAG] Magical Essence</span></a></li>
+<li class="toclevel-2 tocsection-9"><a href="#.5BDIV.5D-Divine-Contact"><span class="tocnumber">1.8</span> <span class="toctext">[DIV] Divine Contact</span></a></li>
+<li class="toclevel-2 tocsection-10"><a href="#.5BHPP.5D-Hit-points-points-.5Bsic.5D"><span class="tocnumber">1.9</span> <span class="toctext">[HPP] Hit points points [sic]</span></a></li>
 </ul>
 </li>
 </ul>

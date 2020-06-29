@@ -3,9 +3,9 @@
 <li class="toclevel-1 tocsection-1"><a href="#Intro"><span class="tocnumber">1</span> <span class="toctext">Intro</span></a></li>
 <li class="toclevel-1 tocsection-2"><a href="#Construction"><span class="tocnumber">2</span> <span class="toctext">Construction</span></a>
 <ul>
-<li class="toclevel-2 tocsection-3"><a href="#Dil_On_an_Object"><span class="tocnumber">2.1</span> <span class="toctext">Dil On an Object</span></a></li>
-<li class="toclevel-2 tocsection-4"><a href="#DIL_on_an_NPC"><span class="tocnumber">2.2</span> <span class="toctext">DIL on an NPC</span></a></li>
-<li class="toclevel-2 tocsection-5"><a href="#Dil_on_a_PC"><span class="tocnumber">2.3</span> <span class="toctext">Dil on a PC</span></a></li>
+<li class="toclevel-2 tocsection-3"><a href="#Dil-On-an-Object"><span class="tocnumber">2.1</span> <span class="toctext">Dil On an Object</span></a></li>
+<li class="toclevel-2 tocsection-4"><a href="#DIL-on-an-NPC"><span class="tocnumber">2.2</span> <span class="toctext">DIL on an NPC</span></a></li>
+<li class="toclevel-2 tocsection-5"><a href="#Dil-on-a-PC"><span class="tocnumber">2.3</span> <span class="toctext">Dil on a PC</span></a></li>
 </ul>
 </li>
 </ul>

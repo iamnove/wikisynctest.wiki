@@ -1,14 +1,14 @@
 <div class="mw-parser-output"><div id="toc" class="toc"><input type="checkbox" role="button" id="toctogglecheckbox" class="toctogglecheckbox" style="display:none" /><div class="toctitle" lang="en" dir="ltr"><h2>Contents</h2><span class="toctogglespan"><label class="toctogglelabel" for="toctogglecheckbox"></label></span></div>
 <ul>
-<li class="toclevel-1 tocsection-1"><a href="#A_more_complex_set_of_rooms"><span class="tocnumber">1</span> <span class="toctext">A more complex set of rooms</span></a>
+<li class="toclevel-1 tocsection-1"><a href="#A-more-complex-set-of-rooms"><span class="tocnumber">1</span> <span class="toctext">A more complex set of rooms</span></a>
 <ul>
-<li class="toclevel-2 tocsection-2"><a href="#Exits_with_doors"><span class="tocnumber">1.1</span> <span class="toctext">Exits with doors</span></a></li>
-<li class="toclevel-2 tocsection-3"><a href="#Locked_.26_Hidden_Exits"><span class="tocnumber">1.2</span> <span class="toctext">Locked &amp; Hidden Exits</span></a></li>
-<li class="toclevel-2 tocsection-4"><a href="#Locked_exits"><span class="tocnumber">1.3</span> <span class="toctext">Locked exits</span></a></li>
-<li class="toclevel-2 tocsection-5"><a href="#Hidden_exits"><span class="tocnumber">1.4</span> <span class="toctext">Hidden exits</span></a></li>
-<li class="toclevel-2 tocsection-6"><a href="#Rooms_inside_of_rooms"><span class="tocnumber">1.5</span> <span class="toctext">Rooms inside of rooms</span></a></li>
-<li class="toclevel-2 tocsection-7"><a href="#A_room_using_force_move."><span class="tocnumber">1.6</span> <span class="toctext">A room using force move.</span></a></li>
-<li class="toclevel-2 tocsection-8"><a href="#A_death_room"><span class="tocnumber">1.7</span> <span class="toctext">A death room</span></a></li>
+<li class="toclevel-2 tocsection-2"><a href="#Exits-with-doors"><span class="tocnumber">1.1</span> <span class="toctext">Exits with doors</span></a></li>
+<li class="toclevel-2 tocsection-3"><a href="#Locked-.26-Hidden-Exits"><span class="tocnumber">1.2</span> <span class="toctext">Locked &amp; Hidden Exits</span></a></li>
+<li class="toclevel-2 tocsection-4"><a href="#Locked-exits"><span class="tocnumber">1.3</span> <span class="toctext">Locked exits</span></a></li>
+<li class="toclevel-2 tocsection-5"><a href="#Hidden-exits"><span class="tocnumber">1.4</span> <span class="toctext">Hidden exits</span></a></li>
+<li class="toclevel-2 tocsection-6"><a href="#Rooms-inside-of-rooms"><span class="tocnumber">1.5</span> <span class="toctext">Rooms inside of rooms</span></a></li>
+<li class="toclevel-2 tocsection-7"><a href="#A-room-using-force-move."><span class="tocnumber">1.6</span> <span class="toctext">A room using force move.</span></a></li>
+<li class="toclevel-2 tocsection-8"><a href="#A-death-room"><span class="tocnumber">1.7</span> <span class="toctext">A death room</span></a></li>
 </ul>
 </li>
 </ul>

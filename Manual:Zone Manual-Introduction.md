@@ -2,9 +2,9 @@
 <ul>
 <li class="toclevel-1 tocsection-1"><a href="#Introduction"><span class="tocnumber">1</span> <span class="toctext">Introduction</span></a>
 <ul>
-<li class="toclevel-2 tocsection-2"><a href="#Giving_credit_where_credit_is_due.21"><span class="tocnumber">1.1</span> <span class="toctext">Giving credit where credit is due!</span></a></li>
-<li class="toclevel-2 tocsection-3"><a href="#Who_should_read_this_book.3F"><span class="tocnumber">1.2</span> <span class="toctext">Who should read this book?</span></a></li>
-<li class="toclevel-2 tocsection-4"><a href="#What_does_this_book_cover.3F"><span class="tocnumber">1.3</span> <span class="toctext">What does this book cover?</span></a></li>
+<li class="toclevel-2 tocsection-2"><a href="#Giving-credit-where-credit-is-due.21"><span class="tocnumber">1.1</span> <span class="toctext">Giving credit where credit is due!</span></a></li>
+<li class="toclevel-2 tocsection-3"><a href="#Who-should-read-this-book.3F"><span class="tocnumber">1.2</span> <span class="toctext">Who should read this book?</span></a></li>
+<li class="toclevel-2 tocsection-4"><a href="#What-does-this-book-cover.3F"><span class="tocnumber">1.3</span> <span class="toctext">What does this book cover?</span></a></li>
 </ul>
 </li>
 </ul>

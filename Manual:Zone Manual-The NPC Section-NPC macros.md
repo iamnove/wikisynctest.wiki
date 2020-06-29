@@ -1,12 +1,12 @@
 <div class="mw-parser-output"><div id="toc" class="toc"><input type="checkbox" role="button" id="toctogglecheckbox" class="toctogglecheckbox" style="display:none" /><div class="toctitle" lang="en" dir="ltr"><h2>Contents</h2><span class="toctogglespan"><label class="toctogglelabel" for="toctogglecheckbox"></label></span></div>
 <ul>
-<li class="toclevel-1 tocsection-1"><a href="#NPC_macros"><span class="tocnumber">1</span> <span class="toctext">NPC macros</span></a>
+<li class="toclevel-1 tocsection-1"><a href="#NPC-macros"><span class="tocnumber">1</span> <span class="toctext">NPC macros</span></a>
 <ul>
-<li class="toclevel-2 tocsection-2"><a href="#The_attack_and_armour_macro"><span class="tocnumber">1.1</span> <span class="toctext">The attack and armour macro</span></a></li>
-<li class="toclevel-2 tocsection-3"><a href="#The_defense_and_offense_bonus_macro"><span class="tocnumber">1.2</span> <span class="toctext">The defense and offense bonus macro</span></a></li>
-<li class="toclevel-2 tocsection-4"><a href="#The_NPc_abilities_macro"><span class="tocnumber">1.3</span> <span class="toctext">The NPc abilities macro</span></a></li>
-<li class="toclevel-2 tocsection-5"><a href="#The_NPc_weapon_and_spell_macros"><span class="tocnumber">1.4</span> <span class="toctext">The NPc weapon and spell macros</span></a></li>
-<li class="toclevel-2 tocsection-6"><a href="#Using_the_composed.h"><span class="tocnumber">1.5</span> <span class="toctext">Using the composed.h</span></a></li>
+<li class="toclevel-2 tocsection-2"><a href="#The-attack-and-armour-macro"><span class="tocnumber">1.1</span> <span class="toctext">The attack and armour macro</span></a></li>
+<li class="toclevel-2 tocsection-3"><a href="#The-defense-and-offense-bonus-macro"><span class="tocnumber">1.2</span> <span class="toctext">The defense and offense bonus macro</span></a></li>
+<li class="toclevel-2 tocsection-4"><a href="#The-NPc-abilities-macro"><span class="tocnumber">1.3</span> <span class="toctext">The NPc abilities macro</span></a></li>
+<li class="toclevel-2 tocsection-5"><a href="#The-NPc-weapon-and-spell-macros"><span class="tocnumber">1.4</span> <span class="toctext">The NPc weapon and spell macros</span></a></li>
+<li class="toclevel-2 tocsection-6"><a href="#Using-the-composed.h"><span class="tocnumber">1.5</span> <span class="toctext">Using the composed.h</span></a></li>
 </ul>
 </li>
 </ul>

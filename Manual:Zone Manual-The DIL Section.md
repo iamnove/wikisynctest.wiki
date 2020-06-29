@@ -1,10 +1,10 @@
 <div class="mw-parser-output"><div id="toc" class="toc"><input type="checkbox" role="button" id="toctogglecheckbox" class="toctogglecheckbox" style="display:none" /><div class="toctitle" lang="en" dir="ltr"><h2>Contents</h2><span class="toctogglespan"><label class="toctogglelabel" for="toctogglecheckbox"></label></span></div>
 <ul>
-<li class="toclevel-1 tocsection-1"><a href="#The_DIL_section"><span class="tocnumber">1</span> <span class="toctext">The DIL section</span></a>
+<li class="toclevel-1 tocsection-1"><a href="#The-DIL-section"><span class="tocnumber">1</span> <span class="toctext">The DIL section</span></a>
 <ul>
-<li class="toclevel-2 tocsection-2"><a href="#What_is_DIL.3F"><span class="tocnumber">1.1</span> <span class="toctext">What is DIL?</span></a></li>
-<li class="toclevel-2 tocsection-3"><a href="#What_can_DIL_be_used_for.3F"><span class="tocnumber">1.2</span> <span class="toctext">What can DIL be used for?</span></a></li>
-<li class="toclevel-2 tocsection-4"><a href="#Where_do_I_get_more_information_on_DIL.3F"><span class="tocnumber">1.3</span> <span class="toctext">Where do I get more information on DIL?</span></a></li>
+<li class="toclevel-2 tocsection-2"><a href="#What-is-DIL.3F"><span class="tocnumber">1.1</span> <span class="toctext">What is DIL?</span></a></li>
+<li class="toclevel-2 tocsection-3"><a href="#What-can-DIL-be-used-for.3F"><span class="tocnumber">1.2</span> <span class="toctext">What can DIL be used for?</span></a></li>
+<li class="toclevel-2 tocsection-4"><a href="#Where-do-I-get-more-information-on-DIL.3F"><span class="tocnumber">1.3</span> <span class="toctext">Where do I get more information on DIL?</span></a></li>
 </ul>
 </li>
 </ul>

@@ -1,13 +1,13 @@
 <div class="mw-parser-output"><div id="toc" class="toc"><input type="checkbox" role="button" id="toctogglecheckbox" class="toctogglecheckbox" style="display:none" /><div class="toctitle" lang="en" dir="ltr"><h2>Contents</h2><span class="toctogglespan"><label class="toctogglelabel" for="toctogglecheckbox"></label></span></div>
 <ul>
-<li class="toclevel-1 tocsection-1"><a href="#A_more_complex_set_of_NPCs"><span class="tocnumber">1</span> <span class="toctext">A more complex set of NPCs</span></a>
+<li class="toclevel-1 tocsection-1"><a href="#A-more-complex-set-of-NPCs"><span class="tocnumber">1</span> <span class="toctext">A more complex set of NPCs</span></a>
 <ul>
-<li class="toclevel-2 tocsection-2"><a href="#Magic_casting_NPC"><span class="tocnumber">1.1</span> <span class="toctext">Magic casting NPC</span></a></li>
-<li class="toclevel-2 tocsection-3"><a href="#A_wandering_janitor"><span class="tocnumber">1.2</span> <span class="toctext">A wandering janitor</span></a></li>
-<li class="toclevel-2 tocsection-4"><a href="#Creating_a_teacher"><span class="tocnumber">1.3</span> <span class="toctext">Creating a teacher</span></a></li>
-<li class="toclevel-2 tocsection-5"><a href="#Teacher_acts"><span class="tocnumber">1.4</span> <span class="toctext">Teacher acts</span></a></li>
-<li class="toclevel-2 tocsection-6"><a href="#Guild_master_functions"><span class="tocnumber">1.5</span> <span class="toctext">Guild master functions</span></a></li>
-<li class="toclevel-2 tocsection-7"><a href="#NPC_banker"><span class="tocnumber">1.6</span> <span class="toctext">NPC banker</span></a></li>
+<li class="toclevel-2 tocsection-2"><a href="#Magic-casting-NPC"><span class="tocnumber">1.1</span> <span class="toctext">Magic casting NPC</span></a></li>
+<li class="toclevel-2 tocsection-3"><a href="#A-wandering-janitor"><span class="tocnumber">1.2</span> <span class="toctext">A wandering janitor</span></a></li>
+<li class="toclevel-2 tocsection-4"><a href="#Creating-a-teacher"><span class="tocnumber">1.3</span> <span class="toctext">Creating a teacher</span></a></li>
+<li class="toclevel-2 tocsection-5"><a href="#Teacher-acts"><span class="tocnumber">1.4</span> <span class="toctext">Teacher acts</span></a></li>
+<li class="toclevel-2 tocsection-6"><a href="#Guild-master-functions"><span class="tocnumber">1.5</span> <span class="toctext">Guild master functions</span></a></li>
+<li class="toclevel-2 tocsection-7"><a href="#NPC-banker"><span class="tocnumber">1.6</span> <span class="toctext">NPC banker</span></a></li>
 </ul>
 </li>
 </ul>

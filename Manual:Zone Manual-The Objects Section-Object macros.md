@@ -1,21 +1,21 @@
 <div class="mw-parser-output"><div id="toc" class="toc"><input type="checkbox" role="button" id="toctogglecheckbox" class="toctogglecheckbox" style="display:none" /><div class="toctitle" lang="en" dir="ltr"><h2>Contents</h2><span class="toctogglespan"><label class="toctogglelabel" for="toctogglecheckbox"></label></span></div>
 <ul>
-<li class="toclevel-1 tocsection-1"><a href="#Object_macros"><span class="tocnumber">1</span> <span class="toctext">Object macros</span></a>
+<li class="toclevel-1 tocsection-1"><a href="#Object-macros"><span class="tocnumber">1</span> <span class="toctext">Object macros</span></a>
 <ul>
-<li class="toclevel-2 tocsection-2"><a href="#Weapon_and_armour_craftsmanship"><span class="tocnumber">1.1</span> <span class="toctext">Weapon and armour craftsmanship</span></a></li>
-<li class="toclevel-2 tocsection-3"><a href="#Magical_modifier"><span class="tocnumber">1.2</span> <span class="toctext">Magical modifier</span></a></li>
-<li class="toclevel-2 tocsection-4"><a href="#Setting_weapon_fields"><span class="tocnumber">1.3</span> <span class="toctext">Setting weapon fields</span></a></li>
-<li class="toclevel-2 tocsection-5"><a href="#Setting_armour_fields"><span class="tocnumber">1.4</span> <span class="toctext">Setting armour fields</span></a></li>
-<li class="toclevel-2 tocsection-6"><a href="#Setting_shield_fields"><span class="tocnumber">1.5</span> <span class="toctext">Setting shield fields</span></a></li>
-<li class="toclevel-2 tocsection-7"><a href="#Setting_material_types"><span class="tocnumber">1.6</span> <span class="toctext">Setting material types</span></a></li>
-<li class="toclevel-2 tocsection-8"><a href="#Drink_container_macros"><span class="tocnumber">1.7</span> <span class="toctext">Drink container macros</span></a></li>
-<li class="toclevel-2 tocsection-9"><a href="#The_food_macros"><span class="tocnumber">1.8</span> <span class="toctext">The food macros</span></a></li>
-<li class="toclevel-2 tocsection-10"><a href="#Light_object_macro"><span class="tocnumber">1.9</span> <span class="toctext">Light object macro</span></a></li>
-<li class="toclevel-2 tocsection-11"><a href="#Container_macro"><span class="tocnumber">1.10</span> <span class="toctext">Container macro</span></a></li>
-<li class="toclevel-2 tocsection-12"><a href="#Money_macro"><span class="tocnumber">1.11</span> <span class="toctext">Money macro</span></a></li>
-<li class="toclevel-2 tocsection-13"><a href="#Cursed_objects_macro"><span class="tocnumber">1.12</span> <span class="toctext">Cursed objects macro</span></a></li>
-<li class="toclevel-2 tocsection-14"><a href="#Potion.2C_wand.2C_and_staff_macros"><span class="tocnumber">1.13</span> <span class="toctext">Potion, wand, and staff macros</span></a></li>
-<li class="toclevel-2 tocsection-15"><a href="#Magical_transfer_macros"><span class="tocnumber">1.14</span> <span class="toctext">Magical transfer macros</span></a></li>
+<li class="toclevel-2 tocsection-2"><a href="#Weapon-and-armour-craftsmanship"><span class="tocnumber">1.1</span> <span class="toctext">Weapon and armour craftsmanship</span></a></li>
+<li class="toclevel-2 tocsection-3"><a href="#Magical-modifier"><span class="tocnumber">1.2</span> <span class="toctext">Magical modifier</span></a></li>
+<li class="toclevel-2 tocsection-4"><a href="#Setting-weapon-fields"><span class="tocnumber">1.3</span> <span class="toctext">Setting weapon fields</span></a></li>
+<li class="toclevel-2 tocsection-5"><a href="#Setting-armour-fields"><span class="tocnumber">1.4</span> <span class="toctext">Setting armour fields</span></a></li>
+<li class="toclevel-2 tocsection-6"><a href="#Setting-shield-fields"><span class="tocnumber">1.5</span> <span class="toctext">Setting shield fields</span></a></li>
+<li class="toclevel-2 tocsection-7"><a href="#Setting-material-types"><span class="tocnumber">1.6</span> <span class="toctext">Setting material types</span></a></li>
+<li class="toclevel-2 tocsection-8"><a href="#Drink-container-macros"><span class="tocnumber">1.7</span> <span class="toctext">Drink container macros</span></a></li>
+<li class="toclevel-2 tocsection-9"><a href="#The-food-macros"><span class="tocnumber">1.8</span> <span class="toctext">The food macros</span></a></li>
+<li class="toclevel-2 tocsection-10"><a href="#Light-object-macro"><span class="tocnumber">1.9</span> <span class="toctext">Light object macro</span></a></li>
+<li class="toclevel-2 tocsection-11"><a href="#Container-macro"><span class="tocnumber">1.10</span> <span class="toctext">Container macro</span></a></li>
+<li class="toclevel-2 tocsection-12"><a href="#Money-macro"><span class="tocnumber">1.11</span> <span class="toctext">Money macro</span></a></li>
+<li class="toclevel-2 tocsection-13"><a href="#Cursed-objects-macro"><span class="tocnumber">1.12</span> <span class="toctext">Cursed objects macro</span></a></li>
+<li class="toclevel-2 tocsection-14"><a href="#Potion.2C-wand.2C-and-staff-macros"><span class="tocnumber">1.13</span> <span class="toctext">Potion, wand, and staff macros</span></a></li>
+<li class="toclevel-2 tocsection-15"><a href="#Magical-transfer-macros"><span class="tocnumber">1.14</span> <span class="toctext">Magical transfer macros</span></a></li>
 </ul>
 </li>
 </ul>

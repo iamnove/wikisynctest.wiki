@@ -1,15 +1,15 @@
 <div class="mw-parser-output"><div id="toc" class="toc"><input type="checkbox" role="button" id="toctogglecheckbox" class="toctogglecheckbox" style="display:none" /><div class="toctitle" lang="en" dir="ltr"><h2>Contents</h2><span class="toctogglespan"><label class="toctogglelabel" for="toctogglecheckbox"></label></span></div>
 <ul>
-<li class="toclevel-1 tocsection-1"><a href="#Leveling_System"><span class="tocnumber">1</span> <span class="toctext">Leveling System</span></a>
+<li class="toclevel-1 tocsection-1"><a href="#Leveling-System"><span class="tocnumber">1</span> <span class="toctext">Leveling System</span></a>
 <ul>
-<li class="toclevel-2 tocsection-2"><a href="#Players_.28PCs.29"><span class="tocnumber">1.1</span> <span class="toctext">Players (PCs)</span></a></li>
-<li class="toclevel-2 tocsection-3"><a href="#Non_Player_Characters_.28NPCs.29"><span class="tocnumber">1.2</span> <span class="toctext">Non Player Characters (NPCs)</span></a></li>
+<li class="toclevel-2 tocsection-2"><a href="#Players-.28PCs.29"><span class="tocnumber">1.1</span> <span class="toctext">Players (PCs)</span></a></li>
+<li class="toclevel-2 tocsection-3"><a href="#Non-Player-Characters-.28NPCs.29"><span class="tocnumber">1.2</span> <span class="toctext">Non Player Characters (NPCs)</span></a></li>
 </ul>
 </li>
 <li class="toclevel-1 tocsection-4"><a href="#Abilities"><span class="tocnumber">2</span> <span class="toctext">Abilities</span></a></li>
-<li class="toclevel-1 tocsection-5"><a href="#Practice_Points"><span class="tocnumber">3</span> <span class="toctext">Practice Points</span></a>
+<li class="toclevel-1 tocsection-5"><a href="#Practice-Points"><span class="tocnumber">3</span> <span class="toctext">Practice Points</span></a>
 <ul>
-<li class="toclevel-2 tocsection-6"><a href="#Hit-points_.26_Regain"><span class="tocnumber">3.1</span> <span class="toctext">Hit-points &amp; Regain</span></a></li>
+<li class="toclevel-2 tocsection-6"><a href="#Hit-points-.26-Regain"><span class="tocnumber">3.1</span> <span class="toctext">Hit-points &amp; Regain</span></a></li>
 <li class="toclevel-2 tocsection-7"><a href="#Mana"><span class="tocnumber">3.2</span> <span class="toctext">Mana</span></a></li>
 <li class="toclevel-2 tocsection-8"><a href="#Endurance"><span class="tocnumber">3.3</span> <span class="toctext">Endurance</span></a></li>
 </ul>

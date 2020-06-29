@@ -1,10 +1,10 @@
 <div class="mw-parser-output"><div id="toc" class="toc"><input type="checkbox" role="button" id="toctogglecheckbox" class="toctogglecheckbox" style="display:none" /><div class="toctitle" lang="en" dir="ltr"><h2>Contents</h2><span class="toctogglespan"><label class="toctogglelabel" for="toctogglecheckbox"></label></span></div>
 <ul>
-<li class="toclevel-1 tocsection-1"><a href="#DIL_functions_for_objects"><span class="tocnumber">1</span> <span class="toctext">DIL functions for objects</span></a>
+<li class="toclevel-1 tocsection-1"><a href="#DIL-functions-for-objects"><span class="tocnumber">1</span> <span class="toctext">DIL functions for objects</span></a>
 <ul>
-<li class="toclevel-2 tocsection-2"><a href="#Restriction_functions"><span class="tocnumber">1.1</span> <span class="toctext">Restriction functions</span></a></li>
-<li class="toclevel-2 tocsection-3"><a href="#Tuborg_function"><span class="tocnumber">1.2</span> <span class="toctext">Tuborg function</span></a></li>
-<li class="toclevel-2 tocsection-4"><a href="#Message_board"><span class="tocnumber">1.3</span> <span class="toctext">Message board</span></a></li>
+<li class="toclevel-2 tocsection-2"><a href="#Restriction-functions"><span class="tocnumber">1.1</span> <span class="toctext">Restriction functions</span></a></li>
+<li class="toclevel-2 tocsection-3"><a href="#Tuborg-function"><span class="tocnumber">1.2</span> <span class="toctext">Tuborg function</span></a></li>
+<li class="toclevel-2 tocsection-4"><a href="#Message-board"><span class="tocnumber">1.3</span> <span class="toctext">Message board</span></a></li>
 </ul>
 </li>
 </ul>

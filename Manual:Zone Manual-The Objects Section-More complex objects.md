@@ -1,14 +1,14 @@
 <div class="mw-parser-output"><div id="toc" class="toc"><input type="checkbox" role="button" id="toctogglecheckbox" class="toctogglecheckbox" style="display:none" /><div class="toctitle" lang="en" dir="ltr"><h2>Contents</h2><span class="toctogglespan"><label class="toctogglelabel" for="toctogglecheckbox"></label></span></div>
 <ul>
-<li class="toclevel-1 tocsection-1"><a href="#More_complex_objects"><span class="tocnumber">1</span> <span class="toctext">More complex objects</span></a>
+<li class="toclevel-1 tocsection-1"><a href="#More-complex-objects"><span class="tocnumber">1</span> <span class="toctext">More complex objects</span></a>
 <ul>
-<li class="toclevel-2 tocsection-2"><a href="#Making_a_communication_board"><span class="tocnumber">1.1</span> <span class="toctext">Making a communication board</span></a></li>
-<li class="toclevel-2 tocsection-3"><a href="#Making_a_container"><span class="tocnumber">1.2</span> <span class="toctext">Making a container</span></a></li>
-<li class="toclevel-2 tocsection-4"><a href="#Creating_drinks"><span class="tocnumber">1.3</span> <span class="toctext">Creating drinks</span></a></li>
-<li class="toclevel-2 tocsection-5"><a href="#Creating_food"><span class="tocnumber">1.4</span> <span class="toctext">Creating food</span></a></li>
-<li class="toclevel-2 tocsection-6"><a href="#Making_a_weapon"><span class="tocnumber">1.5</span> <span class="toctext">Making a weapon</span></a></li>
-<li class="toclevel-2 tocsection-7"><a href="#Making_armour"><span class="tocnumber">1.6</span> <span class="toctext">Making armour</span></a></li>
-<li class="toclevel-2 tocsection-8"><a href="#Making_non-armour_worn_objects"><span class="tocnumber">1.7</span> <span class="toctext">Making non-armour worn objects</span></a></li>
+<li class="toclevel-2 tocsection-2"><a href="#Making-a-communication-board"><span class="tocnumber">1.1</span> <span class="toctext">Making a communication board</span></a></li>
+<li class="toclevel-2 tocsection-3"><a href="#Making-a-container"><span class="tocnumber">1.2</span> <span class="toctext">Making a container</span></a></li>
+<li class="toclevel-2 tocsection-4"><a href="#Creating-drinks"><span class="tocnumber">1.3</span> <span class="toctext">Creating drinks</span></a></li>
+<li class="toclevel-2 tocsection-5"><a href="#Creating-food"><span class="tocnumber">1.4</span> <span class="toctext">Creating food</span></a></li>
+<li class="toclevel-2 tocsection-6"><a href="#Making-a-weapon"><span class="tocnumber">1.5</span> <span class="toctext">Making a weapon</span></a></li>
+<li class="toclevel-2 tocsection-7"><a href="#Making-armour"><span class="tocnumber">1.6</span> <span class="toctext">Making armour</span></a></li>
+<li class="toclevel-2 tocsection-8"><a href="#Making-non-armour-worn-objects"><span class="tocnumber">1.7</span> <span class="toctext">Making non-armour worn objects</span></a></li>
 </ul>
 </li>
 </ul>

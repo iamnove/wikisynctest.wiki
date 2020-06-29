@@ -3,18 +3,18 @@
 </p>
  <div id="toc" class="toc"><input type="checkbox" role="button" id="toctogglecheckbox" class="toctogglecheckbox" style="display:none" /><div class="toctitle" lang="en" dir="ltr"><h2>Contents</h2><span class="toctogglespan"><label class="toctogglelabel" for="toctogglecheckbox"></label></span></div>
 <ul>
-<li class="toclevel-1"><a href="#Making_a_program:"><span class="tocnumber">1</span> <span class="toctext"><b>Making a program:</b></span></a></li>
-<li class="toclevel-1"><a href="#Data_Types:"><span class="tocnumber">2</span> <span class="toctext"><b>Data Types:</b></span></a></li>
-<li class="toclevel-1"><a href="#Messages:"><span class="tocnumber">3</span> <span class="toctext"><b>Messages:</b></span></a></li>
-<li class="toclevel-1"><a href="#Built-in_Variables:"><span class="tocnumber">4</span> <span class="toctext"><b>Built-in Variables:</b></span></a></li>
-<li class="toclevel-1"><a href="#DIL_constructs:"><span class="tocnumber">5</span> <span class="toctext"><b>DIL constructs:</b></span></a></li>
-<li class="toclevel-1"><a href="#Assignment:"><span class="tocnumber">6</span> <span class="toctext"><b>Assignment:</b></span></a></li>
-<li class="toclevel-1"><a href="#Expressions:"><span class="tocnumber">7</span> <span class="toctext"><b>Expressions:</b></span></a></li>
-<li class="toclevel-1"><a href="#Operators:"><span class="tocnumber">8</span> <span class="toctext"><b>Operators:</b></span></a></li>
-<li class="toclevel-1"><a href="#Functions:"><span class="tocnumber">9</span> <span class="toctext">Functions:</span></a></li>
+<li class="toclevel-1"><a href="#Making-a-program"><span class="tocnumber">1</span> <span class="toctext"><b>Making a program:</b></span></a></li>
+<li class="toclevel-1"><a href="#Data-Types"><span class="tocnumber">2</span> <span class="toctext"><b>Data Types:</b></span></a></li>
+<li class="toclevel-1"><a href="#Messages"><span class="tocnumber">3</span> <span class="toctext"><b>Messages:</b></span></a></li>
+<li class="toclevel-1"><a href="#Built-in-Variables"><span class="tocnumber">4</span> <span class="toctext"><b>Built-in Variables:</b></span></a></li>
+<li class="toclevel-1"><a href="#DIL-constructs"><span class="tocnumber">5</span> <span class="toctext"><b>DIL constructs:</b></span></a></li>
+<li class="toclevel-1"><a href="#Assignment"><span class="tocnumber">6</span> <span class="toctext"><b>Assignment:</b></span></a></li>
+<li class="toclevel-1"><a href="#Expressions"><span class="tocnumber">7</span> <span class="toctext"><b>Expressions:</b></span></a></li>
+<li class="toclevel-1"><a href="#Operators"><span class="tocnumber">8</span> <span class="toctext"><b>Operators:</b></span></a></li>
+<li class="toclevel-1"><a href="#Functions"><span class="tocnumber">9</span> <span class="toctext">Functions:</span></a></li>
 <li class="toclevel-1"><a href="#Fields"><span class="tocnumber">10</span> <span class="toctext"><b>Fields</b></span></a></li>
-<li class="toclevel-1"><a href="#Built-In_Functions:"><span class="tocnumber">11</span> <span class="toctext">Built-In Functions:</span></a></li>
-<li class="toclevel-1"><a href="#Built-In_Procedures:"><span class="tocnumber">12</span> <span class="toctext">Built-In Procedures:</span></a></li>
+<li class="toclevel-1"><a href="#Built-In-Functions"><span class="tocnumber">11</span> <span class="toctext">Built-In Functions:</span></a></li>
+<li class="toclevel-1"><a href="#Built-In-Procedures"><span class="tocnumber">12</span> <span class="toctext">Built-In Procedures:</span></a></li>
 </ul>
 </div>
 
