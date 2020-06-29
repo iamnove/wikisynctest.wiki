@@ -171,5 +171,5 @@
 </td>
 <td>
 </td></tr></tbody></table>
-<div style="padding-top: 30px; padding-bottom: 20px; text-align: left;float:left;width:50%;"><a href="./Manual:Zone_Manual-Appendices" title="Manual:Zone Manual/Appendices">Previous: Appendices</a></div>
-<div style="padding-top: 30px; padding-bottom: 20px; text-align: right;float:right;width:50%;"><a href="./Manual:Zone_Manual/Appendices/Race_Definitions_in-values.h" title="Manual:Zone Manual/Appendices/Race Definitions in values.h">Next: Race Definitions in values.h</a></div></div>
+<div style="padding-top: 30px; padding-bottom: 20px; text-align: left;float:left;width:50%;"><a href="./Manual:Zone-Manual-Appendices" title="Manual:Zone Manual/Appendices">Previous: Appendices</a></div>
+<div style="padding-top: 30px; padding-bottom: 20px; text-align: right;float:right;width:50%;"><a href="./Manual:Zone-Manual-Appendices-Race-Definitions-in-values.h" title="Manual:Zone Manual/Appendices/Race Definitions in values.h">Next: Race Definitions in values.h</a></div></div>

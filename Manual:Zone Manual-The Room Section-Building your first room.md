@@ -119,5 +119,5 @@
 	east to office descr "You see what looks to be an office.";
 	end
 </pre>
-<div style="padding-top: 30px; padding-bottom: 20px; text-align: left;float:left;width:50%;"><a href="./Manual:Zone_Manual/The_Room-Section" title="Manual:Zone Manual/The Room Section">Previous: The Room Section</a></div>
-<div style="padding-top: 30px; padding-bottom: 20px; text-align: right;float:right;width:50%;"><a href="./Manual:Zone_Manual/The_Room_Section/Compiling_and_debugging_your_first-room" title="Manual:Zone Manual/The Room Section/Compiling and debugging your first room">Next: Compiling and debugging your first room</a></div></div>
+<div style="padding-top: 30px; padding-bottom: 20px; text-align: left;float:left;width:50%;"><a href="./Manual:Zone-Manual-The-Room-Section" title="Manual:Zone Manual/The Room Section">Previous: The Room Section</a></div>
+<div style="padding-top: 30px; padding-bottom: 20px; text-align: right;float:right;width:50%;"><a href="./Manual:Zone-Manual-The-Room-Section-Compiling-and-debugging-your-first-room" title="Manual:Zone Manual/The Room Section/Compiling and debugging your first room">Next: Compiling and debugging your first room</a></div></div>

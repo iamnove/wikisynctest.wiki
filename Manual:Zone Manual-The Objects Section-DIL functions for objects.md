@@ -521,5 +521,5 @@
 </p>
 <pre>	dilcopy board@boards("citizen","","rem_res@boards","",100);
 </pre>
-<div style="padding-top: 30px; padding-bottom: 20px; text-align: left;float:left;width:50%;"><a href="./Manual:Zone_Manual/The_Objects_Section/Compiling_and_Debugging_your_first-object" title="Manual:Zone Manual/The Objects Section/Compiling and Debugging your first object">Previous: Compiling and Debugging your first object</a></div>
-<div style="padding-top: 30px; padding-bottom: 20px; text-align: right;float:right;width:50%;"><a href="./Manual:Zone_Manual/The_Objects_Section/More_complex-objects" title="Manual:Zone Manual/The Objects Section/More complex objects">Next: More complex objects</a></div></div>
+<div style="padding-top: 30px; padding-bottom: 20px; text-align: left;float:left;width:50%;"><a href="./Manual:Zone-Manual-The-Objects-Section-Compiling-and-Debugging-your-first-object" title="Manual:Zone Manual/The Objects Section/Compiling and Debugging your first object">Previous: Compiling and Debugging your first object</a></div>
+<div style="padding-top: 30px; padding-bottom: 20px; text-align: right;float:right;width:50%;"><a href="./Manual:Zone-Manual-The-Objects-Section-More-complex-objects" title="Manual:Zone Manual/The Objects Section/More complex objects">Next: More complex objects</a></div></div>

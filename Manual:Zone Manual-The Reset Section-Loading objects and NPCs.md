@@ -249,5 +249,5 @@
 	there are plenty more examples to come and we still have to make the
 	resets for our dragon station zone.
 </p>
-<div style="padding-top: 30px; padding-bottom: 20px; text-align: left;float:left;width:50%;"><a href="./Manual:Zone_Manual/The_Reset-Section" title="Manual:Zone Manual/The Reset Section">Previous: The Reset Section</a></div>
-<div style="padding-top: 30px; padding-bottom: 20px; text-align: right;float:right;width:50%;"><a href="./Manual:Zone_Manual/The_Reset_Section/Special_reset-functions" title="Manual:Zone Manual/The Reset Section/Special reset functions">Next: Special reset functions</a></div></div>
+<div style="padding-top: 30px; padding-bottom: 20px; text-align: left;float:left;width:50%;"><a href="./Manual:Zone-Manual-The-Reset-Section" title="Manual:Zone Manual/The Reset Section">Previous: The Reset Section</a></div>
+<div style="padding-top: 30px; padding-bottom: 20px; text-align: right;float:right;width:50%;"><a href="./Manual:Zone-Manual-The-Reset-Section-Special-reset-functions" title="Manual:Zone Manual/The Reset Section/Special reset functions">Next: Special reset functions</a></div></div>

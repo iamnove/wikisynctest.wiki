@@ -557,5 +557,5 @@
 
 	%end
 </pre>
-<div style="padding-top: 30px; padding-bottom: 20px; text-align: left;float:left;width:50%;"><a href="./Manual:Zone_Manual/The_Reset_Section/Reset_walk-through" title="Manual:Zone Manual/The Reset Section/Reset walk through">Previous: Reset walk through</a></div>
-<div style="padding-top: 30px; padding-bottom: 20px; text-align: right;float:right;width:50%;"><a href="./Manual:Zone_Manual/Color_and_Formatting-Codes" title="Manual:Zone Manual/Color and Formatting Codes">Next: Color and Formatting Codes</a></div></div>
+<div style="padding-top: 30px; padding-bottom: 20px; text-align: left;float:left;width:50%;"><a href="./Manual:Zone-Manual-The-Reset-Section-Reset-walk-through" title="Manual:Zone Manual/The Reset Section/Reset walk through">Previous: Reset walk through</a></div>
+<div style="padding-top: 30px; padding-bottom: 20px; text-align: right;float:right;width:50%;"><a href="./Manual:Zone-Manual-Color-and-Formatting-Codes" title="Manual:Zone Manual/Color and Formatting Codes">Next: Color and Formatting Codes</a></div></div>

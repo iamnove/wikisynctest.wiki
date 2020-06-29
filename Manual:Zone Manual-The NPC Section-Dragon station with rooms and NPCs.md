@@ -387,5 +387,5 @@
 
 	%end
 </pre>
-<div style="padding-top: 30px; padding-bottom: 20px; text-align: left;float:left;width:50%;"><a href="./Manual:Zone_Manual/The_NPC_Section/A_more_complex_set_of-NPCs" title="Manual:Zone Manual/The NPC Section/A more complex set of NPCs">Previous: A more complex set of NPCs</a></div>
-<div style="padding-top: 30px; padding-bottom: 20px; text-align: right;float:right;width:50%;"><a href="./Manual:Zone_Manual/The_NPC_Section/Suggested_NPC-exercises" title="Manual:Zone Manual/The NPC Section/Suggested NPC exercises">Next: Suggested NPC exercises</a></div></div>
+<div style="padding-top: 30px; padding-bottom: 20px; text-align: left;float:left;width:50%;"><a href="./Manual:Zone-Manual-The-NPC-Section-A-more-complex-set-of-NPCs" title="Manual:Zone Manual/The NPC Section/A more complex set of NPCs">Previous: A more complex set of NPCs</a></div>
+<div style="padding-top: 30px; padding-bottom: 20px; text-align: right;float:right;width:50%;"><a href="./Manual:Zone-Manual-The-NPC-Section-Suggested-NPC-exercises" title="Manual:Zone Manual/The NPC Section/Suggested NPC exercises">Next: Suggested NPC exercises</a></div></div>

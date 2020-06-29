@@ -25,16 +25,16 @@ cleared whenever there is a possibility that they are rendered unusable.
 </td></tr>
 <tr>
 <td>names</td>
-<td><a href="./Manual:DIL_Manual-stringlist" title="Manual:DIL Manual/stringlist">stringlist</a></td>
+<td><a href="./Manual:DIL-Manual-stringlist" title="Manual:DIL Manual/stringlist">stringlist</a></td>
 <td>Array of names on the extra description. NULL if none
 </td></tr>
 <tr>
 <td>vals</td>
-<td><a href="./Manual:DIL_Manual-integerlist" title="Manual:DIL Manual/integerlist">intlist</a></td>
+<td><a href="./Manual:DIL-Manual-integerlist" title="Manual:DIL Manual/integerlist">intlist</a></td>
 <td>Array of integers on the extra description. NULL if none
 </td></tr>
 <tr>
 <td>descr</td>
-<td><a href="./Manual:DIL_Manual-string" title="Manual:DIL Manual/string">string</a></td>
+<td><a href="./Manual:DIL-Manual-string" title="Manual:DIL Manual/string">string</a></td>
 <td>string of text
 </td></tr></tbody></table></div>
