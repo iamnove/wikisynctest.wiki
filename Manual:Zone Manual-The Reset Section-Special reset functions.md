@@ -166,5 +166,5 @@
 	 load knife
 	 }
 </pre>
-<div style="padding-top: 30px; padding-bottom: 20px; text-align: left;float:left;width:50%;"><a href="./Manual:Zone-Manual-The-Reset-Section-Loading-objects-and-NPCs" title="Manual:Zone Manual/The Reset Section/Loading objects and NPCs">Previous: Loading objects and NPCs</a></div>
-<div style="padding-top: 30px; padding-bottom: 20px; text-align: right;float:right;width:50%;"><a href="./Manual:Zone-Manual-The-Reset-Section-Reset-walk-through" title="Manual:Zone Manual/The Reset Section/Reset walk through">Next: Reset walk through</a></div></div>
+<div style="padding-top: 30px; padding-bottom: 20px; text-align: left;float:left;width:50%;"><a href="./Manual:Zone_Manual/The_Reset_Section/Loading_objects_and-NPCs" title="Manual:Zone Manual/The Reset Section/Loading objects and NPCs">Previous: Loading objects and NPCs</a></div>
+<div style="padding-top: 30px; padding-bottom: 20px; text-align: right;float:right;width:50%;"><a href="./Manual:Zone_Manual/The_Reset_Section/Reset_walk-through" title="Manual:Zone Manual/The Reset Section/Reset walk through">Next: Reset walk through</a></div></div>

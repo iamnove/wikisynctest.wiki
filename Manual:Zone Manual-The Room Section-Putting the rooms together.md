@@ -304,5 +304,5 @@
 
 	%end
 </pre>
-<div style="padding-top: 30px; padding-bottom: 20px; text-align: left;float:left;width:50%;"><a href="./Manual:Zone-Manual-The-Room-Section-A-more-complex-set-of-rooms" title="Manual:Zone Manual/The Room Section/A more complex set of rooms">Previous: A more complex set of rooms</a></div>
-<div style="padding-top: 30px; padding-bottom: 20px; text-align: right;float:right;width:50%;"><a href="./Manual:Zone-Manual-The-Room-Section-Suggested-room-exercises" title="Manual:Zone Manual/The Room Section/Suggested room exercises">Next: Suggested room exercises</a></div></div>
+<div style="padding-top: 30px; padding-bottom: 20px; text-align: left;float:left;width:50%;"><a href="./Manual:Zone_Manual/The_Room_Section/A_more_complex_set_of-rooms" title="Manual:Zone Manual/The Room Section/A more complex set of rooms">Previous: A more complex set of rooms</a></div>
+<div style="padding-top: 30px; padding-bottom: 20px; text-align: right;float:right;width:50%;"><a href="./Manual:Zone_Manual/The_Room_Section/Suggested_room-exercises" title="Manual:Zone Manual/The Room Section/Suggested room exercises">Next: Suggested room exercises</a></div></div>

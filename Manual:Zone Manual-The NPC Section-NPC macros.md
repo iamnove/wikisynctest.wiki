@@ -325,5 +325,5 @@
 	release site.
 </p>
 	<blockquote style="background-color: #E8E8E8; font-style: italic;"><p>For more information on how to use the composed.h when building your NPC see (Link to npcbasic).</p></blockquote>
-<div style="padding-top: 30px; padding-bottom: 20px; text-align: left;float:left;width:50%;"><a href="./Manual:Zone-Manual-The-NPC-Section" title="Manual:Zone Manual/The NPC Section">Previous: The NPC Section</a></div>
-<div style="padding-top: 30px; padding-bottom: 20px; text-align: right;float:right;width:50%;"><a href="./Manual:Zone-Manual-The-NPC-Section-Building-your-first-NPC" title="Manual:Zone Manual/The NPC Section/Building your first NPC">Next: Building your first NPC</a></div></div>
+<div style="padding-top: 30px; padding-bottom: 20px; text-align: left;float:left;width:50%;"><a href="./Manual:Zone_Manual/The_NPC-Section" title="Manual:Zone Manual/The NPC Section">Previous: The NPC Section</a></div>
+<div style="padding-top: 30px; padding-bottom: 20px; text-align: right;float:right;width:50%;"><a href="./Manual:Zone_Manual/The_NPC_Section/Building_your_first-NPC" title="Manual:Zone Manual/The NPC Section/Building your first NPC">Next: Building your first NPC</a></div></div>

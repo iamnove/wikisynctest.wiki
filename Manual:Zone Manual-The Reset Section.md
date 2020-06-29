@@ -128,5 +128,5 @@
 <pre>	door hallway EAST {EX_OPEN_CLOSE, EX_CLOSED,EX_LOCKED}
 	door office WEST {EX_OPEN_CLOSE, EX_CLOSED,EX_LOCKED}
 </pre>
-<div style="padding-top: 30px; padding-bottom: 20px; text-align: left;float:left;width:50%;"><a href="./Manual:Zone-Manual-The-Objects-Section-Suggested-object-exercises" title="Manual:Zone Manual/The Objects Section/Suggested object exercises">Previous: Suggested object exercises</a></div>
-<div style="padding-top: 30px; padding-bottom: 20px; text-align: right;float:right;width:50%;"><a href="./Manual:Zone-Manual-The-Reset-Section-Loading-objects-and-NPCs" title="Manual:Zone Manual/The Reset Section/Loading objects and NPCs">Next: Loading objects and NPCs</a></div></div>
+<div style="padding-top: 30px; padding-bottom: 20px; text-align: left;float:left;width:50%;"><a href="./Manual:Zone_Manual/The_Objects_Section/Suggested_object-exercises" title="Manual:Zone Manual/The Objects Section/Suggested object exercises">Previous: Suggested object exercises</a></div>
+<div style="padding-top: 30px; padding-bottom: 20px; text-align: right;float:right;width:50%;"><a href="./Manual:Zone_Manual/The_Reset_Section/Loading_objects_and-NPCs" title="Manual:Zone Manual/The Reset Section/Loading objects and NPCs">Next: Loading objects and NPCs</a></div></div>

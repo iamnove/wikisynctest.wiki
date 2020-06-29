@@ -680,5 +680,5 @@
 	Then we put some to work so you can see how
 	to use them in (Link to rmcomplex)
 </p>
-<div style="padding-top: 30px; padding-bottom: 20px; text-align: left;float:left;width:50%;"><a href="./Manual:Zone-Manual-Unit-Building-Blocks" title="Manual:Zone Manual/Unit Building Blocks">Previous: Unit Building Blocks</a></div>
-<div style="padding-top: 30px; padding-bottom: 20px; text-align: right;float:right;width:50%;"><a href="./Manual:Zone-Manual-The-Room-Section-Building-your-first-room" title="Manual:Zone Manual/The Room Section/Building your first room">Next: Building your first room</a></div></div>
+<div style="padding-top: 30px; padding-bottom: 20px; text-align: left;float:left;width:50%;"><a href="./Manual:Zone_Manual/Unit_Building-Blocks" title="Manual:Zone Manual/Unit Building Blocks">Previous: Unit Building Blocks</a></div>
+<div style="padding-top: 30px; padding-bottom: 20px; text-align: right;float:right;width:50%;"><a href="./Manual:Zone_Manual/The_Room_Section/Building_your_first-room" title="Manual:Zone Manual/The Room Section/Building your first room">Next: Building your first room</a></div></div>

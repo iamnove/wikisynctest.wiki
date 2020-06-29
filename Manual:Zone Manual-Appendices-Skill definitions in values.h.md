@@ -63,5 +63,5 @@
 	#define SKI_PUNCH             58
 	#define SKI_GLANCE            59
 </pre>
-<div style="padding-top: 30px; padding-bottom: 20px; text-align: left;float:left;width:50%;"><a href="./Manual:Zone-Manual-Appendices-Complete-magical-transfers-macros-listing" title="Manual:Zone Manual/Appendices/Complete magical transfers macros listing">Previous: Complete magical transfers macros listing</a></div>
-<div style="padding-top: 30px; padding-bottom: 20px; text-align: right;float:right;width:50%;"><a href="./Manual:Zone-Manual-Appendices-Spell-definitions-in-values.h" title="Manual:Zone Manual/Appendices/Spell definitions in values.h">Next: Spell definitions in values.h</a></div></div>
+<div style="padding-top: 30px; padding-bottom: 20px; text-align: left;float:left;width:50%;"><a href="./Manual:Zone_Manual/Appendices/Complete_magical_transfers_macros-listing" title="Manual:Zone Manual/Appendices/Complete magical transfers macros listing">Previous: Complete magical transfers macros listing</a></div>
+<div style="padding-top: 30px; padding-bottom: 20px; text-align: right;float:right;width:50%;"><a href="./Manual:Zone_Manual/Appendices/Spell_definitions_in-values.h" title="Manual:Zone Manual/Appendices/Spell definitions in values.h">Next: Spell definitions in values.h</a></div></div>

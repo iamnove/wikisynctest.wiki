@@ -92,5 +92,5 @@ These formatting rules are great for normal descriptions and
 </td>
 <td>Set a preset foreground and background color.
 </td></tr></tbody></table>
-<div style="padding-top: 30px; padding-bottom: 20px; text-align: left;float:left;width:50%;"><a href="./Manual:Zone-Manual-Color-and-Formatting-Codes" title="Manual:Zone Manual/Color and Formatting Codes">Previous: Color and Formatting Codes</a></div>
-<div style="padding-top: 30px; padding-bottom: 20px; text-align: right;float:right;width:50%;"><a href="./Manual:Zone-Manual-Color-and-Formatting-Codes-Formatting-code-descriptions-and-examples" title="Manual:Zone Manual/Color and Formatting Codes/Formatting code descriptions and examples">Next: Formatting code descriptions and examples</a></div></div>
+<div style="padding-top: 30px; padding-bottom: 20px; text-align: left;float:left;width:50%;"><a href="./Manual:Zone_Manual/Color_and_Formatting-Codes" title="Manual:Zone Manual/Color and Formatting Codes">Previous: Color and Formatting Codes</a></div>
+<div style="padding-top: 30px; padding-bottom: 20px; text-align: right;float:right;width:50%;"><a href="./Manual:Zone_Manual/Color_and_Formatting_Codes/Formatting_code_descriptions_and-examples" title="Manual:Zone Manual/Color and Formatting Codes/Formatting code descriptions and examples">Next: Formatting code descriptions and examples</a></div></div>

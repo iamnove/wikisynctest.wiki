@@ -968,5 +968,5 @@
 	now we will not document this but if you are interested in how you could
 	use it study the open fields on objects or rooms.
 </p>
-<div style="padding-top: 30px; padding-bottom: 20px; text-align: left;float:left;width:50%;"><a href="./Manual:Zone-Manual-The-Room-Section-Suggested-room-exercises" title="Manual:Zone Manual/The Room Section/Suggested room exercises">Previous: Suggested room exercises</a></div>
-<div style="padding-top: 30px; padding-bottom: 20px; text-align: right;float:right;width:50%;"><a href="./Manual:Zone-Manual-The-NPC-Section-NPC-macros" title="Manual:Zone Manual/The NPC Section/NPC macros">Next: NPC macros</a></div></div>
+<div style="padding-top: 30px; padding-bottom: 20px; text-align: left;float:left;width:50%;"><a href="./Manual:Zone_Manual/The_Room_Section/Suggested_room-exercises" title="Manual:Zone Manual/The Room Section/Suggested room exercises">Previous: Suggested room exercises</a></div>
+<div style="padding-top: 30px; padding-bottom: 20px; text-align: right;float:right;width:50%;"><a href="./Manual:Zone_Manual/The_NPC_Section/NPC-macros" title="Manual:Zone Manual/The NPC Section/NPC macros">Next: NPC macros</a></div></div>

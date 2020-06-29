@@ -120,5 +120,5 @@
 		fields which will both be defined more later because they can be used
 		differently depending on what you are using them for.
 </p>
-<div style="padding-top: 30px; padding-bottom: 20px; text-align: left;float:left;width:50%;"><a href="./Manual:Zone-Manual-General-Compiler-Information-The-VMC-pre-processor" title="Manual:Zone Manual/General Compiler Information/The VMC pre-processor">Previous: The VMC pre-processor</a></div>
-<div style="padding-top: 30px; padding-bottom: 20px; text-align: right;float:right;width:50%;"><a href="./Manual:Zone-Manual-Zone-Source-File-Zone-information-section" title="Manual:Zone Manual/Zone Source File/Zone information section">Next: Zone information section</a></div></div>
+<div style="padding-top: 30px; padding-bottom: 20px; text-align: left;float:left;width:50%;"><a href="./Manual:Zone_Manual/General_Compiler_Information/The_VMC-pre-processor" title="Manual:Zone Manual/General Compiler Information/The VMC pre-processor">Previous: The VMC pre-processor</a></div>
+<div style="padding-top: 30px; padding-bottom: 20px; text-align: right;float:right;width:50%;"><a href="./Manual:Zone_Manual/Zone_Source_File/Zone_information-section" title="Manual:Zone Manual/Zone Source File/Zone information section">Next: Zone information section</a></div></div>

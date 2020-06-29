@@ -241,5 +241,5 @@
 	is very important to know it exists when you start making spells,
 	skills, and commands with DIL
 </p>
-<div style="padding-top: 30px; padding-bottom: 20px; text-align: left;float:left;width:50%;"><a href="./Manual:Zone-Manual-Color-and-Formatting-Codes-Formatting-code-descriptions-and-examples" title="Manual:Zone Manual/Color and Formatting Codes/Formatting code descriptions and examples">Previous: Formatting code descriptions and examples</a></div>
-<div style="padding-top: 30px; padding-bottom: 20px; text-align: right;float:right;width:50%;"><a href="./Manual:Zone-Manual-The-DIL-Section" title="Manual:Zone Manual/The DIL Section">Next: The DIL Section</a></div></div>
+<div style="padding-top: 30px; padding-bottom: 20px; text-align: left;float:left;width:50%;"><a href="./Manual:Zone_Manual/Color_and_Formatting_Codes/Formatting_code_descriptions_and-examples" title="Manual:Zone Manual/Color and Formatting Codes/Formatting code descriptions and examples">Previous: Formatting code descriptions and examples</a></div>
+<div style="padding-top: 30px; padding-bottom: 20px; text-align: right;float:right;width:50%;"><a href="./Manual:Zone_Manual/The_DIL-Section" title="Manual:Zone Manual/The DIL Section">Next: The DIL Section</a></div></div>

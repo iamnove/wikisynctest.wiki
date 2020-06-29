@@ -892,5 +892,5 @@
 	Then we put some to work so you can see how
 	to use them in (Link to objcomplex)
 </p>
-<div style="padding-top: 30px; padding-bottom: 20px; text-align: left;float:left;width:50%;"><a href="./Manual:Zone-Manual-The-NPC-Section-Suggested-NPC-exercises" title="Manual:Zone Manual/The NPC Section/Suggested NPC exercises">Previous: Suggested NPC exercises</a></div>
-<div style="padding-top: 30px; padding-bottom: 20px; text-align: right;float:right;width:50%;"><a href="./Manual:Zone-Manual-The-Objects-Section-Object-macros" title="Manual:Zone Manual/The Objects Section/Object macros">Next: Object macros</a></div></div>
+<div style="padding-top: 30px; padding-bottom: 20px; text-align: left;float:left;width:50%;"><a href="./Manual:Zone_Manual/The_NPC_Section/Suggested_NPC-exercises" title="Manual:Zone Manual/The NPC Section/Suggested NPC exercises">Previous: Suggested NPC exercises</a></div>
+<div style="padding-top: 30px; padding-bottom: 20px; text-align: right;float:right;width:50%;"><a href="./Manual:Zone_Manual/The_Objects_Section/Object-macros" title="Manual:Zone Manual/The Objects Section/Object macros">Next: Object macros</a></div></div>

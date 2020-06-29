@@ -72,5 +72,5 @@
 	about covers it all.  The resets are now done and we can now put them
 	all together with the zone and complete our dragon station.
 </p>
-<div style="padding-top: 30px; padding-bottom: 20px; text-align: left;float:left;width:50%;"><a href="./Manual:Zone-Manual-The-Reset-Section-Special-reset-functions" title="Manual:Zone Manual/The Reset Section/Special reset functions">Previous: Special reset functions</a></div>
-<div style="padding-top: 30px; padding-bottom: 20px; text-align: right;float:right;width:50%;"><a href="./Manual:Zone-Manual-The-Reset-Section-The-complete-dragon-station" title="Manual:Zone Manual/The Reset Section/The complete dragon station">Next: The complete dragon station</a></div></div>
+<div style="padding-top: 30px; padding-bottom: 20px; text-align: left;float:left;width:50%;"><a href="./Manual:Zone_Manual/The_Reset_Section/Special_reset-functions" title="Manual:Zone Manual/The Reset Section/Special reset functions">Previous: Special reset functions</a></div>
+<div style="padding-top: 30px; padding-bottom: 20px; text-align: right;float:right;width:50%;"><a href="./Manual:Zone_Manual/The_Reset_Section/The_complete_dragon-station" title="Manual:Zone Manual/The Reset Section/The complete dragon station">Next: The complete dragon station</a></div></div>

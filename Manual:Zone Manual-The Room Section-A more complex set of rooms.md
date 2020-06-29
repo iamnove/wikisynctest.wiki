@@ -89,7 +89,7 @@ In our zone, we will denote it like so:
 <code>open {EX_OPEN_CLOSE, EX_CLOSED, EX_LOCKED} difficulty 10 </code>
 </p><p><br />
 </p><p>See this for more information on how the skill and ability levels work:<br />
-<a href="./Manual:Game-Mechanics-Skills" title="Manual:Game Mechanics/Skills">Manual:Game Mechanics/Skills</a>
+<a href="./Manual:Game_Mechanics-Skills" title="Manual:Game Mechanics/Skills">Manual:Game Mechanics/Skills</a>
 </p>
 <h4><span class="mw-headline" id="Locked_exits">Locked exits</span></h4>
 <p>	Now that you have making a door down, you may find that it is not
@@ -326,5 +326,5 @@ In our zone, we will denote it like so:
 
 	end
 </pre>
-<div style="padding-top: 30px; padding-bottom: 20px; text-align: left;float:left;width:50%;"><a href="./Manual:Zone-Manual-The-Room-Section-DIL-functions-for-rooms" title="Manual:Zone Manual/The Room Section/DIL functions for rooms">Previous: DIL functions for rooms</a></div>
-<div style="padding-top: 30px; padding-bottom: 20px; text-align: right;float:right;width:50%;"><a href="./Manual:Zone-Manual-The-Room-Section-Putting-the-rooms-together" title="Manual:Zone Manual/The Room Section/Putting the rooms together">Next: Putting the rooms together</a></div></div>
+<div style="padding-top: 30px; padding-bottom: 20px; text-align: left;float:left;width:50%;"><a href="./Manual:Zone_Manual/The_Room_Section/DIL_functions_for-rooms" title="Manual:Zone Manual/The Room Section/DIL functions for rooms">Previous: DIL functions for rooms</a></div>
+<div style="padding-top: 30px; padding-bottom: 20px; text-align: right;float:right;width:50%;"><a href="./Manual:Zone_Manual/The_Room_Section/Putting_the_rooms-together" title="Manual:Zone Manual/The Room Section/Putting the rooms together">Next: Putting the rooms together</a></div></div>

@@ -531,5 +531,5 @@
 
 	%end
 </pre>
-<div style="padding-top: 30px; padding-bottom: 20px; text-align: left;float:left;width:50%;"><a href="./Manual:Zone-Manual-The-Objects-Section-More-complex-objects" title="Manual:Zone Manual/The Objects Section/More complex objects">Previous: More complex objects</a></div>
-<div style="padding-top: 30px; padding-bottom: 20px; text-align: right;float:right;width:50%;"><a href="./Manual:Zone-Manual-The-Objects-Section-Suggested-object-exercises" title="Manual:Zone Manual/The Objects Section/Suggested object exercises">Next: Suggested object exercises</a></div></div>
+<div style="padding-top: 30px; padding-bottom: 20px; text-align: left;float:left;width:50%;"><a href="./Manual:Zone_Manual/The_Objects_Section/More_complex-objects" title="Manual:Zone Manual/The Objects Section/More complex objects">Previous: More complex objects</a></div>
+<div style="padding-top: 30px; padding-bottom: 20px; text-align: right;float:right;width:50%;"><a href="./Manual:Zone_Manual/The_Objects_Section/Suggested_object-exercises" title="Manual:Zone Manual/The Objects Section/Suggested object exercises">Next: Suggested object exercises</a></div></div>

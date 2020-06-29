@@ -161,5 +161,5 @@
 		The C-Pre Processor is what the VMC Pre Processor is based on and most
 		if not all functions of the CPP work in the VMC.
 </p>
-<div style="padding-top: 30px; padding-bottom: 20px; text-align: left;float:left;width:50%;"><a href="./Manual:Zone-Manual-General-Compiler-Information" title="Manual:Zone Manual/General Compiler Information">Previous: General Compiler Information</a></div>
-<div style="padding-top: 30px; padding-bottom: 20px; text-align: right;float:right;width:50%;"><a href="./Manual:Zone-Manual-Zone-Source-File" title="Manual:Zone Manual/Zone Source File">Next: Zone Source File</a></div></div>
+<div style="padding-top: 30px; padding-bottom: 20px; text-align: left;float:left;width:50%;"><a href="./Manual:Zone_Manual/General_Compiler-Information" title="Manual:Zone Manual/General Compiler Information">Previous: General Compiler Information</a></div>
+<div style="padding-top: 30px; padding-bottom: 20px; text-align: right;float:right;width:50%;"><a href="./Manual:Zone_Manual/Zone_Source-File" title="Manual:Zone Manual/Zone Source File">Next: Zone Source File</a></div></div>

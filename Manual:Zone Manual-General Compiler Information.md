@@ -52,5 +52,5 @@
 <dd>The file containing the reset information for the zone.</dd></dl>
 <p>If the zone doesn't compile correctly and you have errors it will print a list of the errors and the location where they can be found so you can fix them.  The debugging process will be explained more as you learn how to create rooms, monsters, and objects.
 </p>
-<div style="padding-top: 30px; padding-bottom: 20px; text-align: left;float:left;width:50%;"><a href="./Manual:Zone-Manual-Introduction" title="Manual:Zone Manual/Introduction">Previous: Introduction</a></div>
-<div style="padding-top: 30px; padding-bottom: 20px; text-align: right;float:right;width:50%;"><a href="./Manual:Zone-Manual-General-Compiler-Information-The-VMC-pre-processor" title="Manual:Zone Manual/General Compiler Information/The VMC pre-processor">Next: The VMC pre-processor</a></div></div>
+<div style="padding-top: 30px; padding-bottom: 20px; text-align: left;float:left;width:50%;"><a href="./Manual:Zone_Manual-Introduction" title="Manual:Zone Manual/Introduction">Previous: Introduction</a></div>
+<div style="padding-top: 30px; padding-bottom: 20px; text-align: right;float:right;width:50%;"><a href="./Manual:Zone_Manual/General_Compiler_Information/The_VMC-pre-processor" title="Manual:Zone Manual/General Compiler Information/The VMC pre-processor">Next: The VMC pre-processor</a></div></div>

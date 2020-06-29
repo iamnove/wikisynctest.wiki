@@ -665,5 +665,5 @@
 	special SFUN_BANK
 	end
 </pre>
-<div style="padding-top: 30px; padding-bottom: 20px; text-align: left;float:left;width:50%;"><a href="./Manual:Zone-Manual-The-NPC-Section-DIL-functions-for-NPCs" title="Manual:Zone Manual/The NPC Section/DIL functions for NPCs">Previous: DIL functions for NPCs</a></div>
-<div style="padding-top: 30px; padding-bottom: 20px; text-align: right;float:right;width:50%;"><a href="./Manual:Zone-Manual-The-NPC-Section-Dragon-station-with-rooms-and-NPCs" title="Manual:Zone Manual/The NPC Section/Dragon station with rooms and NPCs">Next: Dragon station with rooms and NPCs</a></div></div>
+<div style="padding-top: 30px; padding-bottom: 20px; text-align: left;float:left;width:50%;"><a href="./Manual:Zone_Manual/The_NPC_Section/DIL_functions_for-NPCs" title="Manual:Zone Manual/The NPC Section/DIL functions for NPCs">Previous: DIL functions for NPCs</a></div>
+<div style="padding-top: 30px; padding-bottom: 20px; text-align: right;float:right;width:50%;"><a href="./Manual:Zone_Manual/The_NPC_Section/Dragon_station_with_rooms_and-NPCs" title="Manual:Zone Manual/The NPC Section/Dragon station with rooms and NPCs">Next: Dragon station with rooms and NPCs</a></div></div>
