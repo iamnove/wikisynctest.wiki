@@ -1,4 +1,4 @@
-## DikuMUD3
+## DikuMUD3 Documentation
 
 Welcome!
 
