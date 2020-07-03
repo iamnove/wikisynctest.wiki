@@ -1,12 +1,8 @@
-## Welcome
+## DikuMUD3
 
-Welcome to the wikisynctest wiki!
+Welcome!
 
-Currently the home page is excluded from sync.
-
-That way you can maintain a clean structure for front page links to the other sections.
-
-Don't edit pages here, do it on the real wiki.
+Documentation is automatically updated from the [https://wiki.dikumud.net/](https://wiki.dikumud.net/) and contributions are welcome there. Changes made here will be overwritten.
 
 ## The Game
 * [Game Mechanics](../wiki/Manual:Game-Mechanics)
